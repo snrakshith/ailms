@@ -80,11 +80,18 @@ export function createSandboxRouter() {
     });
     if (!project) return res.status(404).json({ error: 'Sandbox not found' });
     const day = new Date().toISOString().slice(0, 10);
-    const quota = await SandboxRunQuotaModel.findOneAndUpdate(
-      { userId: req.principal!.id, day, count: { $lt: 50 } },
-      { $inc: { count: 1 } },
-      { upsert: true, new: true },
-    );
+    let quota;
+    try {
+      quota = await SandboxRunQuotaModel.findOneAndUpdate(
+        { userId: req.principal!.id, day, count: { $lt: 50 } },
+        { $inc: { count: 1 } },
+        { upsert: true, new: true },
+      );
+    } catch (error) {
+      if ((error as { code?: number }).code === 11000)
+        return res.status(429).json({ error: 'Daily sandbox run limit reached' });
+      throw error;
+    }
     if (!quota) return res.status(429).json({ error: 'Daily sandbox run limit reached' });
     if (process.env.DAYTONA_API_KEY) {
       const result = await runOnDaytona(project.environment, project.files);

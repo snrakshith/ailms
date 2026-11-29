@@ -9,11 +9,12 @@ export async function runOnDaytona(
   environment: string,
   files: { path: string; content: string }[],
 ): Promise<RunResult> {
+  if (environment === 'jupyter')
+    throw new HttpError(503, 'Private Jupyter preview is not configured', 'sandbox_unavailable');
   if (files.some((f) => !validPath(f.path)))
     throw new HttpError(422, 'Invalid project file path', 'invalid_path');
   const daytona = new Daytona({ apiKey: process.env.DAYTONA_API_KEY });
   const web = ['javascript', 'typescript', 'react'].includes(environment);
-  const notebook = environment === 'jupyter';
   const box = await daytona.create({
     snapshot: process.env.DAYTONA_SANDBOX_SNAPSHOT,
     public: false,
@@ -47,14 +48,9 @@ export async function runOnDaytona(
       output = install.result.slice(-32000);
       if (install.exitCode !== 0) return { stdout: '', stderr: output, exitCode: install.exitCode };
     }
-    const command = notebook
-      ? 'jupyter lab --no-browser --ip=0.0.0.0 --port=3000 --ServerApp.allow_remote_access=True --IdentityProvider.token=""'
-      : environment === 'python'
-        ? 'python3 main.py'
-        : npm
-          ? 'npm start'
-          : 'node index.js';
-    const preview = (web && npm) || notebook;
+    const command =
+      environment === 'python' ? 'python3 main.py' : npm ? 'npm start' : 'node index.js';
+    const preview = web && npm;
     const result = await box.process.executeCommand(
       preview
         ? `(${command}) > /tmp/preview.log 2>&1 < /dev/null & for i in $(seq 1 40); do curl -fsS http://localhost:3000/ -o /dev/null && exit 0; sleep 0.5; done; cat /tmp/preview.log; exit 1`
@@ -70,7 +66,7 @@ export async function runOnDaytona(
     };
     if (preview && result.exitCode === 0) {
       const link = await box.getSignedPreviewUrl(3000, 300);
-      response[notebook ? 'jupyterUrl' : 'previewUrl'] = link.url;
+      response.previewUrl = link.url;
       keepPreview = true;
     }
     return response;
