@@ -26,6 +26,8 @@ const schema = z.object({
   OTEL_SERVICE_NAME: z.string().default('sapling-api'),
   OTEL_EXPORTER_OTLP_ENDPOINT: z.string().url().optional(),
   METRICS_TOKEN: z.string().min(32),
+  SANDBOX_RUNTIME_URL: z.string().url().optional(),
+  SANDBOX_RUNTIME_TOKEN: z.string().min(20).optional(),
   CASHFREE_ENABLED: booleanString,
   CASHFREE_ENV: z.enum(['sandbox', 'production']).default('sandbox'),
   CASHFREE_CLIENT_ID: z

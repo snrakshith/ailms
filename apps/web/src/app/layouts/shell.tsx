@@ -37,6 +37,7 @@ export function Shell({ children }: { children: ReactNode }) {
     { to: '/progress', label: 'My progress', Icon: Trophy },
     { to: '/review', label: 'Spaced revision', Icon: Brain },
     { to: '/labs', label: 'AI labs', Icon: FlaskConical },
+    { to: '/sandboxes', label: 'Sandboxes', Icon: FlaskConical },
     { to: '/portfolio', label: 'My capstones', Icon: FolderGit2 },
     { to: '/billing', label: 'Learning pass', Icon: WalletCards },
     { to: '/referrals', label: 'Invite friends', Icon: UsersRound },
