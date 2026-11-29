@@ -55,3 +55,15 @@ const flashcardReviewSchema = new Schema(
 );
 flashcardReviewSchema.index({ userId: 1, flashcardId: 1 }, { unique: true });
 export const FlashcardReviewModel = mongoose.model('FlashcardReview', flashcardReviewSchema);
+const selfCheckResponseSchema = new Schema(
+  {
+    userId: { type: String, required: true, index: true },
+    lessonId: { type: String, required: true },
+    selfCheckId: { type: String, required: true },
+    response: { type: String, required: true, maxlength: 5000 },
+    updatedAt: { type: Date, required: true, default: Date.now },
+  },
+  { versionKey: false },
+);
+selfCheckResponseSchema.index({ userId: 1, lessonId: 1, selfCheckId: 1 }, { unique: true });
+export const SelfCheckResponseModel = mongoose.model('SelfCheckResponse', selfCheckResponseSchema);

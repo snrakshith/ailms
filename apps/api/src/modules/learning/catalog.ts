@@ -5,7 +5,7 @@ import {
   type CourseAssetKind,
   type CurriculumCourse,
 } from '@aiquest/curriculum';
-import type { LessonQuestion, LessonSection } from '@sapling/contracts';
+import type { LessonQuestion, LessonSection, LessonSelfCheck } from '@sapling/contracts';
 
 export type CatalogResource = {
   id: string;
@@ -38,6 +38,8 @@ export type CatalogLesson = {
   version: number;
   objectives: string[];
   sections: LessonSection[];
+  markdown?: string;
+  selfChecks: LessonSelfCheck[];
   questions: Question[];
   resources: CatalogResource[];
 };
@@ -114,6 +116,22 @@ const resourceFrom = (asset: CurriculumCourse['assets'][number]): CatalogResourc
   visualType: asset.visualType,
   source: asset.source,
 });
+const selfChecksFor = (lesson: CurriculumCourse['lessons'][number]): LessonSelfCheck[] =>
+  lesson.knowledgeChecks.map((question) => ({ id: question.id, prompt: question.prompt }));
+const externalSelfChecks = (subject: CurriculumCourse) => {
+  const bank =
+    subject.assets.find((asset) => asset.path.endsWith('assessments/learner-quiz.md'))?.source ??
+    '';
+  const checks = new Map<string, LessonSelfCheck[]>();
+  for (const match of bank.matchAll(/^###\s+([A-Z0-9-]+-Q\d+)\s*\n\n([\s\S]*?)(?=\n###|$)/gm)) {
+    const lessonId = match[1].replace(/-Q\d+$/, '');
+    checks.set(lessonId, [
+      ...(checks.get(lessonId) ?? []),
+      { id: match[1], prompt: match[2].trim() },
+    ]);
+  }
+  return checks;
+};
 
 const aiCatalog: CatalogPath[] = aiCourse.tracks.map((track) => {
   const meta = presentation[track.id];
@@ -150,15 +168,10 @@ const aiCatalog: CatalogPath[] = aiCourse.tracks.map((track) => {
             ]
           : []),
       ],
+      markdown: lesson.content,
+      selfChecks: selfChecksFor(lesson),
       questions: [],
-      resources: aiCourse.assets
-        .filter(
-          (asset) =>
-            asset.lessonId === lesson.id ||
-            asset.moduleId === lesson.moduleId ||
-            (asset.kind === 'notebook' && asset.trackId === lesson.trackId),
-        )
-        .map(resourceFrom),
+      resources: aiCourse.assets.filter((asset) => asset.lessonId === lesson.id).map(resourceFrom),
     }));
   return {
     id: meta.id,
@@ -191,6 +204,7 @@ const externalPresentation: Record<
 };
 function externalCatalog(subject: CurriculumCourse): CatalogPath[] {
   const meta = externalPresentation[subject.id];
+  const checks = externalSelfChecks(subject);
   return subject.tracks.map((track) => ({
     id: `${meta.prefix}-${track.id.toLowerCase()}`,
     title: track.title,
@@ -216,19 +230,10 @@ function externalCatalog(subject: CurriculumCourse): CatalogPath[] {
           toSection('Practice exercise', lesson.exercise.task, lesson.exercise.acceptanceCriteria),
           toSection('Common mistake', lesson.commonPitfall),
         ],
+        markdown: lesson.content,
+        selfChecks: checks.get(lesson.id) ?? [],
         questions: [],
-        resources: subject.assets
-          .filter(
-            (asset) =>
-              asset.lessonId === lesson.id ||
-              asset.moduleId === lesson.moduleId ||
-              (asset.kind === 'notebook' && asset.trackId === lesson.trackId) ||
-              (!asset.moduleId &&
-                !asset.lessonId &&
-                track.order === 1 &&
-                lesson.moduleId === track.moduleIds[0]),
-          )
-          .map(resourceFrom),
+        resources: subject.assets.filter((asset) => asset.lessonId === lesson.id).map(resourceFrom),
       })),
   }));
 }

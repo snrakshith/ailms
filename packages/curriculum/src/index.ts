@@ -22,6 +22,7 @@ export type CourseLesson = {
   exercise: { task: string; acceptanceCriteria: string };
   knowledgeChecks: CourseQuestion[];
   contentPath: string;
+  content: string;
   codeExamples: CourseCodeExample[];
 };
 
@@ -78,6 +79,7 @@ export type CourseFlashcard = {
   tags: string[];
   trackId?: string;
   moduleId?: string;
+  lessonId?: string;
 };
 
 export type CourseModule = {
@@ -324,6 +326,7 @@ function loadExternalCourse(folder: string): CurriculumCourse {
     readFileSync(new URL('data/visualizations.json', root), 'utf8'),
   ) as RawLinkedAsset[];
   const linked = new Map<string, string>();
+  for (const lesson of lessons) linked.set(lesson.content_path, lesson.id);
   for (const item of [...labs, ...visualizations])
     for (const path of [
       item.path,
@@ -358,23 +361,49 @@ function loadExternalCourse(folder: string): CurriculumCourse {
       source: readFileSync(new URL(path, root), 'utf8'),
     };
   });
-  const flashcards = readFileSync(new URL('flashcards/anki.tsv', root), 'utf8')
-    .trim()
-    .split('\n')
-    .slice(1)
-    .map((line, index): CourseFlashcard => {
-      const [front, back, tags = ''] = line.replace(/\r$/, '').split('\t');
-      const parts = tags.split(/\s+/).filter(Boolean);
-      const moduleId = parts.find((tag) => external.modules.some((module) => module.id === tag));
-      return {
-        id: `flashcard:${folder}:${index + 1}`,
-        front,
-        back,
-        tags: parts,
-        moduleId,
-        trackId: external.modules.find((module) => module.id === moduleId)?.track_id,
-      };
-    });
+  const structuredFlashcards = JSON.parse(
+    readFileSync(new URL('data/flashcards.json', root), 'utf8'),
+  ) as Array<{
+    id: string;
+    lesson_id: string;
+    front: string;
+    back: string;
+    tags?: string | string[];
+  }>;
+  const flashcards = structuredFlashcards.length
+    ? structuredFlashcards.map((card): CourseFlashcard => {
+        const lesson = lessons.find((item) => item.id === card.lesson_id)!;
+        return {
+          id: `flashcard:${folder}:${card.id}`,
+          front: card.front,
+          back: card.back,
+          tags: Array.isArray(card.tags)
+            ? card.tags
+            : (card.tags ?? '').split(/\s+/).filter(Boolean),
+          lessonId: card.lesson_id,
+          moduleId: lesson.module_id,
+          trackId: lesson.track_id,
+        };
+      })
+    : readFileSync(new URL('flashcards/anki.tsv', root), 'utf8')
+        .trim()
+        .split('\n')
+        .slice(1)
+        .map((line, index): CourseFlashcard => {
+          const [front, back, tags = ''] = line.replace(/\r$/, '').split('\t');
+          const parts = tags.split(/\s+/).filter(Boolean);
+          const moduleId = parts.find((tag) =>
+            external.modules.some((module) => module.id === tag),
+          );
+          return {
+            id: `flashcard:${folder}:${index + 1}`,
+            front,
+            back,
+            tags: parts,
+            moduleId,
+            trackId: external.modules.find((module) => module.id === moduleId)?.track_id,
+          };
+        });
   return {
     id: external.curriculum_id,
     title: external.title,
@@ -412,6 +441,7 @@ function loadExternalCourse(folder: string): CurriculumCourse {
       },
       knowledgeChecks: [],
       contentPath: `courses/${folder}/${lesson.content_path}`,
+      content: readFileSync(new URL(lesson.content_path, root), 'utf8'),
       codeExamples: [],
     })),
     assets,
@@ -468,6 +498,15 @@ export const course: CurriculumCourse = {
     contentPath: lesson.content_path.replace(
       /^content\/[A-Z]\//,
       `lesson-content/${contentDirectories[lesson.track_id]}/`,
+    ),
+    content: readFileSync(
+      data(
+        lesson.content_path.replace(
+          /^content\/[A-Z]\//,
+          `lesson-content/${contentDirectories[lesson.track_id]}/`,
+        ),
+      ),
+      'utf8',
     ),
     codeExamples: codeExamples.filter((example) => example.moduleId === lesson.module_id),
   })),

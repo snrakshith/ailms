@@ -75,3 +75,14 @@ export function useSubmitLesson(lessonId: string) {
     },
   });
 }
+export function useSaveSelfCheck(lessonId: string) {
+  const cache = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, response }: { id: string; response: string }) =>
+      api(
+        `/learning/lessons/${encodeURIComponent(lessonId)}/self-checks/${encodeURIComponent(id)}`,
+        { method: 'PUT', body: JSON.stringify({ response }) },
+      ),
+    onSuccess: () => void cache.invalidateQueries({ queryKey: keys.lesson(lessonId) }),
+  });
+}
