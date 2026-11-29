@@ -43,6 +43,9 @@ importers:
       '@aiquest/learning-core':
         specifier: workspace:*
         version: link:../../packages/learning-core
+      '@aws-sdk/client-s3':
+        specifier: ^3.1179.0
+        version: 3.1179.0
       '@aws-sdk/client-sesv2':
         specifier: ^3.936.0
         version: 3.1178.0
