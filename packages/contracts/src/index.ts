@@ -128,6 +128,7 @@ export type Flashcard = {
   back: string;
   tags: string[];
   moduleId?: string;
+  lessonId?: string;
   dueAt?: string;
   repetitions: number;
 };
