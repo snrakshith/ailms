@@ -11,7 +11,7 @@ const projectSchema = new Schema(
     files: [
       {
         path: { type: String, required: true },
-        content: { type: String, required: true, maxlength: 200000 },
+        content: { type: String, default: '', maxlength: 200000 },
       },
     ],
     status: { type: String, enum: ['stopped', 'starting', 'running'], default: 'stopped' },

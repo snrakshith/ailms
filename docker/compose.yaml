@@ -27,6 +27,8 @@ services:
     environment:
       NODE_ENV: development
       API_PORT: '4000'
+      DAYTONA_API_KEY: ${DAYTONA_API_KEY:-}
+      DAYTONA_SANDBOX_SNAPSHOT: ${DAYTONA_SANDBOX_SNAPSHOT:-}
       WEB_ORIGIN: http://localhost:8080
       MONGODB_URI: mongodb://mongo:27017/aiquest
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireAuth } from '../../infrastructure/security/session.js';
 import { SandboxProjectModel, SandboxRunQuotaModel } from './sandbox.models.js';
 import { executeRuntime, startRuntime } from './sandbox.runtime.js';
+import { runOnDaytona, validPath } from './daytona.js';
 const env = z.enum(['javascript', 'typescript', 'node', 'react', 'python', 'jupyter']);
 const input = z.object({
   name: z.string().trim().min(2).max(80),
@@ -13,7 +14,8 @@ const input = z.object({
         path: z
           .string()
           .regex(/^[\w./-]+$/)
-          .max(160),
+          .max(160)
+          .refine(validPath),
         content: z.string().max(200000),
       }),
     )
@@ -84,6 +86,10 @@ export function createSandboxRouter() {
       { upsert: true, new: true },
     );
     if (!quota) return res.status(429).json({ error: 'Daily sandbox run limit reached' });
+    if (process.env.DAYTONA_API_KEY) {
+      const result = await runOnDaytona(project.environment, project.files);
+      return res.json({ data: { ...result, remainingRuns: 50 - quota.count } });
+    }
     const session = project.runtimeSessionId
       ? { id: project.runtimeSessionId }
       : await startRuntime({ environment: project.environment, files: project.files });

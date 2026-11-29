@@ -11,23 +11,12 @@ type Project = {
   updatedAt: string;
   status: string;
 };
-const starters: Record<Environment, { path: string; content: string }> = {
-  javascript: { path: 'index.js', content: 'console.log("Hello from JavaScript");\n' },
-  typescript: {
-    path: 'index.ts',
-    content: 'const message: string = "Hello from TypeScript";\nconsole.log(message);\n',
-  },
-  node: { path: 'index.js', content: 'console.log("Hello from Node.js");\n' },
-  react: {
-    path: 'src/App.tsx',
-    content: 'export default function App() { return <h1>Hello React</h1>; }\n',
-  },
-  python: { path: 'main.py', content: 'print("Hello from Python")\n' },
-  jupyter: {
-    path: 'notebook.ipynb',
-    content: '{\n "cells": [],\n "nbformat": 4,\n "nbformat_minor": 5\n}\n',
-  },
-};
+import CodeMirror from '@uiw/react-codemirror';
+import { javascript } from '@codemirror/lang-javascript';
+import { python } from '@codemirror/lang-python';
+import { json } from '@codemirror/lang-json';
+import { html } from '@codemirror/lang-html';
+import { templates, addDependency } from './templates';
 export function SandboxesPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [project, setProject] = useState<Project | null>(null);
@@ -36,16 +25,21 @@ export function SandboxesPage() {
   const [saving, setSaving] = useState(false);
   const [output, setOutput] = useState('');
   const [running, setRunning] = useState(false);
+  const [preview, setPreview] = useState('');
+  const [selected, setSelected] = useState('');
+  const [spec, setSpec] = useState('');
+  const [fileName, setFileName] = useState('');
+  const active = project?.files.find((f) => f.path === selected) ?? project?.files[0];
   useDocumentTitle('Sandboxes');
   const load = () => api<{ data: Project[] }>('/sandboxes').then((x) => setProjects(x.data));
   useEffect(() => {
     void load();
   }, []);
   const create = async () => {
-    const file = starters[environment];
+    const files = templates[environment];
     const r = await api<{ data: Project }>('/sandboxes', {
       method: 'POST',
-      body: JSON.stringify({ name, environment, files: [file] }),
+      body: JSON.stringify({ name, environment, files }),
     });
     setProject(r.data);
     setProjects((v) => [r.data, ...v]);
@@ -70,10 +64,12 @@ export function SandboxesPage() {
   };
   const run = async () => {
     if (!project) return;
-    await save();
+
     setRunning(true);
+    setPreview('');
     setOutput('Starting isolated runtime…');
     try {
+      await save();
       const result = await api<{
         data: {
           stdout: string;
@@ -82,13 +78,13 @@ export function SandboxesPage() {
           previewUrl?: string;
           jupyterUrl?: string;
         };
-      }>(`/sandboxes/${project.id}/run`, { method: 'POST' });
+      }>(`/sandboxes/${project.id}/run`, { method: 'POST', timeoutMs: 240000 });
       const data = result.data;
       setOutput(
         `${data.stdout}${data.stderr ? `\n${data.stderr}` : ''}\nExit code: ${data.exitCode}`,
       );
-      if (data.previewUrl || data.jupyterUrl)
-        window.open(data.previewUrl ?? data.jupyterUrl, '_blank', 'noopener,noreferrer');
+      const url = data.previewUrl ?? data.jupyterUrl;
+      if (url && new URL(url).protocol === 'https:') setPreview(url);
     } catch (error) {
       setOutput(error instanceof Error ? error.message : 'Sandbox execution failed');
     } finally {
@@ -106,7 +102,7 @@ export function SandboxesPage() {
       {!project ? (
         <>
           <div className="aq-tab-row">
-            {(Object.keys(starters) as Environment[]).map((v) => (
+            {(Object.keys(templates) as Environment[]).map((v) => (
               <button
                 key={v}
                 className={`aq-outline ${environment === v ? 'aq-tab-active' : ''}`}
@@ -148,19 +144,89 @@ export function SandboxesPage() {
           <h2>
             {project.name} <small>{project.environment}</small>
           </h2>
-          <label>
-            File: {project.files[0].path}
-            <textarea
-              style={{ width: '100%', minHeight: 360, fontFamily: 'monospace' }}
-              value={project.files[0].content}
-              onChange={(e) =>
+          <nav aria-label="Project files">
+            {project.files.map((f) => (
+              <button
+                key={f.path}
+                aria-pressed={active?.path === f.path}
+                onClick={() => setSelected(f.path)}
+              >
+                {f.path}
+              </button>
+            ))}
+          </nav>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (
+                !fileName.split('/').every((x) => /^[\w-][\w.-]*$/.test(x)) ||
+                project.files.some((f) => f.path === fileName)
+              )
+                return setOutput('Choose a unique relative file path.');
+              setProject({
+                ...project,
+                files: [...project.files, { path: fileName, content: '' }],
+              });
+              setSelected(fileName);
+              setFileName('');
+            }}
+          >
+            <input
+              aria-label="New file path"
+              value={fileName}
+              onChange={(e) => setFileName(e.target.value)}
+            />
+            <button>Add file</button>
+          </form>
+          {active && (
+            <CodeMirror
+              key={project.id + active.path}
+              value={active.content}
+              height="400px"
+              extensions={[
+                active.path.endsWith('.py')
+                  ? python()
+                  : /\.(json|ipynb)$/.test(active.path)
+                    ? json()
+                    : active.path.endsWith('.html')
+                      ? html()
+                      : javascript({ jsx: true, typescript: true }),
+              ]}
+              onChange={(content) =>
                 setProject({
                   ...project,
-                  files: [{ ...project.files[0], content: e.target.value }],
+                  files: project.files.map((f) => (f.path === active.path ? { ...f, content } : f)),
                 })
               }
             />
-          </label>
+          )}
+          {!['python', 'jupyter'].includes(project.environment) && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                try {
+                  setProject({
+                    ...project,
+                    files: addDependency(project.files, spec, project.environment),
+                  });
+                  setSpec('');
+                  setOutput('Dependency added to package.json. Run to install.');
+                } catch (err) {
+                  setOutput(String(err));
+                }
+              }}
+            >
+              <label>
+                npm package
+                <input
+                  value={spec}
+                  onChange={(e) => setSpec(e.target.value)}
+                  placeholder="@scope/package@version"
+                />
+              </label>
+              <button>Add dependency</button>
+            </form>
+          )}
           <p>
             <button className="aq-primary" disabled={saving} onClick={() => void save()}>
               <Save size={16} /> {saving ? 'Saving…' : 'Save'}
@@ -169,6 +235,11 @@ export function SandboxesPage() {
               <Play size={16} /> Run in managed runtime
             </button>
           </p>
+          {preview && (
+            <a href={preview} target="_blank" rel="noreferrer">
+              Open running project
+            </a>
+          )}
           {output && (
             <pre className="aq-code-editor">
               <code>{output}</code>
