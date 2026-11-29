@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 828" width="1080" height="828" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Python environments and notebooks</title><desc id="lesson-description">Project + lockfile → Isolated Python environment → Notebook kernel (same interpreter) → Restart + run all → Reproducible output. Wrong interpreter → Missing or mismatched packages. Worked example: Create a Python 3.11 environment, install NumPy and restart the kernel before running all cells.. Caution: Installing into the wrong interpreter or relying on stale notebook variables.</desc><rect x="0" y="0" width="1080" height="828" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">F01-L01  /  Foundations</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Python environments and notebooks</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="193.26" y="0" width="693.47" height="515.07"
+ viewBox="0.00 0.00 433.42 321.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 308.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M106.5,-259.78C106.5,-252.98 106.5,-245.04 106.5,-237.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="108.78,-237.69 106.5,-231.19 104.23,-237.69 108.78,-237.69"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M106.5,-194.66C106.5,-187.99 106.5,-180.22 106.5,-172.86"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="108.78,-172.77 106.5,-166.27 104.23,-172.77 108.78,-172.77"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M106.5,-123.72C106.5,-117.7 106.5,-111.04 106.5,-104.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="108.78,-104.78 106.5,-98.28 104.23,-104.78 108.78,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M106.5,-61.97C106.5,-56.06 106.5,-49.33 106.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="108.78,-42.78 106.5,-36.28 104.23,-42.78 108.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M319.5,-259.78C319.5,-254.01 319.5,-247.41 319.5,-241.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="321.78,-240.82 319.5,-234.32 317.23,-240.82 321.78,-240.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M162.5,-296C162.5,-296 50.5,-296 50.5,-296 44.5,-296 38.5,-290 38.5,-284 38.5,-284 38.5,-272 38.5,-272 38.5,-266 44.5,-260 50.5,-260 50.5,-260 162.5,-260 162.5,-260 168.5,-260 174.5,-266 174.5,-272 174.5,-272 174.5,-284 174.5,-284 174.5,-290 168.5,-296 162.5,-296"/>
+<text text-anchor="middle" x="106.5" y="-274.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Project + lockfile</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M201,-231C201,-231 12,-231 12,-231 6,-231 0,-225 0,-219 0,-219 0,-207 0,-207 0,-201 6,-195 12,-195 12,-195 201,-195 201,-195 207,-195 213,-201 213,-207 213,-207 213,-219 213,-219 213,-225 207,-231 201,-231"/>
+<text text-anchor="middle" x="106.5" y="-209.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Isolated Python environment</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M183,-166C183,-166 30,-166 30,-166 24,-166 18,-160 18,-154 18,-154 18,-136 18,-136 18,-130 24,-124 30,-124 30,-124 183,-124 183,-124 189,-124 195,-130 195,-136 195,-136 195,-154 195,-154 195,-160 189,-166 183,-166"/>
+<text text-anchor="middle" x="106.5" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Notebook kernel (same</text>
+<text text-anchor="middle" x="106.5" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">interpreter)</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M160.5,-98C160.5,-98 52.5,-98 52.5,-98 46.5,-98 40.5,-92 40.5,-86 40.5,-86 40.5,-74 40.5,-74 40.5,-68 46.5,-62 52.5,-62 52.5,-62 160.5,-62 160.5,-62 166.5,-62 172.5,-68 172.5,-74 172.5,-74 172.5,-86 172.5,-86 172.5,-92 166.5,-98 160.5,-98"/>
+<text text-anchor="middle" x="106.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Restart + run all</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M173,-36C173,-36 40,-36 40,-36 34,-36 28,-30 28,-24 28,-24 28,-12 28,-12 28,-6 34,0 40,0 40,0 173,0 173,0 179,0 185,-6 185,-12 185,-12 185,-24 185,-24 185,-30 179,-36 173,-36"/>
+<text text-anchor="middle" x="106.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Reproducible output</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M377.5,-296C377.5,-296 261.5,-296 261.5,-296 255.5,-296 249.5,-290 249.5,-284 249.5,-284 249.5,-272 249.5,-272 249.5,-266 255.5,-260 261.5,-260 261.5,-260 377.5,-260 377.5,-260 383.5,-260 389.5,-266 389.5,-272 389.5,-272 389.5,-284 389.5,-284 389.5,-290 383.5,-296 377.5,-296"/>
+<text text-anchor="middle" x="319.5" y="-274.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Wrong interpreter</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M395.5,-234C395.5,-234 243.5,-234 243.5,-234 237.5,-234 231.5,-228 231.5,-222 231.5,-222 231.5,-204 231.5,-204 231.5,-198 237.5,-192 243.5,-192 243.5,-192 395.5,-192 395.5,-192 401.5,-192 407.5,-198 407.5,-204 407.5,-204 407.5,-222 407.5,-222 407.5,-228 401.5,-234 395.5,-234"/>
+<text text-anchor="middle" x="319.5" y="-216.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Missing or mismatched</text>
+<text text-anchor="middle" x="319.5" y="-202.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">packages</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="654.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="682.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="706.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Create a Python 3.11 environment, install NumPy and restart the kernel before running all cells.</text><text x="68" y="739.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="763.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Installing into the wrong interpreter or relying on stale notebook variables.</text></svg>

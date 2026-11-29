@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 973" width="1080" height="973" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Secure scanners, CI identities and exceptions</title><desc id="lesson-description">Scanner action → Pin full commit SHA + verify release → Isolated runner. Isolated runner → Read-only scan job → Findings. Protected release job → Short-lived OIDC identity → Deploy. Findings → Reviewed policy / expiring exception. Worked example: A compromised scanner can exfiltrate CI secrets; run untrusted scanning without deployment credentials and isolate permissions.. Caution: A pinned malicious version is still malicious; review provenance and advisories, rotate when compromised.</desc><rect x="0" y="0" width="1080" height="973" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSS06-L04  /  DevSecOps &amp; supply chain</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Secure scanners, CI identities and exceptions</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="187.26" y="0" width="705.47" height="614.27"
+ viewBox="0.00 0.00 440.92 383.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 370.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-321.78C105,-316.01 105,-309.41 105,-303.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-302.82 105,-296.32 102.73,-302.82 107.28,-302.82"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-253.72C105,-247.7 105,-241.04 105,-234.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-234.78 105,-228.28 102.73,-234.78 107.28,-234.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-191.97C105,-186.06 105,-179.33 105,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-172.78 105,-166.28 102.73,-172.78 107.28,-172.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-129.97C105,-124.06 105,-117.33 105,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-110.78 105,-104.28 102.73,-110.78 107.28,-110.78"/>
+</g>
+<!-- n4&#45;&gt;n8 -->
+<g id="edge7" class="edge">
+<title>n4&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-67.78C105,-62.01 105,-55.41 105,-49.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-48.82 105,-42.32 102.73,-48.82 107.28,-48.82"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M322,-321.78C322,-314.98 322,-307.04 322,-299.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="324.28,-299.69 322,-293.19 319.73,-299.69 324.28,-299.69"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M322,-256.78C322,-249.98 322,-242.04 322,-234.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="324.28,-234.69 322,-228.19 319.73,-234.69 324.28,-234.69"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M154,-358C154,-358 56,-358 56,-358 50,-358 44,-352 44,-346 44,-346 44,-334 44,-334 44,-328 50,-322 56,-322 56,-322 154,-322 154,-322 160,-322 166,-328 166,-334 166,-334 166,-346 166,-346 166,-352 160,-358 154,-358"/>
+<text text-anchor="middle" x="105" y="-336.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Scanner action</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M198,-296C198,-296 12,-296 12,-296 6,-296 0,-290 0,-284 0,-284 0,-266 0,-266 0,-260 6,-254 12,-254 12,-254 198,-254 198,-254 204,-254 210,-260 210,-266 210,-266 210,-284 210,-284 210,-290 204,-296 198,-296"/>
+<text text-anchor="middle" x="105" y="-278.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Pin full commit SHA + verify</text>
+<text text-anchor="middle" x="105" y="-264.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">release</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M154.5,-228C154.5,-228 55.5,-228 55.5,-228 49.5,-228 43.5,-222 43.5,-216 43.5,-216 43.5,-204 43.5,-204 43.5,-198 49.5,-192 55.5,-192 55.5,-192 154.5,-192 154.5,-192 160.5,-192 166.5,-198 166.5,-204 166.5,-204 166.5,-216 166.5,-216 166.5,-222 160.5,-228 154.5,-228"/>
+<text text-anchor="middle" x="105" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Isolated runner</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M167.5,-166C167.5,-166 42.5,-166 42.5,-166 36.5,-166 30.5,-160 30.5,-154 30.5,-154 30.5,-142 30.5,-142 30.5,-136 36.5,-130 42.5,-130 42.5,-130 167.5,-130 167.5,-130 173.5,-130 179.5,-136 179.5,-142 179.5,-142 179.5,-154 179.5,-154 179.5,-160 173.5,-166 167.5,-166"/>
+<text text-anchor="middle" x="105" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Read&#45;only scan job</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M131.5,-104C131.5,-104 78.5,-104 78.5,-104 72.5,-104 66.5,-98 66.5,-92 66.5,-92 66.5,-80 66.5,-80 66.5,-74 72.5,-68 78.5,-68 78.5,-68 131.5,-68 131.5,-68 137.5,-68 143.5,-74 143.5,-80 143.5,-80 143.5,-92 143.5,-92 143.5,-98 137.5,-104 131.5,-104"/>
+<text text-anchor="middle" x="105" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Findings</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M392,-358C392,-358 252,-358 252,-358 246,-358 240,-352 240,-346 240,-346 240,-334 240,-334 240,-328 246,-322 252,-322 252,-322 392,-322 392,-322 398,-322 404,-328 404,-334 404,-334 404,-346 404,-346 404,-352 398,-358 392,-358"/>
+<text text-anchor="middle" x="322" y="-336.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Protected release job</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M403,-293C403,-293 241,-293 241,-293 235,-293 229,-287 229,-281 229,-281 229,-269 229,-269 229,-263 235,-257 241,-257 241,-257 403,-257 403,-257 409,-257 415,-263 415,-269 415,-269 415,-281 415,-281 415,-287 409,-293 403,-293"/>
+<text text-anchor="middle" x="322" y="-271.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Short&#45;lived OIDC identity</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M344,-228C344,-228 300,-228 300,-228 294,-228 288,-222 288,-216 288,-216 288,-204 288,-204 288,-198 294,-192 300,-192 300,-192 344,-192 344,-192 350,-192 356,-198 356,-204 356,-204 356,-216 356,-216 356,-222 350,-228 344,-228"/>
+<text text-anchor="middle" x="322" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Deploy</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M190.5,-42C190.5,-42 19.5,-42 19.5,-42 13.5,-42 7.5,-36 7.5,-30 7.5,-30 7.5,-12 7.5,-12 7.5,-6 13.5,0 19.5,0 19.5,0 190.5,0 190.5,0 196.5,0 202.5,-6 202.5,-12 202.5,-12 202.5,-30 202.5,-30 202.5,-36 196.5,-42 190.5,-42"/>
+<text text-anchor="middle" x="105" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Reviewed policy / expiring</text>
+<text text-anchor="middle" x="105" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">exception</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="753.272" width="984" height="194" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="781.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="805.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A compromised scanner can exfiltrate CI secrets; run untrusted scanning without deployment</text><text x="68" y="828.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">credentials and isolate permissions.</text><text x="68" y="861.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="885.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A pinned malicious version is still malicious; review provenance and advisories, rotate when</text><text x="68" y="908.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">compromised.</text></svg>

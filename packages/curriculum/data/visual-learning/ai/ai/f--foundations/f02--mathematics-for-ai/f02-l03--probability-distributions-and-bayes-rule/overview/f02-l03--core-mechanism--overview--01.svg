@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 732" width="1080" height="732" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Probability, distributions and Bayes rule</title><desc id="lesson-description">10,000 people → 100 with condition → 90 test positive. 10,000 people → 9,900 without condition → 495 test positive. 90 test positive → Posterior 90 / 585 ≈ 15.4%. 495 test positive → Posterior 90 / 585 ≈ 15.4%. Worked example: A rare condition has a positive test; combine sensitivity, specificity and prevalence to calculate posterior probability.. Caution: Confusing P(test positive given condition) with P(condition given test positive).</desc><rect x="0" y="0" width="1080" height="732" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">F02-L03  /  Foundations</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Probability, distributions and Bayes rule</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="243.26" y="0" width="593.47" height="396.67"
+ viewBox="0.00 0.00 370.92 247.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 234.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M138.17,-185.97C127.7,-179.06 115.5,-171.03 104.52,-163.78"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="105.58,-161.75 98.9,-160.08 103.07,-165.55 105.58,-161.75"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M189.83,-185.97C200.3,-179.06 212.5,-171.03 223.48,-163.78"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="224.93,-165.55 229.1,-160.08 222.42,-161.75 224.93,-165.55"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M77.54,-123.97C79.15,-117.94 80.99,-111.05 82.71,-104.57"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="84.91,-105.15 84.39,-98.28 80.52,-103.98 84.91,-105.15"/>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M110.01,-61.97C118.29,-55.25 127.89,-47.47 136.63,-40.38"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="138.32,-41.94 141.94,-36.08 135.46,-38.4 138.32,-41.94"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M252.45,-123.97C251.56,-118.06 250.55,-111.33 249.6,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="251.81,-104.37 248.59,-98.28 247.31,-105.05 251.81,-104.37"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M222.44,-61.97C212.98,-55.13 201.97,-47.17 192.02,-39.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="193.22,-38.04 186.62,-36.08 190.56,-41.73 193.22,-38.04"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M211,-222C211,-222 117,-222 117,-222 111,-222 105,-216 105,-210 105,-210 105,-198 105,-198 105,-192 111,-186 117,-186 117,-186 211,-186 211,-186 217,-186 223,-192 223,-198 223,-198 223,-210 223,-210 223,-216 217,-222 211,-222"/>
+<text text-anchor="middle" x="164" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">10,000 people</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M134,-160C134,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 134,-124 134,-124 140,-124 146,-130 146,-136 146,-136 146,-148 146,-148 146,-154 140,-160 134,-160"/>
+<text text-anchor="middle" x="73" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">100 with condition</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M139.5,-98C139.5,-98 38.5,-98 38.5,-98 32.5,-98 26.5,-92 26.5,-86 26.5,-86 26.5,-74 26.5,-74 26.5,-68 32.5,-62 38.5,-62 38.5,-62 139.5,-62 139.5,-62 145.5,-62 151.5,-68 151.5,-74 151.5,-74 151.5,-86 151.5,-86 151.5,-92 145.5,-98 139.5,-98"/>
+<text text-anchor="middle" x="89" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">90 test positive</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M333,-160C333,-160 177,-160 177,-160 171,-160 165,-154 165,-148 165,-148 165,-136 165,-136 165,-130 171,-124 177,-124 177,-124 333,-124 333,-124 339,-124 345,-130 345,-136 345,-136 345,-148 345,-148 345,-154 339,-160 333,-160"/>
+<text text-anchor="middle" x="255" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">9,900 without condition</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M301,-98C301,-98 191,-98 191,-98 185,-98 179,-92 179,-86 179,-86 179,-74 179,-74 179,-68 185,-62 191,-62 191,-62 301,-62 301,-62 307,-62 313,-68 313,-74 313,-74 313,-86 313,-86 313,-92 307,-98 301,-98"/>
+<text text-anchor="middle" x="246" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">495 test positive</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M252,-36C252,-36 74,-36 74,-36 68,-36 62,-30 62,-24 62,-24 62,-12 62,-12 62,-6 68,0 74,0 74,0 252,0 252,0 258,0 264,-6 264,-12 264,-12 264,-24 264,-24 264,-30 258,-36 252,-36"/>
+<text text-anchor="middle" x="163" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Posterior 90 / 585 ≈ 15.4%</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="535.672" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="563.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="587.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A rare condition has a positive test; combine sensitivity, specificity and prevalence to calculate</text><text x="68" y="610.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">posterior probability.</text><text x="68" y="643.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="667.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Confusing P(test positive given condition) with P(condition given test positive).</text></svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 480" width="1080" height="480" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Python for problem solving</title><desc id="lesson-description">Input [3,1,3] → List: ordered sequence. Input [3,1,3] → Dict counts: 3→2, 1→1. Input [3,1,3] → Deque: popleft → 3. Input [3,1,3] → Min-heap: pop → 1. Worked example: A queue uses deque.popleft rather than list.pop(0).. Caution: Mutating a list while iterating can skip items.</desc><rect x="0" y="0" width="1080" height="480" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA00-L01  /  Programming foundations</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Python for problem solving</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="50.00" y="0" width="980.00" height="167.64"
+ viewBox="0.00 0.00 724.42 123.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 110.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M315.98,-67.78C276,-59.25 220.12,-47.32 173.63,-37.39"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="173.97,-35.14 167.14,-36 173.02,-39.59 173.97,-35.14"/>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M343.23,-61.97C332.99,-55.06 321.07,-47.03 310.33,-39.78"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="311.49,-37.82 304.83,-36.08 308.95,-41.6 311.49,-37.82"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M394.05,-61.97C404.41,-55.06 416.46,-47.03 427.33,-39.78"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="428.74,-41.57 432.89,-36.08 426.22,-37.79 428.74,-41.57"/>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M421.13,-66.71C457.09,-58.32 505.41,-47.04 546.03,-37.55"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="546.67,-39.74 552.49,-36.05 545.64,-35.31 546.67,-39.74"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M409,-98C409,-98 328,-98 328,-98 322,-98 316,-92 316,-86 316,-86 316,-74 316,-74 316,-68 322,-62 328,-62 328,-62 409,-62 409,-62 415,-62 421,-68 421,-74 421,-74 421,-86 421,-86 421,-92 415,-98 409,-98"/>
+<text text-anchor="middle" x="368.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Input [3,1,3]</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M163,-36C163,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 163,0 163,0 169,0 175,-6 175,-12 175,-12 175,-24 175,-24 175,-30 169,-36 163,-36"/>
+<text text-anchor="middle" x="87.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">List: ordered sequence</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M353,-36C353,-36 206,-36 206,-36 200,-36 194,-30 194,-24 194,-24 194,-12 194,-12 194,-6 200,0 206,0 206,0 353,0 353,0 359,0 365,-6 365,-12 365,-12 365,-24 365,-24 365,-30 359,-36 353,-36"/>
+<text text-anchor="middle" x="279.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Dict counts: 3→2, 1→1</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M521,-36C521,-36 396,-36 396,-36 390,-36 384,-30 384,-24 384,-24 384,-12 384,-12 384,-6 390,0 396,0 396,0 521,0 521,0 527,0 533,-6 533,-12 533,-12 533,-24 533,-24 533,-30 527,-36 521,-36"/>
+<text text-anchor="middle" x="458.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Deque: popleft → 3</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M686.5,-36C686.5,-36 564.5,-36 564.5,-36 558.5,-36 552.5,-30 552.5,-24 552.5,-24 552.5,-12 552.5,-12 552.5,-6 558.5,0 564.5,0 564.5,0 686.5,0 686.5,0 692.5,0 698.5,-6 698.5,-12 698.5,-12 698.5,-24 698.5,-24 698.5,-30 692.5,-36 686.5,-36"/>
+<text text-anchor="middle" x="625.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Min&#45;heap: pop → 1</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="306.63976698600266" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="334.63976698600266" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="358.63976698600266" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A queue uses deque.popleft rather than list.pop(0).</text><text x="68" y="391.63976698600266" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="415.63976698600266" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Mutating a list while iterating can skip items.</text></svg>

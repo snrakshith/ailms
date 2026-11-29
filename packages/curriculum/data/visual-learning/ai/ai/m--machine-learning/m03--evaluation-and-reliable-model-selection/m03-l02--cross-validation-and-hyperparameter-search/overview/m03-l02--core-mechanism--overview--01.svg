@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Cross-validation and hyperparameter search</title><desc id="lesson-description">Grouped development data → Fold 1: hold out group A → CV score. Grouped development data → Fold 2: hold out group B → CV score. Grouped development data → Fold 3: hold out group C → CV score. CV score → Choose hyperparameters → Refit on development data → Untouched test set. Worked example: Tune forest depth and leaf size with grouped folds.. Caution: Repeatedly tuning against the final test set invalidates it.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">M03-L02  /  Machine Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Cross-validation and hyperparameter search</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="52.06" y="0" width="975.87" height="595.07"
+ viewBox="0.00 0.00 609.92 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M234.94,-309.97C209.9,-302.49 180.41,-293.69 154.66,-286"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="155.08,-283.76 148.2,-284.08 153.78,-288.11 155.08,-283.76"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292,-309.97C292,-304.06 292,-297.33 292,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.28,-290.78 292,-284.28 289.73,-290.78 294.28,-290.78"/>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M349.06,-309.97C374.1,-302.49 403.59,-293.69 429.34,-286"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="430.22,-288.11 435.8,-284.08 428.92,-283.76 430.22,-288.11"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M148.06,-247.97C178.71,-238.82 216.02,-227.68 244.98,-219.04"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="245.82,-221.16 251.4,-217.12 244.52,-216.8 245.82,-221.16"/>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292,-185.97C292,-180.06 292,-173.33 292,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.28,-166.78 292,-160.28 289.73,-166.78 294.28,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292,-247.97C292,-242.06 292,-235.33 292,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.28,-228.78 292,-222.28 289.73,-228.78 294.28,-228.78"/>
+</g>
+<!-- n4&#45;&gt;n2 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M435.94,-247.97C405.29,-238.82 367.98,-227.68 339.02,-219.04"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="339.48,-216.8 332.6,-217.12 338.18,-221.16 339.48,-216.8"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge8" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292,-123.97C292,-118.06 292,-111.33 292,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.28,-104.78 292,-98.28 289.73,-104.78 294.28,-104.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge9" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292,-61.97C292,-56.06 292,-49.33 292,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.28,-42.78 292,-36.28 289.73,-42.78 294.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M382.5,-346C382.5,-346 201.5,-346 201.5,-346 195.5,-346 189.5,-340 189.5,-334 189.5,-334 189.5,-322 189.5,-322 189.5,-316 195.5,-310 201.5,-310 201.5,-310 382.5,-310 382.5,-310 388.5,-310 394.5,-316 394.5,-322 394.5,-322 394.5,-334 394.5,-334 394.5,-340 388.5,-346 382.5,-346"/>
+<text text-anchor="middle" x="292" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Grouped development data</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M170,-284C170,-284 12,-284 12,-284 6,-284 0,-278 0,-272 0,-272 0,-260 0,-260 0,-254 6,-248 12,-248 12,-248 170,-248 170,-248 176,-248 182,-254 182,-260 182,-260 182,-272 182,-272 182,-278 176,-284 170,-284"/>
+<text text-anchor="middle" x="91" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Fold 1: hold out group A</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M320.5,-222C320.5,-222 263.5,-222 263.5,-222 257.5,-222 251.5,-216 251.5,-210 251.5,-210 251.5,-198 251.5,-198 251.5,-192 257.5,-186 263.5,-186 263.5,-186 320.5,-186 320.5,-186 326.5,-186 332.5,-192 332.5,-198 332.5,-198 332.5,-210 332.5,-210 332.5,-216 326.5,-222 320.5,-222"/>
+<text text-anchor="middle" x="292" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">CV score</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M371,-284C371,-284 213,-284 213,-284 207,-284 201,-278 201,-272 201,-272 201,-260 201,-260 201,-254 207,-248 213,-248 213,-248 371,-248 371,-248 377,-248 383,-254 383,-260 383,-260 383,-272 383,-272 383,-278 377,-284 371,-284"/>
+<text text-anchor="middle" x="292" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Fold 2: hold out group B</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M572,-284C572,-284 414,-284 414,-284 408,-284 402,-278 402,-272 402,-272 402,-260 402,-260 402,-254 408,-248 414,-248 414,-248 572,-248 572,-248 578,-248 584,-254 584,-260 584,-260 584,-272 584,-272 584,-278 578,-284 572,-284"/>
+<text text-anchor="middle" x="493" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Fold 3: hold out group C</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M375,-160C375,-160 209,-160 209,-160 203,-160 197,-154 197,-148 197,-148 197,-136 197,-136 197,-130 203,-124 209,-124 209,-124 375,-124 375,-124 381,-124 387,-130 387,-136 387,-136 387,-148 387,-148 387,-154 381,-160 375,-160"/>
+<text text-anchor="middle" x="292" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Choose hyperparameters</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M380,-98C380,-98 204,-98 204,-98 198,-98 192,-92 192,-86 192,-86 192,-74 192,-74 192,-68 198,-62 204,-62 204,-62 380,-62 380,-62 386,-62 392,-68 392,-74 392,-74 392,-86 392,-86 392,-92 386,-98 380,-98"/>
+<text text-anchor="middle" x="292" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Refit on development data</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M354.5,-36C354.5,-36 229.5,-36 229.5,-36 223.5,-36 217.5,-30 217.5,-24 217.5,-24 217.5,-12 217.5,-12 217.5,-6 223.5,0 229.5,0 229.5,0 354.5,0 354.5,0 360.5,0 366.5,-6 366.5,-12 366.5,-12 366.5,-24 366.5,-24 366.5,-30 360.5,-36 354.5,-36"/>
+<text text-anchor="middle" x="292" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Untouched test set</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Tune forest depth and leaf size with grouped folds.</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Repeatedly tuning against the final test set invalidates it.</text></svg>

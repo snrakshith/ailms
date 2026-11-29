@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 808" width="1080" height="808" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Filtering, edges and morphology</title><desc id="lesson-description">Noisy binary image → Opening: erode then dilate → Clean mask → Edge detection → Object boundaries. Worked example: Clean a noisy binary mask and detect edges around a shape.. Caution: Over-smoothing removes important detail; morphology depends on kernel and polarity.</desc><rect x="0" y="0" width="1080" height="808" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">C01-L02  /  Computer Vision</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Filtering, edges and morphology</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="357.66" y="0" width="364.67" height="495.87"
+ viewBox="0.00 0.00 227.92 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101,-247.97C101,-242.06 101,-235.33 101,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.28,-228.78 101,-222.28 98.73,-228.78 103.28,-228.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101,-185.97C101,-180.06 101,-173.33 101,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.28,-166.78 101,-160.28 98.73,-166.78 103.28,-166.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101,-123.97C101,-118.06 101,-111.33 101,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.28,-104.78 101,-98.28 98.73,-104.78 103.28,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101,-61.97C101,-56.06 101,-49.33 101,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.28,-42.78 101,-36.28 98.73,-42.78 103.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M164,-284C164,-284 38,-284 38,-284 32,-284 26,-278 26,-272 26,-272 26,-260 26,-260 26,-254 32,-248 38,-248 38,-248 164,-248 164,-248 170,-248 176,-254 176,-260 176,-260 176,-272 176,-272 176,-278 170,-284 164,-284"/>
+<text text-anchor="middle" x="101" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Noisy binary image</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M190,-222C190,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 190,-186 190,-186 196,-186 202,-192 202,-198 202,-198 202,-210 202,-210 202,-216 196,-222 190,-222"/>
+<text text-anchor="middle" x="101" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Opening: erode then dilate</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M139,-160C139,-160 63,-160 63,-160 57,-160 51,-154 51,-148 51,-148 51,-136 51,-136 51,-130 57,-124 63,-124 63,-124 139,-124 139,-124 145,-124 151,-130 151,-136 151,-136 151,-148 151,-148 151,-154 145,-160 139,-160"/>
+<text text-anchor="middle" x="101" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Clean mask</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M150.5,-98C150.5,-98 51.5,-98 51.5,-98 45.5,-98 39.5,-92 39.5,-86 39.5,-86 39.5,-74 39.5,-74 39.5,-68 45.5,-62 51.5,-62 51.5,-62 150.5,-62 150.5,-62 156.5,-62 162.5,-68 162.5,-74 162.5,-74 162.5,-86 162.5,-86 162.5,-92 156.5,-98 150.5,-98"/>
+<text text-anchor="middle" x="101" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Edge detection</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M161,-36C161,-36 41,-36 41,-36 35,-36 29,-30 29,-24 29,-24 29,-12 29,-12 29,-6 35,0 41,0 41,0 161,0 161,0 167,0 173,-6 173,-12 173,-12 173,-24 173,-24 173,-30 167,-36 161,-36"/>
+<text text-anchor="middle" x="101" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Object boundaries</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Clean a noisy binary mask and detect edges around a shape.</text><text x="68" y="719.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="743.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Over-smoothing removes important detail; morphology depends on kernel and polarity.</text></svg>

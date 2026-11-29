@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Replica 1: gradient 2"];
+n1 [label="All-reduce sum = 8"];
+n2 [label="Replica 2: gradient 6"];
+n3 [label="Divide by 2: gradient 4"];
+n4 [label="Same update on both replicas"];
+n0 -> n1;
+n2 -> n1;
+n1 -> n3;
+n3 -> n4;
+}

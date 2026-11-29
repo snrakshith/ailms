@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 627" width="1080" height="627" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 37 — Backtracking Fundamentals</title><desc id="lesson-description">[] → skip 1 → skip 2: []. skip 1 → take 2: [2]. [] → take 1 → skip 2: [1]. take 1 → take 2: [1§2]. Every element has two choices; record each leaf, then undo choices.. Worked example: [1,2] produces [],[2],[1],[1,2] in exclude-first order.. Caution: Appending the same list object corrupts earlier answers.</desc><rect x="0" y="0" width="1080" height="627" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA09-L01  /  Graphs &amp; search</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 37 — Backtracking Fundamentals</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Subset decision tree (exclude first)</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="60.22" y="0" width="959.57" height="314.74"
+ viewBox="0.00 0.00 599.73 196.71" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 183.75)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M254.34,-135.24C243.39,-125.7 229.11,-113.26 217.69,-103.31"/>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M288.44,-135.24C299.54,-125.7 314.02,-113.26 325.59,-103.31"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M168.37,-70.91C145.66,-60.66 114.41,-46.57 90.84,-35.94"/>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M198.28,-65.32C198.28,-57.27 198.28,-47.91 198.28,-39.87"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M345.28,-65.32C345.28,-57.27 345.28,-47.91 345.28,-39.87"/>
+</g>
+<!-- n4&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M377.39,-71.22C401.87,-61.18 435.66,-47.31 461.62,-36.66"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" cx="271.28" cy="-150.99" rx="27" ry="19.6"/>
+<text text-anchor="middle" x="271.28" y="-147.59" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">[]</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="198.28" cy="-85.4" rx="43.68" ry="19.6"/>
+<text text-anchor="middle" x="198.28" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">skip 1</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="57.28" cy="-19.8" rx="57.05" ry="19.6"/>
+<text text-anchor="middle" x="57.28" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">skip 2: []</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="198.28" cy="-19.8" rx="65.11" ry="19.6"/>
+<text text-anchor="middle" x="198.28" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">take 2: [2]</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="345.28" cy="-85.4" rx="45.01" ry="19.6"/>
+<text text-anchor="middle" x="345.28" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">take 1</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="345.28" cy="-19.8" rx="62.87" ry="19.6"/>
+<text text-anchor="middle" x="345.28" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">skip 2: [1]</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="500.28" cy="-19.8" rx="73.58" ry="19.6"/>
+<text text-anchor="middle" x="500.28" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">take 2: [1,2]</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="453.73600000000005" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="481.73600000000005" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="505.73600000000005" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Every element has two choices; record each leaf, then undo choices.</text><text x="68" y="538.7360000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="562.7360000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Appending the same list object corrupts earlier answers.</text></svg>

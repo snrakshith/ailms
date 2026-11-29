@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 620" width="1080" height="620" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Reflection and evaluator-optimizer agents</title><desc id="lesson-description">Draft summary → Evaluator checks required facts. Evaluator checks required facts → Missing facts: revise → Evaluator checks required facts. Evaluator checks required facts → Pass: return. Evaluator checks required facts → Retry cap: stop. Worked example: Generate a short summary, grade missing required facts, then revise once.. Caution: Self-critique can reinforce errors and add unnecessary cost.</desc><rect x="0" y="0" width="1080" height="620" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G05-L03  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Reflection and evaluator-optimizer agents</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Feedback &amp; control flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="184.06" y="0" width="711.87" height="307.07"
+ viewBox="0.00 0.00 444.92 191.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 178.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M152.5,-129.78C152.5,-124.01 152.5,-117.41 152.5,-111.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="154.78,-110.82 152.5,-104.32 150.23,-110.82 154.78,-110.82"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M122.32,-61.72C114.01,-55.06 105.24,-47.62 97.7,-40.85"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="99.03,-38.98 92.7,-36.28 95.97,-42.34 99.03,-38.98"/>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M176.32,-61.72C184.15,-55.06 192.88,-47.62 200.84,-40.85"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="202.73,-42.23 206.2,-36.28 199.78,-38.76 202.73,-42.23"/>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M217.64,-61.98C242.61,-54.31 271.01,-45.58 295.66,-38.01"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="296.63,-40.09 302.17,-36 295.29,-35.74 296.63,-40.09"/>
+</g>
+<!-- n2&#45;&gt;n1 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105.31,-36.07C113.73,-42.63 122.87,-50.24 130.9,-57.36"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="129.39,-59.06 135.74,-61.72 132.43,-55.68 129.39,-59.06"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M201.5,-166C201.5,-166 103.5,-166 103.5,-166 97.5,-166 91.5,-160 91.5,-154 91.5,-154 91.5,-142 91.5,-142 91.5,-136 97.5,-130 103.5,-130 103.5,-130 201.5,-130 201.5,-130 207.5,-130 213.5,-136 213.5,-142 213.5,-142 213.5,-154 213.5,-154 213.5,-160 207.5,-166 201.5,-166"/>
+<text text-anchor="middle" x="152.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Draft summary</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M238.5,-104C238.5,-104 66.5,-104 66.5,-104 60.5,-104 54.5,-98 54.5,-92 54.5,-92 54.5,-74 54.5,-74 54.5,-68 60.5,-62 66.5,-62 66.5,-62 238.5,-62 238.5,-62 244.5,-62 250.5,-68 250.5,-74 250.5,-74 250.5,-92 250.5,-92 250.5,-98 244.5,-104 238.5,-104"/>
+<text text-anchor="middle" x="152.5" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Evaluator checks required</text>
+<text text-anchor="middle" x="152.5" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">facts</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M145,-36C145,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 145,0 145,0 151,0 157,-6 157,-12 157,-12 157,-24 157,-24 157,-30 151,-36 145,-36"/>
+<text text-anchor="middle" x="78.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Missing facts: revise</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M265,-36C265,-36 188,-36 188,-36 182,-36 176,-30 176,-24 176,-24 176,-12 176,-12 176,-6 182,0 188,0 188,0 265,0 265,0 271,0 277,-6 277,-12 277,-12 277,-24 277,-24 277,-30 271,-36 265,-36"/>
+<text text-anchor="middle" x="226.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Pass: return</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M407,-36C407,-36 308,-36 308,-36 302,-36 296,-30 296,-24 296,-24 296,-12 296,-12 296,-6 302,0 308,0 308,0 407,0 407,0 413,0 419,-6 419,-12 419,-12 419,-24 419,-24 419,-30 413,-36 407,-36"/>
+<text text-anchor="middle" x="357.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Retry cap: stop</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="446.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="474.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="498.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Generate a short summary, grade missing required facts, then revise once.</text><text x="68" y="531.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="555.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Self-critique can reinforce errors and add unnecessary cost.</text></svg>

@@ -112,6 +112,8 @@ export type LessonResource = {
   altText?: string;
   caption?: string;
   primaryVisual?: boolean;
+  visualType?:
+    'overview' | 'scenario' | 'subtopic' | 'trace' | 'animation' | 'playground' | 'mindmap';
 };
 export type LibraryResource = LessonResource & {
   pathId: string;

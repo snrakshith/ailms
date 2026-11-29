@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 718" width="1080" height="718" role="img" aria-labelledby="title description"><title id="title">Hybrid retrieval</title><desc id="description">Query → Keyword retrieval. Query → Dense retrieval. Keyword retrieval → Fuse ranked candidates. Dense retrieval → Fuse ranked candidates → Rerank top candidates → Ground answer in selected sources</desc><rect width="1080" height="718" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G03-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Hybrid retrieval</text><svg x="248.37" y="118" width="583.27" height="567.12"
+ viewBox="0.00 0.00 343.10 333.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 322.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M189,-312C189,-312 141,-312 141,-312 135,-312 129,-306 129,-300 129,-300 129,-288 129,-288 129,-282 135,-276 141,-276 141,-276 189,-276 189,-276 195,-276 201,-282 201,-288 201,-288 201,-300 201,-300 201,-306 195,-312 189,-312"/>
+<text text-anchor="middle" x="165" y="-290.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Query</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M146,-247C146,-247 12,-247 12,-247 6,-247 0,-241 0,-235 0,-235 0,-223 0,-223 0,-217 6,-211 12,-211 12,-211 146,-211 146,-211 152,-211 158,-217 158,-223 158,-223 158,-235 158,-235 158,-241 152,-247 146,-247"/>
+<text text-anchor="middle" x="79" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Keyword retrieval</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M141.5,-275.78C131.26,-268.28 119.15,-259.41 108.33,-251.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="109.57,-249.35 102.47,-247.19 106.67,-253.31 109.57,-249.35"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M309.5,-247C309.5,-247 192.5,-247 192.5,-247 186.5,-247 180.5,-241 180.5,-235 180.5,-235 180.5,-223 180.5,-223 180.5,-217 186.5,-211 192.5,-211 192.5,-211 309.5,-211 309.5,-211 315.5,-211 321.5,-217 321.5,-223 321.5,-223 321.5,-235 321.5,-235 321.5,-241 315.5,-247 309.5,-247"/>
+<text text-anchor="middle" x="251" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Dense retrieval</text>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M188.5,-275.78C198.74,-268.28 210.85,-259.41 221.67,-251.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="223.33,-253.31 227.53,-247.19 220.43,-249.35 223.33,-253.31"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M255,-182C255,-182 75,-182 75,-182 69,-182 63,-176 63,-170 63,-170 63,-158 63,-158 63,-152 69,-146 75,-146 75,-146 255,-146 255,-146 261,-146 267,-152 267,-158 267,-158 267,-170 267,-170 267,-176 261,-182 255,-182"/>
+<text text-anchor="middle" x="165" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Fuse ranked candidates</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M102.5,-210.78C112.74,-203.28 124.85,-194.41 135.67,-186.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="137.33,-188.31 141.53,-182.19 134.43,-184.35 137.33,-188.31"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M227.5,-210.78C217.26,-203.28 205.15,-194.41 194.33,-186.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="195.57,-184.35 188.47,-182.19 192.67,-188.31 195.57,-184.35"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M250.5,-117C250.5,-117 79.5,-117 79.5,-117 73.5,-117 67.5,-111 67.5,-105 67.5,-105 67.5,-93 67.5,-93 67.5,-87 73.5,-81 79.5,-81 79.5,-81 250.5,-81 250.5,-81 256.5,-81 262.5,-87 262.5,-93 262.5,-93 262.5,-105 262.5,-105 262.5,-111 256.5,-117 250.5,-117"/>
+<text text-anchor="middle" x="165" y="-95.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Rerank top candidates</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M165,-145.78C165,-139.26 165,-131.69 165,-124.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="167.45,-124.19 165,-117.19 162.55,-124.19 167.45,-124.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M266,-52C266,-52 64,-52 64,-52 58,-52 52,-46 52,-40 52,-40 52,-12 52,-12 52,-6 58,0 64,0 64,0 266,0 266,0 272,0 278,-6 278,-12 278,-12 278,-40 278,-40 278,-46 272,-52 266,-52"/>
+<text text-anchor="middle" x="165" y="-31" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Ground answer in selected</text>
+<text text-anchor="middle" x="165" y="-14" font-family="DejaVu Sans" font-size="15.00" fill="#193049">sources</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M165,-80.81C165,-74.35 165,-66.77 165,-59.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="167.45,-59.08 165,-52.09 162.55,-59.09 167.45,-59.08"/>
+</g>
+</g>
+</svg>
+</svg>

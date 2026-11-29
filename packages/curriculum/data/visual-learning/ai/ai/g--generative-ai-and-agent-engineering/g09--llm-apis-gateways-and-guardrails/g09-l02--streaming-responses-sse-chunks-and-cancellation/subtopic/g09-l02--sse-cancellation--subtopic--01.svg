@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 417" width="1080" height="417" role="img" aria-labelledby="title description"><title id="title">Sse cancellation</title><desc id="description">Client opens stream → Server sends SSE events → Client renders partial output. Client disconnects → Cancel upstream if supported → Release resources. Server sends SSE events → Completion event</desc><rect width="1080" height="417" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G09-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Sse cancellation</text><svg x="40.00" y="118" width="1000.00" height="266.06"
+ viewBox="0.00 0.00 705.10 187.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 176.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M290.5,-166C290.5,-166 137.5,-166 137.5,-166 131.5,-166 125.5,-160 125.5,-154 125.5,-154 125.5,-142 125.5,-142 125.5,-136 131.5,-130 137.5,-130 137.5,-130 290.5,-130 290.5,-130 296.5,-130 302.5,-136 302.5,-142 302.5,-142 302.5,-154 302.5,-154 302.5,-160 296.5,-166 290.5,-166"/>
+<text text-anchor="middle" x="214" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Client opens stream</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M308,-101C308,-101 120,-101 120,-101 114,-101 108,-95 108,-89 108,-89 108,-77 108,-77 108,-71 114,-65 120,-65 120,-65 308,-65 308,-65 314,-65 320,-71 320,-77 320,-77 320,-89 320,-89 320,-95 314,-101 308,-101"/>
+<text text-anchor="middle" x="214" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Server sends SSE events</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M214,-129.78C214,-123.26 214,-115.69 214,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="216.45,-108.19 214,-101.19 211.55,-108.19 216.45,-108.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M228,-36C228,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 228,0 228,0 234,0 240,-6 240,-12 240,-12 240,-24 240,-24 240,-30 234,-36 228,-36"/>
+<text text-anchor="middle" x="120" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Client renders partial output</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M188.31,-64.78C177.02,-57.22 163.64,-48.25 151.73,-40.27"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="152.83,-38.06 145.65,-36.19 150.11,-42.13 152.83,-38.06"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M410,-36C410,-36 274,-36 274,-36 268,-36 262,-30 262,-24 262,-24 262,-12 262,-12 262,-6 268,0 274,0 274,0 410,0 410,0 416,0 422,-6 422,-12 422,-12 422,-24 422,-24 422,-30 416,-36 410,-36"/>
+<text text-anchor="middle" x="342" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Completion event</text>
+</g>
+<!-- n1&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M248.64,-64.95C264.72,-57.04 283.95,-47.57 300.78,-39.29"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="302.14,-41.35 307.33,-36.06 299.97,-36.96 302.14,-41.35"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M629.5,-166C629.5,-166 488.5,-166 488.5,-166 482.5,-166 476.5,-160 476.5,-154 476.5,-154 476.5,-142 476.5,-142 476.5,-136 482.5,-130 488.5,-130 488.5,-130 629.5,-130 629.5,-130 635.5,-130 641.5,-136 641.5,-142 641.5,-142 641.5,-154 641.5,-154 641.5,-160 635.5,-166 629.5,-166"/>
+<text text-anchor="middle" x="559" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Client disconnects</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M671.5,-101C671.5,-101 446.5,-101 446.5,-101 440.5,-101 434.5,-95 434.5,-89 434.5,-89 434.5,-77 434.5,-77 434.5,-71 440.5,-65 446.5,-65 446.5,-65 671.5,-65 671.5,-65 677.5,-65 683.5,-71 683.5,-77 683.5,-77 683.5,-89 683.5,-89 683.5,-95 677.5,-101 671.5,-101"/>
+<text text-anchor="middle" x="559" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Cancel upstream if supported</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M559,-129.78C559,-123.26 559,-115.69 559,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="561.45,-108.19 559,-101.19 556.55,-108.19 561.45,-108.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M627.5,-36C627.5,-36 490.5,-36 490.5,-36 484.5,-36 478.5,-30 478.5,-24 478.5,-24 478.5,-12 478.5,-12 478.5,-6 484.5,0 490.5,0 490.5,0 627.5,0 627.5,0 633.5,0 639.5,-6 639.5,-12 639.5,-12 639.5,-24 639.5,-24 639.5,-30 633.5,-36 627.5,-36"/>
+<text text-anchor="middle" x="559" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Release resources</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M559,-64.78C559,-58.26 559,-50.69 559,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="561.45,-43.19 559,-36.19 556.55,-43.19 561.45,-43.19"/>
+</g>
+</g>
+</svg>
+</svg>

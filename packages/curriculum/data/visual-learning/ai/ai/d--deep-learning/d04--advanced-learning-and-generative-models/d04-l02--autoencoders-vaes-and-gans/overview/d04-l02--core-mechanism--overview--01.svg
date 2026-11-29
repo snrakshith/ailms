@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Autoencoders, VAEs and GANs</title><desc id="lesson-description">Input → Encoder → Latent z → Decoder → Reconstruction. Encoder → VAE: μ and σ → Sample latent z → Decoder. Noise → GAN generator → Synthetic sample → Discriminator. Real sample → Discriminator. Worked example: Train a small autoencoder and inspect reconstruction error and latent structure.. Caution: A good reconstruction score does not guarantee useful generation; GANs may collapse modes.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">D04-L02  /  Deep Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Autoencoders, VAEs and GANs</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="131.66" y="0" width="816.67" height="595.07"
+ viewBox="0.00 0.00 510.42 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M106.5,-309.97C106.5,-304.06 106.5,-297.33 106.5,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="108.78,-290.78 106.5,-284.28 104.23,-290.78 108.78,-290.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M96.9,-247.78C84.95,-226.34 64.51,-189.67 51.26,-165.88"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="53.2,-164.7 48.05,-160.13 49.23,-166.92 53.2,-164.7"/>
+</g>
+<!-- n1&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M118.14,-247.97C122.43,-241.69 127.36,-234.47 131.94,-227.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="133.9,-228.93 135.69,-222.28 130.14,-226.37 133.9,-228.93"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M55.53,-123.97C62.06,-117.44 69.61,-109.89 76.54,-102.96"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="78.23,-104.49 81.22,-98.28 75.01,-101.27 78.23,-104.49"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-61.97C98.5,-56.06 98.5,-49.33 98.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-42.78 98.5,-36.28 96.23,-42.78 100.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M150.91,-185.97C152.09,-180.06 153.43,-173.33 154.7,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="157,-167.1 156.04,-160.28 152.54,-166.21 157,-167.1"/>
+</g>
+<!-- n6&#45;&gt;n3 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M142.18,-123.97C135.54,-117.44 127.87,-109.89 120.83,-102.96"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="122.3,-101.22 116.07,-98.28 119.11,-104.46 122.3,-101.22"/>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge8" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292.5,-309.97C292.5,-304.06 292.5,-297.33 292.5,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.78,-290.78 292.5,-284.28 290.23,-290.78 294.78,-290.78"/>
+</g>
+<!-- n8&#45;&gt;n9 -->
+<g id="edge9" class="edge">
+<title>n8&#45;&gt;n9</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292.5,-247.97C292.5,-242.06 292.5,-235.33 292.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.78,-228.78 292.5,-222.28 290.23,-228.78 294.78,-228.78"/>
+</g>
+<!-- n9&#45;&gt;n10 -->
+<g id="edge10" class="edge">
+<title>n9&#45;&gt;n10</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M312.94,-185.97C320.93,-179.31 330.18,-171.6 338.62,-164.56"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="340.22,-166.19 343.76,-160.28 337.31,-162.7 340.22,-166.19"/>
+</g>
+<!-- n11&#45;&gt;n10 -->
+<g id="edge11" class="edge">
+<title>n11&#45;&gt;n10</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M413.2,-185.97C405.79,-179.44 397.24,-171.89 389.39,-164.96"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="390.47,-162.88 384.09,-160.28 387.46,-166.29 390.47,-162.88"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M122.5,-346C122.5,-346 90.5,-346 90.5,-346 84.5,-346 78.5,-340 78.5,-334 78.5,-334 78.5,-322 78.5,-322 78.5,-316 84.5,-310 90.5,-310 90.5,-310 122.5,-310 122.5,-310 128.5,-310 134.5,-316 134.5,-322 134.5,-322 134.5,-334 134.5,-334 134.5,-340 128.5,-346 122.5,-346"/>
+<text text-anchor="middle" x="106.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Input</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M133,-284C133,-284 80,-284 80,-284 74,-284 68,-278 68,-272 68,-272 68,-260 68,-260 68,-254 74,-248 80,-248 80,-248 133,-248 133,-248 139,-248 145,-254 145,-260 145,-260 145,-272 145,-272 145,-278 139,-284 133,-284"/>
+<text text-anchor="middle" x="106.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Encoder</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M65,-160C65,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 65,-124 65,-124 71,-124 77,-130 77,-136 77,-136 77,-148 77,-148 77,-154 71,-160 65,-160"/>
+<text text-anchor="middle" x="38.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Latent z</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M125.5,-98C125.5,-98 71.5,-98 71.5,-98 65.5,-98 59.5,-92 59.5,-86 59.5,-86 59.5,-74 59.5,-74 59.5,-68 65.5,-62 71.5,-62 71.5,-62 125.5,-62 125.5,-62 131.5,-62 137.5,-68 137.5,-74 137.5,-74 137.5,-86 137.5,-86 137.5,-92 131.5,-98 125.5,-98"/>
+<text text-anchor="middle" x="98.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Decoder</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M147.5,-36C147.5,-36 49.5,-36 49.5,-36 43.5,-36 37.5,-30 37.5,-24 37.5,-24 37.5,-12 37.5,-12 37.5,-6 43.5,0 49.5,0 49.5,0 147.5,0 147.5,0 153.5,0 159.5,-6 159.5,-12 159.5,-12 159.5,-24 159.5,-24 159.5,-30 153.5,-36 147.5,-36"/>
+<text text-anchor="middle" x="98.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Reconstruction</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M189,-222C189,-222 106,-222 106,-222 100,-222 94,-216 94,-210 94,-210 94,-198 94,-198 94,-192 100,-186 106,-186 106,-186 189,-186 189,-186 195,-186 201,-192 201,-198 201,-198 201,-210 201,-210 201,-216 195,-222 189,-222"/>
+<text text-anchor="middle" x="147.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">VAE: μ and σ</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M211,-160C211,-160 108,-160 108,-160 102,-160 96,-154 96,-148 96,-148 96,-136 96,-136 96,-130 102,-124 108,-124 108,-124 211,-124 211,-124 217,-124 223,-130 223,-136 223,-136 223,-148 223,-148 223,-154 217,-160 211,-160"/>
+<text text-anchor="middle" x="159.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Sample latent z</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M310,-346C310,-346 275,-346 275,-346 269,-346 263,-340 263,-334 263,-334 263,-322 263,-322 263,-316 269,-310 275,-310 275,-310 310,-310 310,-310 316,-310 322,-316 322,-322 322,-322 322,-334 322,-334 322,-340 316,-346 310,-346"/>
+<text text-anchor="middle" x="292.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Noise</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M341,-284C341,-284 244,-284 244,-284 238,-284 232,-278 232,-272 232,-272 232,-260 232,-260 232,-254 238,-248 244,-248 244,-248 341,-248 341,-248 347,-248 353,-254 353,-260 353,-260 353,-272 353,-272 353,-278 347,-284 341,-284"/>
+<text text-anchor="middle" x="292.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">GAN generator</text>
+</g>
+<!-- n9 -->
+<g id="node10" class="node">
+<title>n9</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M349,-222C349,-222 236,-222 236,-222 230,-222 224,-216 224,-210 224,-210 224,-198 224,-198 224,-192 230,-186 236,-186 236,-186 349,-186 349,-186 355,-186 361,-192 361,-198 361,-198 361,-210 361,-210 361,-216 355,-222 349,-222"/>
+<text text-anchor="middle" x="292.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Synthetic sample</text>
+</g>
+<!-- n10 -->
+<g id="node11" class="node">
+<title>n10</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M408,-160C408,-160 321,-160 321,-160 315,-160 309,-154 309,-148 309,-148 309,-136 309,-136 309,-130 315,-124 321,-124 321,-124 408,-124 408,-124 414,-124 420,-130 420,-136 420,-136 420,-148 420,-148 420,-154 414,-160 408,-160"/>
+<text text-anchor="middle" x="364.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Discriminator</text>
+</g>
+<!-- n11 -->
+<g id="node12" class="node">
+<title>n11</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M472.5,-222C472.5,-222 392.5,-222 392.5,-222 386.5,-222 380.5,-216 380.5,-210 380.5,-210 380.5,-198 380.5,-198 380.5,-192 386.5,-186 392.5,-186 392.5,-186 472.5,-186 472.5,-186 478.5,-186 484.5,-192 484.5,-198 484.5,-198 484.5,-210 484.5,-210 484.5,-216 478.5,-222 472.5,-222"/>
+<text text-anchor="middle" x="432.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Real sample</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Train a small autoencoder and inspect reconstruction error and latent structure.</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A good reconstruction score does not guarantee useful generation; GANs may collapse modes.</text></svg>

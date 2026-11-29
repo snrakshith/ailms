@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Previous cash"];
+n1 [label="Buy at price p"];
+n2 [label="New hold candidate"];
+n3 [label="Previous hold"];
+n4 [label="Sell at price p"];
+n5 [label="New cash candidate"];
+n6 [label="Keep cash"];
+n7 [label="Keep hold"];
+n8 [label="max with previous hold"];
+n9 [label="max with previous cash"];
+n0 -> n1;
+n1 -> n2;
+n3 -> n4;
+n4 -> n5;
+n0 -> n6;
+n3 -> n7;
+n2 -> n8;
+n5 -> n9;
+}

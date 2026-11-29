@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 610" width="1080" height="610" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Generative AI landscape and LLM fundamentals</title><desc id="lesson-description">Support request → Language model → Generated response. Support request → Embedding model → Similarity search. Support request → Classifier → Category label. Worked example: Compare a language-model completion, embedding lookup and classifier on a support task.. Caution: Equating fluency with factual accuracy or assuming model knowledge is current.</desc><rect x="0" y="0" width="1080" height="610" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G01-L01  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Generative AI landscape and LLM fundamentals</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="160.06" y="0" width="759.87" height="297.47"
+ viewBox="0.00 0.00 474.92 185.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 172.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M197.79,-123.97C178.08,-116.62 154.92,-107.99 134.55,-100.4"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="135.21,-98.21 128.32,-98.08 133.62,-102.48 135.21,-98.21"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M243.5,-123.97C243.5,-118.06 243.5,-111.33 243.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="245.78,-104.78 243.5,-98.28 241.23,-104.78 245.78,-104.78"/>
+</g>
+<!-- n0&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M282.96,-123.97C299.69,-116.75 319.29,-108.29 336.65,-100.79"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="337.88,-102.74 342.94,-98.08 336.07,-98.56 337.88,-102.74"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M81.36,-61.97C80.97,-56.06 80.52,-49.33 80.1,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="82.35,-42.62 79.65,-36.28 77.81,-42.92 82.35,-42.62"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M243.5,-61.97C243.5,-56.06 243.5,-49.33 243.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="245.78,-42.78 243.5,-36.28 241.23,-42.78 245.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M384.49,-61.97C385.18,-56.06 385.96,-49.33 386.7,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="388.99,-43 387.48,-36.28 384.47,-42.48 388.99,-43"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M296,-160C296,-160 191,-160 191,-160 185,-160 179,-154 179,-148 179,-148 179,-136 179,-136 179,-130 185,-124 191,-124 191,-124 296,-124 296,-124 302,-124 308,-130 308,-136 308,-136 308,-148 308,-148 308,-154 302,-160 296,-160"/>
+<text text-anchor="middle" x="243.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Support request</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M137.5,-98C137.5,-98 27.5,-98 27.5,-98 21.5,-98 15.5,-92 15.5,-86 15.5,-86 15.5,-74 15.5,-74 15.5,-68 21.5,-62 27.5,-62 27.5,-62 137.5,-62 137.5,-62 143.5,-62 149.5,-68 149.5,-74 149.5,-74 149.5,-86 149.5,-86 149.5,-92 143.5,-98 137.5,-98"/>
+<text text-anchor="middle" x="82.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Language model</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M145,-36C145,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 145,0 145,0 151,0 157,-6 157,-12 157,-12 157,-24 157,-24 157,-30 151,-36 145,-36"/>
+<text text-anchor="middle" x="78.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Generated response</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M303,-98C303,-98 184,-98 184,-98 178,-98 172,-92 172,-86 172,-86 172,-74 172,-74 172,-68 178,-62 184,-62 184,-62 303,-62 303,-62 309,-62 315,-68 315,-74 315,-74 315,-86 315,-86 315,-92 309,-98 303,-98"/>
+<text text-anchor="middle" x="243.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Embedding model</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M298.5,-36C298.5,-36 188.5,-36 188.5,-36 182.5,-36 176.5,-30 176.5,-24 176.5,-24 176.5,-12 176.5,-12 176.5,-6 182.5,0 188.5,0 188.5,0 298.5,0 298.5,0 304.5,0 310.5,-6 310.5,-12 310.5,-12 310.5,-24 310.5,-24 310.5,-30 304.5,-36 298.5,-36"/>
+<text text-anchor="middle" x="243.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Similarity search</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M412,-98C412,-98 353,-98 353,-98 347,-98 341,-92 341,-86 341,-86 341,-74 341,-74 341,-68 347,-62 353,-62 353,-62 412,-62 412,-62 418,-62 424,-68 424,-74 424,-74 424,-86 424,-86 424,-92 418,-98 412,-98"/>
+<text text-anchor="middle" x="382.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Classifier</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M437,-36C437,-36 342,-36 342,-36 336,-36 330,-30 330,-24 330,-24 330,-12 330,-12 330,-6 336,0 342,0 342,0 437,0 437,0 443,0 449,-6 449,-12 449,-12 449,-24 449,-24 449,-30 443,-36 437,-36"/>
+<text text-anchor="middle" x="389.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Category label</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="436.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="464.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="488.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compare a language-model completion, embedding lookup and classifier on a support task.</text><text x="68" y="521.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="545.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Equating fluency with factual accuracy or assuming model knowledge is current.</text></svg>

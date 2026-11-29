@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Diffusion and score-based generative models</title><desc id="lesson-description">Clean x₀ → Forward Gaussian noise x₁ → More noise xₜ. More noise xₜ → Learned denoising step → Less noisy sample → Generated x̂₀. Worked example: Add Gaussian noise at several steps and train a toy noise predictor.. Caution: Confusing training noising with inference denoising or assuming fewer steps always preserve quality.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">D04-L03  /  Deep Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Diffusion and score-based generative models</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="361.66" y="0" width="356.67" height="595.07"
+ viewBox="0.00 0.00 222.92 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-309.97C98.5,-304.06 98.5,-297.33 98.5,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-290.78 98.5,-284.28 96.23,-290.78 100.78,-290.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-247.97C98.5,-242.06 98.5,-235.33 98.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-228.78 98.5,-222.28 96.23,-228.78 100.78,-228.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-185.97C98.5,-180.06 98.5,-173.33 98.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-166.78 98.5,-160.28 96.23,-166.78 100.78,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-123.97C98.5,-118.06 98.5,-111.33 98.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-104.78 98.5,-98.28 96.23,-104.78 100.78,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-61.97C98.5,-56.06 98.5,-49.33 98.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-42.78 98.5,-36.28 96.23,-42.78 100.78,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M125,-346C125,-346 72,-346 72,-346 66,-346 60,-340 60,-334 60,-334 60,-322 60,-322 60,-316 66,-310 72,-310 72,-310 125,-310 125,-310 131,-310 137,-316 137,-322 137,-322 137,-334 137,-334 137,-340 131,-346 125,-346"/>
+<text text-anchor="middle" x="98.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Clean x₀</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M185,-284C185,-284 12,-284 12,-284 6,-284 0,-278 0,-272 0,-272 0,-260 0,-260 0,-254 6,-248 12,-248 12,-248 185,-248 185,-248 191,-248 197,-254 197,-260 197,-260 197,-272 197,-272 197,-278 191,-284 185,-284"/>
+<text text-anchor="middle" x="98.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Forward Gaussian noise x₁</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M142,-222C142,-222 55,-222 55,-222 49,-222 43,-216 43,-210 43,-210 43,-198 43,-198 43,-192 49,-186 55,-186 55,-186 142,-186 142,-186 148,-186 154,-192 154,-198 154,-198 154,-210 154,-210 154,-216 148,-222 142,-222"/>
+<text text-anchor="middle" x="98.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">More noise xₜ</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M175,-160C175,-160 22,-160 22,-160 16,-160 10,-154 10,-148 10,-148 10,-136 10,-136 10,-130 16,-124 22,-124 22,-124 175,-124 175,-124 181,-124 187,-130 187,-136 187,-136 187,-148 187,-148 187,-154 181,-160 175,-160"/>
+<text text-anchor="middle" x="98.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Learned denoising step</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M158,-98C158,-98 39,-98 39,-98 33,-98 27,-92 27,-86 27,-86 27,-74 27,-74 27,-68 33,-62 39,-62 39,-62 158,-62 158,-62 164,-62 170,-68 170,-74 170,-74 170,-86 170,-86 170,-92 164,-98 158,-98"/>
+<text text-anchor="middle" x="98.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Less noisy sample</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M141.5,-36C141.5,-36 55.5,-36 55.5,-36 49.5,-36 43.5,-30 43.5,-24 43.5,-24 43.5,-12 43.5,-12 43.5,-6 49.5,0 55.5,0 55.5,0 141.5,0 141.5,0 147.5,0 153.5,-6 153.5,-12 153.5,-12 153.5,-24 153.5,-24 153.5,-30 147.5,-36 141.5,-36"/>
+<text text-anchor="middle" x="98.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Generated x̂₀</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Add Gaussian noise at several steps and train a toy noise predictor.</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Confusing training noising with inference denoising or assuming fewer steps always preserve quality.</text></svg>

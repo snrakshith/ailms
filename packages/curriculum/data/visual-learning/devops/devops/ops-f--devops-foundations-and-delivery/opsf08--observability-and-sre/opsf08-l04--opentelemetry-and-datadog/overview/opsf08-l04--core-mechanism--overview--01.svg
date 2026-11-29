@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 808" width="1080" height="808" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">OpenTelemetry and Datadog</title><desc id="lesson-description">HTTP request span → Database child span. HTTP request span → Downstream HTTP span. Database child span → OTel Collector. Downstream HTTP span → OTel Collector. OTel Collector → Datadog / trace backend → Inspect latency by span. Worked example: An inbound span and database child span expose where latency accumulates.. Caution: Never put secrets in span attributes; avoid baggage with sensitive data.</desc><rect x="0" y="0" width="1080" height="808" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF08-L04  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">OpenTelemetry and Datadog</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="234.06" y="0" width="611.87" height="495.87"
+ viewBox="0.00 0.00 382.42 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M146.31,-247.97C135.4,-241 122.67,-232.88 111.25,-225.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="112.45,-223.66 105.75,-222.08 110.01,-227.49 112.45,-223.66"/>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M199.69,-247.97C210.6,-241 223.33,-232.88 234.75,-225.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="235.99,-227.49 240.25,-222.08 233.55,-223.66 235.99,-227.49"/>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105.69,-185.97C116.6,-179 129.33,-170.88 140.75,-163.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="141.99,-165.49 146.25,-160.08 139.55,-161.66 141.99,-165.49"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M240.31,-185.97C229.4,-179 216.67,-170.88 205.25,-163.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="206.45,-161.66 199.75,-160.08 204.01,-165.49 206.45,-161.66"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M173,-123.97C173,-118.06 173,-111.33 173,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="175.28,-104.78 173,-98.28 170.73,-104.78 175.28,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M173,-61.97C173,-56.06 173,-49.33 173,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="175.28,-42.78 173,-36.28 170.73,-42.78 175.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M234,-284C234,-284 112,-284 112,-284 106,-284 100,-278 100,-272 100,-272 100,-260 100,-260 100,-254 106,-248 112,-248 112,-248 234,-248 234,-248 240,-248 246,-254 246,-260 246,-260 246,-272 246,-272 246,-278 240,-284 234,-284"/>
+<text text-anchor="middle" x="173" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">HTTP request span</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M146,-222C146,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 146,-186 146,-186 152,-186 158,-192 158,-198 158,-198 158,-210 158,-210 158,-216 152,-222 146,-222"/>
+<text text-anchor="middle" x="79" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Database child span</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M344.5,-222C344.5,-222 189.5,-222 189.5,-222 183.5,-222 177.5,-216 177.5,-210 177.5,-210 177.5,-198 177.5,-198 177.5,-192 183.5,-186 189.5,-186 189.5,-186 344.5,-186 344.5,-186 350.5,-186 356.5,-192 356.5,-198 356.5,-198 356.5,-210 356.5,-210 356.5,-216 350.5,-222 344.5,-222"/>
+<text text-anchor="middle" x="267" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Downstream HTTP span</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M218.5,-160C218.5,-160 127.5,-160 127.5,-160 121.5,-160 115.5,-154 115.5,-148 115.5,-148 115.5,-136 115.5,-136 115.5,-130 121.5,-124 127.5,-124 127.5,-124 218.5,-124 218.5,-124 224.5,-124 230.5,-130 230.5,-136 230.5,-136 230.5,-148 230.5,-148 230.5,-154 224.5,-160 218.5,-160"/>
+<text text-anchor="middle" x="173" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">OTel Collector</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M254.5,-98C254.5,-98 91.5,-98 91.5,-98 85.5,-98 79.5,-92 79.5,-86 79.5,-86 79.5,-74 79.5,-74 79.5,-68 85.5,-62 91.5,-62 91.5,-62 254.5,-62 254.5,-62 260.5,-62 266.5,-68 266.5,-74 266.5,-74 266.5,-86 266.5,-86 266.5,-92 260.5,-98 254.5,-98"/>
+<text text-anchor="middle" x="173" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Datadog / trace backend</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M251,-36C251,-36 95,-36 95,-36 89,-36 83,-30 83,-24 83,-24 83,-12 83,-12 83,-6 89,0 95,0 95,0 251,0 251,0 257,0 263,-6 263,-12 263,-12 263,-24 263,-24 263,-30 257,-36 251,-36"/>
+<text text-anchor="middle" x="173" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Inspect latency by span</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">An inbound span and database child span expose where latency accumulates.</text><text x="68" y="719.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="743.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Never put secrets in span attributes; avoid baggage with sensitive data.</text></svg>

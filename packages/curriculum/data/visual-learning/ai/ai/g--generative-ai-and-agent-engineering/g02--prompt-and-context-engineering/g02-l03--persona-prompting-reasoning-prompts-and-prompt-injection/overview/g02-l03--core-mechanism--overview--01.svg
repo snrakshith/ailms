@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 831" width="1080" height="831" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Persona prompting, reasoning prompts and prompt injection</title><desc id="lesson-description">Trusted tutor instruction → Model prompt → Answer + brief evidence. Untrusted user content → Model prompt. Answer + brief evidence → Policy and output checks → Return or refuse. Worked example: Ask a tutor to return an answer plus a short evidence-based explanation, then test adversarial user text.. Caution: Trusting a plausible explanation as evidence of correctness or exposing hidden reasoning or secrets.</desc><rect x="0" y="0" width="1080" height="831" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G02-L03  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Persona prompting, reasoning prompts and prompt injection</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="217.66" y="0" width="644.67" height="495.87"
+ viewBox="0.00 0.00 402.92 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M119.1,-247.97C130.6,-241 144,-232.88 156.04,-225.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="157.45,-227.39 161.83,-222.08 155.09,-223.5 157.45,-227.39"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M190,-185.97C190,-180.06 190,-173.33 190,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="192.28,-166.78 190,-160.28 187.73,-166.78 192.28,-166.78"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M190,-123.97C190,-118.06 190,-111.33 190,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="192.28,-104.78 190,-98.28 187.73,-104.78 192.28,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n1 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M260.9,-247.97C249.4,-241 236,-232.88 223.96,-225.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="224.91,-223.5 218.17,-222.08 222.55,-227.39 224.91,-223.5"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M190,-61.97C190,-56.06 190,-49.33 190,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="192.28,-42.78 190,-36.28 187.73,-42.78 192.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M170,-284C170,-284 12,-284 12,-284 6,-284 0,-278 0,-272 0,-272 0,-260 0,-260 0,-254 6,-248 12,-248 12,-248 170,-248 170,-248 176,-248 182,-254 182,-260 182,-260 182,-272 182,-272 182,-278 176,-284 170,-284"/>
+<text text-anchor="middle" x="91" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Trusted tutor instruction</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M235.5,-222C235.5,-222 144.5,-222 144.5,-222 138.5,-222 132.5,-216 132.5,-210 132.5,-210 132.5,-198 132.5,-198 132.5,-192 138.5,-186 144.5,-186 144.5,-186 235.5,-186 235.5,-186 241.5,-186 247.5,-192 247.5,-198 247.5,-198 247.5,-210 247.5,-210 247.5,-216 241.5,-222 235.5,-222"/>
+<text text-anchor="middle" x="190" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Model prompt</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M270.5,-160C270.5,-160 109.5,-160 109.5,-160 103.5,-160 97.5,-154 97.5,-148 97.5,-148 97.5,-136 97.5,-136 97.5,-130 103.5,-124 109.5,-124 109.5,-124 270.5,-124 270.5,-124 276.5,-124 282.5,-130 282.5,-136 282.5,-136 282.5,-148 282.5,-148 282.5,-154 276.5,-160 270.5,-160"/>
+<text text-anchor="middle" x="190" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Answer + brief evidence</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M365,-284C365,-284 213,-284 213,-284 207,-284 201,-278 201,-272 201,-272 201,-260 201,-260 201,-254 207,-248 213,-248 213,-248 365,-248 365,-248 371,-248 377,-254 377,-260 377,-260 377,-272 377,-272 377,-278 371,-284 365,-284"/>
+<text text-anchor="middle" x="289" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Untrusted user content</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M272,-98C272,-98 108,-98 108,-98 102,-98 96,-92 96,-86 96,-86 96,-74 96,-74 96,-68 102,-62 108,-62 108,-62 272,-62 272,-62 278,-62 284,-68 284,-74 284,-74 284,-86 284,-86 284,-92 278,-98 272,-98"/>
+<text text-anchor="middle" x="190" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Policy and output checks</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M243,-36C243,-36 137,-36 137,-36 131,-36 125,-30 125,-24 125,-24 125,-12 125,-12 125,-6 131,0 137,0 137,0 243,0 243,0 249,0 255,-6 255,-12 255,-12 255,-24 255,-24 255,-30 249,-36 243,-36"/>
+<text text-anchor="middle" x="190" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Return or refuse</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Ask a tutor to return an answer plus a short evidence-based explanation, then test adversarial user</text><text x="68" y="709.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">text.</text><text x="68" y="742.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="766.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Trusting a plausible explanation as evidence of correctness or exposing hidden reasoning or secrets.</text></svg>

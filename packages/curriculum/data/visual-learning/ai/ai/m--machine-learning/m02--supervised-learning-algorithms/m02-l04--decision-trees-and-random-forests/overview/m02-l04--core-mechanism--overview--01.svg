@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 719" width="1080" height="719" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Decision trees and random forests</title><desc id="lesson-description">Training rows → Decision tree: split on feature → Leaf prediction. Training rows → Bootstrap samples → Tree 1. Bootstrap samples → Tree 2. Bootstrap samples → Tree 3. Tree 1 → Vote / average. Tree 2 → Vote / average. Tree 3 → Vote / average. Worked example: Train a shallow tree and random forest on a nonlinear classification task.. Caution: Unconstrained trees memorize training data; impurity importance can favor high-cardinality features.</desc><rect x="0" y="0" width="1080" height="719" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">M02-L04  /  Machine Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Decision trees and random forests</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="213.26" y="0" width="653.47" height="406.27"
+ viewBox="0.00 0.00 408.42 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M147.95,-191.78C138.59,-185.08 127.7,-177.29 117.59,-170.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="118.68,-168.03 112.07,-166.1 116.03,-171.73 118.68,-168.03"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M197.14,-191.78C208.3,-184.15 221.53,-175.08 233.26,-167.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="234.81,-168.74 238.89,-163.19 232.24,-164.99 234.81,-168.74"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M81.1,-123.72C80.24,-117.7 79.29,-111.04 78.4,-104.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="80.64,-104.39 77.47,-98.28 76.14,-105.04 80.64,-104.39"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M242.96,-126.78C233.79,-119.28 222.95,-110.41 213.26,-102.49"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="214.49,-100.55 208.02,-98.19 211.61,-104.07 214.49,-100.55"/>
+</g>
+<!-- n3&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M265.37,-126.78C265.91,-119.98 266.54,-112.04 267.12,-104.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="269.39,-104.85 267.64,-98.19 264.85,-104.49 269.39,-104.85"/>
+</g>
+<!-- n3&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M287.77,-126.78C298.32,-119.15 310.84,-110.08 321.94,-102.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="323.33,-103.85 327.26,-98.19 320.66,-100.16 323.33,-103.85"/>
+</g>
+<!-- n4&#45;&gt;n7 -->
+<g id="edge7" class="edge">
+<title>n4&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M210.28,-61.97C219.63,-55.13 230.5,-47.17 240.33,-39.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="241.76,-41.75 245.66,-36.08 239.07,-38.08 241.76,-41.75"/>
+</g>
+<!-- n5&#45;&gt;n7 -->
+<g id="edge8" class="edge">
+<title>n5&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M269,-61.97C269,-56.06 269,-49.33 269,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="271.28,-42.78 269,-36.28 266.73,-42.78 271.28,-42.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge9" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M327.72,-61.97C318.37,-55.13 307.5,-47.17 297.67,-39.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="298.93,-38.08 292.34,-36.08 296.24,-41.75 298.93,-38.08"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M215,-228C215,-228 129,-228 129,-228 123,-228 117,-222 117,-216 117,-216 117,-204 117,-204 117,-198 123,-192 129,-192 129,-192 215,-192 215,-192 221,-192 227,-198 227,-204 227,-204 227,-216 227,-216 227,-222 221,-228 215,-228"/>
+<text text-anchor="middle" x="172" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Training rows</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M156,-166C156,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 156,-124 156,-124 162,-124 168,-130 168,-136 168,-136 168,-154 168,-154 168,-160 162,-166 156,-166"/>
+<text text-anchor="middle" x="84" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Decision tree: split on</text>
+<text text-anchor="middle" x="84" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">feature</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M124,-98C124,-98 26,-98 26,-98 20,-98 14,-92 14,-86 14,-86 14,-74 14,-74 14,-68 20,-62 26,-62 26,-62 124,-62 124,-62 130,-62 136,-68 136,-74 136,-74 136,-86 136,-86 136,-92 130,-98 124,-98"/>
+<text text-anchor="middle" x="75" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Leaf prediction</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M325,-163C325,-163 203,-163 203,-163 197,-163 191,-157 191,-151 191,-151 191,-139 191,-139 191,-133 197,-127 203,-127 203,-127 325,-127 325,-127 331,-127 337,-133 337,-139 337,-139 337,-151 337,-151 337,-157 331,-163 325,-163"/>
+<text text-anchor="middle" x="264" y="-141.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Bootstrap samples</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M206.5,-98C206.5,-98 167.5,-98 167.5,-98 161.5,-98 155.5,-92 155.5,-86 155.5,-86 155.5,-74 155.5,-74 155.5,-68 161.5,-62 167.5,-62 167.5,-62 206.5,-62 206.5,-62 212.5,-62 218.5,-68 218.5,-74 218.5,-74 218.5,-86 218.5,-86 218.5,-92 212.5,-98 206.5,-98"/>
+<text text-anchor="middle" x="187" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Tree 1</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M288.5,-98C288.5,-98 249.5,-98 249.5,-98 243.5,-98 237.5,-92 237.5,-86 237.5,-86 237.5,-74 237.5,-74 237.5,-68 243.5,-62 249.5,-62 249.5,-62 288.5,-62 288.5,-62 294.5,-62 300.5,-68 300.5,-74 300.5,-74 300.5,-86 300.5,-86 300.5,-92 294.5,-98 288.5,-98"/>
+<text text-anchor="middle" x="269" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Tree 2</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M370.5,-98C370.5,-98 331.5,-98 331.5,-98 325.5,-98 319.5,-92 319.5,-86 319.5,-86 319.5,-74 319.5,-74 319.5,-68 325.5,-62 331.5,-62 331.5,-62 370.5,-62 370.5,-62 376.5,-62 382.5,-68 382.5,-74 382.5,-74 382.5,-86 382.5,-86 382.5,-92 376.5,-98 370.5,-98"/>
+<text text-anchor="middle" x="351" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Tree 3</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M317,-36C317,-36 221,-36 221,-36 215,-36 209,-30 209,-24 209,-24 209,-12 209,-12 209,-6 215,0 221,0 221,0 317,0 317,0 323,0 329,-6 329,-12 329,-12 329,-24 329,-24 329,-30 323,-36 317,-36"/>
+<text text-anchor="middle" x="269" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Vote / average</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Train a shallow tree and random forest on a nonlinear classification task.</text><text x="68" y="630.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="654.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Unconstrained trees memorize training data; impurity importance can favor high-cardinality features.</text></svg>

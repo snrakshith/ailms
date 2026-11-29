@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 831" width="1080" height="831" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">RAG evaluation and retrieval diagnostics</title><desc id="lesson-description">Golden queries → Retrieve top k → Recall@k and ranking checks. Retrieve top k → Generate grounded answer → Faithfulness checks. Recall@k and ranking checks → Diagnose retrieval. Faithfulness checks → Diagnose generation. Worked example: Compare two chunk sizes on a golden query-document set and identify retrieval versus generation failures.. Caution: Evaluating only final answer similarity can hide retrieval failure or unsupported claims.</desc><rect x="0" y="0" width="1080" height="831" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G03-L04  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">RAG evaluation and retrieval diagnostics</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="168.46" y="0" width="743.07" height="495.87"
+ viewBox="0.00 0.00 464.42 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M222,-247.97C222,-242.06 222,-235.33 222,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="224.28,-228.78 222,-222.28 219.73,-228.78 224.28,-228.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M189.64,-185.97C176.16,-178.87 160.41,-170.58 146.35,-163.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="147.26,-161.09 140.44,-160.08 145.14,-165.12 147.26,-161.09"/>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M254.65,-185.97C268.24,-178.87 284.14,-170.58 298.31,-163.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="299.56,-165.1 304.27,-160.08 297.46,-161.07 299.56,-165.1"/>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M108,-123.97C108,-118.06 108,-111.33 108,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="110.28,-104.78 108,-98.28 105.73,-104.78 110.28,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M337,-123.97C337,-118.06 337,-111.33 337,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="339.28,-104.78 337,-98.28 334.73,-104.78 339.28,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M337,-61.97C337,-56.06 337,-49.33 337,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="339.28,-42.78 337,-36.28 334.73,-42.78 339.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M271,-284C271,-284 173,-284 173,-284 167,-284 161,-278 161,-272 161,-272 161,-260 161,-260 161,-254 167,-248 173,-248 173,-248 271,-248 271,-248 277,-248 283,-254 283,-260 283,-260 283,-272 283,-272 283,-278 277,-284 271,-284"/>
+<text text-anchor="middle" x="222" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Golden queries</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M268,-222C268,-222 176,-222 176,-222 170,-222 164,-216 164,-210 164,-210 164,-198 164,-198 164,-192 170,-186 176,-186 176,-186 268,-186 268,-186 274,-186 280,-192 280,-198 280,-198 280,-210 280,-210 280,-216 274,-222 268,-222"/>
+<text text-anchor="middle" x="222" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Retrieve top k</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M204,-160C204,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 204,-124 204,-124 210,-124 216,-130 216,-136 216,-136 216,-148 216,-148 216,-154 210,-160 204,-160"/>
+<text text-anchor="middle" x="108" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Recall@k and ranking checks</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M426.5,-160C426.5,-160 247.5,-160 247.5,-160 241.5,-160 235.5,-154 235.5,-148 235.5,-148 235.5,-136 235.5,-136 235.5,-130 241.5,-124 247.5,-124 247.5,-124 426.5,-124 426.5,-124 432.5,-124 438.5,-130 438.5,-136 438.5,-136 438.5,-148 438.5,-148 438.5,-154 432.5,-160 426.5,-160"/>
+<text text-anchor="middle" x="337" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Generate grounded answer</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M400.5,-98C400.5,-98 273.5,-98 273.5,-98 267.5,-98 261.5,-92 261.5,-86 261.5,-86 261.5,-74 261.5,-74 261.5,-68 267.5,-62 273.5,-62 273.5,-62 400.5,-62 400.5,-62 406.5,-62 412.5,-68 412.5,-74 412.5,-74 412.5,-86 412.5,-86 412.5,-92 406.5,-98 400.5,-98"/>
+<text text-anchor="middle" x="337" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Faithfulness checks</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M168,-98C168,-98 48,-98 48,-98 42,-98 36,-92 36,-86 36,-86 36,-74 36,-74 36,-68 42,-62 48,-62 48,-62 168,-62 168,-62 174,-62 180,-68 180,-74 180,-74 180,-86 180,-86 180,-92 174,-98 168,-98"/>
+<text text-anchor="middle" x="108" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Diagnose retrieval</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M405.5,-36C405.5,-36 268.5,-36 268.5,-36 262.5,-36 256.5,-30 256.5,-24 256.5,-24 256.5,-12 256.5,-12 256.5,-6 262.5,0 268.5,0 268.5,0 405.5,0 405.5,0 411.5,0 417.5,-6 417.5,-12 417.5,-12 417.5,-24 417.5,-24 417.5,-30 411.5,-36 405.5,-36"/>
+<text text-anchor="middle" x="337" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Diagnose generation</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compare two chunk sizes on a golden query-document set and identify retrieval versus generation</text><text x="68" y="709.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">failures.</text><text x="68" y="742.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="766.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Evaluating only final answer similarity can hide retrieval failure or unsupported claims.</text></svg>

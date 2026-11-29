@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 32 — Graph: Union Find (Disjoint Set Union)</title><desc id="lesson-description">Parents [0,1,2] → union(0,1) → Parents [0,0,2] → union(1,2) → Parents [0,0,0] → find(0)=find(2). Worked example: Union (0,1), then (1,2); find(0)==find(2).. Caution: Only roots should be linked; duplicate unions must not decrement components.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA08-L03  /  Graphs &amp; search</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 32 — Graph: Union Find (Disjoint Set Union)</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="422.46" y="0" width="235.07" height="595.07"
+ viewBox="0.00 0.00 146.92 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M60.5,-309.97C60.5,-304.06 60.5,-297.33 60.5,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="62.78,-290.78 60.5,-284.28 58.23,-290.78 62.78,-290.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M60.5,-247.97C60.5,-242.06 60.5,-235.33 60.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="62.78,-228.78 60.5,-222.28 58.23,-228.78 62.78,-228.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M60.5,-185.97C60.5,-180.06 60.5,-173.33 60.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="62.78,-166.78 60.5,-160.28 58.23,-166.78 62.78,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M60.5,-123.97C60.5,-118.06 60.5,-111.33 60.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="62.78,-104.78 60.5,-98.28 58.23,-104.78 62.78,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M60.5,-61.97C60.5,-56.06 60.5,-49.33 60.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="62.78,-42.78 60.5,-36.28 58.23,-42.78 62.78,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M109,-346C109,-346 12,-346 12,-346 6,-346 0,-340 0,-334 0,-334 0,-322 0,-322 0,-316 6,-310 12,-310 12,-310 109,-310 109,-310 115,-310 121,-316 121,-322 121,-322 121,-334 121,-334 121,-340 115,-346 109,-346"/>
+<text text-anchor="middle" x="60.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Parents [0,1,2]</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M94,-284C94,-284 27,-284 27,-284 21,-284 15,-278 15,-272 15,-272 15,-260 15,-260 15,-254 21,-248 27,-248 27,-248 94,-248 94,-248 100,-248 106,-254 106,-260 106,-260 106,-272 106,-272 106,-278 100,-284 94,-284"/>
+<text text-anchor="middle" x="60.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">union(0,1)</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M109,-222C109,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 109,-186 109,-186 115,-186 121,-192 121,-198 121,-198 121,-210 121,-210 121,-216 115,-222 109,-222"/>
+<text text-anchor="middle" x="60.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Parents [0,0,2]</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M94,-160C94,-160 27,-160 27,-160 21,-160 15,-154 15,-148 15,-148 15,-136 15,-136 15,-130 21,-124 27,-124 27,-124 94,-124 94,-124 100,-124 106,-130 106,-136 106,-136 106,-148 106,-148 106,-154 100,-160 94,-160"/>
+<text text-anchor="middle" x="60.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">union(1,2)</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M109,-98C109,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 109,-62 109,-62 115,-62 121,-68 121,-74 121,-74 121,-86 121,-86 121,-92 115,-98 109,-98"/>
+<text text-anchor="middle" x="60.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Parents [0,0,0]</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M109,-36C109,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 109,0 109,0 115,0 121,-6 121,-12 121,-12 121,-24 121,-24 121,-30 115,-36 109,-36"/>
+<text text-anchor="middle" x="60.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">find(0)=find(2)</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Union (0,1), then (1,2); find(0)==find(2).</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Only roots should be linked; duplicate unions must not decrement components.</text></svg>

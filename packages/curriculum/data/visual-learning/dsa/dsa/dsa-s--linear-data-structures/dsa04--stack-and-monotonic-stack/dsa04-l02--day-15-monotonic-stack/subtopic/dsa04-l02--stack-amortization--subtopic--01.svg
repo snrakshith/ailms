@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 939" width="1080" height="939" role="img" aria-labelledby="title description"><title id="title">Stack amortization</title><desc id="description">Read temperature 73 → Push index 0 → Read 74: pop 0, wait=1 → Push index 1 → Read 72: push 2 → Read 76: pop 2 then 1 → Each index pushed and popped at most once</desc><rect width="1080" height="939" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA04-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Stack amortization</text><svg x="280.24" y="118" width="519.52" height="788.12"
+ viewBox="0.00 0.00 305.60 463.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 452.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M223,-442C223,-442 61,-442 61,-442 55,-442 49,-436 49,-430 49,-430 49,-418 49,-418 49,-412 55,-406 61,-406 61,-406 223,-406 223,-406 229,-406 235,-412 235,-418 235,-418 235,-430 235,-430 235,-436 229,-442 223,-442"/>
+<text text-anchor="middle" x="142" y="-420.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Read temperature 73</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M191.5,-377C191.5,-377 92.5,-377 92.5,-377 86.5,-377 80.5,-371 80.5,-365 80.5,-365 80.5,-353 80.5,-353 80.5,-347 86.5,-341 92.5,-341 92.5,-341 191.5,-341 191.5,-341 197.5,-341 203.5,-347 203.5,-353 203.5,-353 203.5,-365 203.5,-365 203.5,-371 197.5,-377 191.5,-377"/>
+<text text-anchor="middle" x="142" y="-355.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Push index 0</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M142,-405.78C142,-399.26 142,-391.69 142,-384.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="144.45,-384.19 142,-377.19 139.55,-384.19 144.45,-384.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M232,-312C232,-312 52,-312 52,-312 46,-312 40,-306 40,-300 40,-300 40,-288 40,-288 40,-282 46,-276 52,-276 52,-276 232,-276 232,-276 238,-276 244,-282 244,-288 244,-288 244,-300 244,-300 244,-306 238,-312 232,-312"/>
+<text text-anchor="middle" x="142" y="-290.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Read 74: pop 0, wait=1</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M142,-340.78C142,-334.26 142,-326.69 142,-319.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="144.45,-319.19 142,-312.19 139.55,-319.19 144.45,-319.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M191.5,-247C191.5,-247 92.5,-247 92.5,-247 86.5,-247 80.5,-241 80.5,-235 80.5,-235 80.5,-223 80.5,-223 80.5,-217 86.5,-211 92.5,-211 92.5,-211 191.5,-211 191.5,-211 197.5,-211 203.5,-217 203.5,-223 203.5,-223 203.5,-235 203.5,-235 203.5,-241 197.5,-247 191.5,-247"/>
+<text text-anchor="middle" x="142" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Push index 1</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M142,-275.78C142,-269.26 142,-261.69 142,-254.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="144.45,-254.19 142,-247.19 139.55,-254.19 144.45,-254.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M204.5,-182C204.5,-182 79.5,-182 79.5,-182 73.5,-182 67.5,-176 67.5,-170 67.5,-170 67.5,-158 67.5,-158 67.5,-152 73.5,-146 79.5,-146 79.5,-146 204.5,-146 204.5,-146 210.5,-146 216.5,-152 216.5,-158 216.5,-158 216.5,-170 216.5,-170 216.5,-176 210.5,-182 204.5,-182"/>
+<text text-anchor="middle" x="142" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Read 72: push 2</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M142,-210.78C142,-204.26 142,-196.69 142,-189.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="144.45,-189.19 142,-182.19 139.55,-189.19 144.45,-189.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M227,-117C227,-117 57,-117 57,-117 51,-117 45,-111 45,-105 45,-105 45,-93 45,-93 45,-87 51,-81 57,-81 57,-81 227,-81 227,-81 233,-81 239,-87 239,-93 239,-93 239,-105 239,-105 239,-111 233,-117 227,-117"/>
+<text text-anchor="middle" x="142" y="-95.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Read 76: pop 2 then 1</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M142,-145.78C142,-139.26 142,-131.69 142,-124.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="144.45,-124.19 142,-117.19 139.55,-124.19 144.45,-124.19"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M272,-52C272,-52 12,-52 12,-52 6,-52 0,-46 0,-40 0,-40 0,-12 0,-12 0,-6 6,0 12,0 12,0 272,0 272,0 278,0 284,-6 284,-12 284,-12 284,-40 284,-40 284,-46 278,-52 272,-52"/>
+<text text-anchor="middle" x="142" y="-31" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Each index pushed and popped at</text>
+<text text-anchor="middle" x="142" y="-14" font-family="DejaVu Sans" font-size="15.00" fill="#193049">most once</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M142,-80.81C142,-74.35 142,-66.77 142,-59.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="144.45,-59.08 142,-52.09 139.55,-59.09 144.45,-59.08"/>
+</g>
+</g>
+</svg>
+</svg>

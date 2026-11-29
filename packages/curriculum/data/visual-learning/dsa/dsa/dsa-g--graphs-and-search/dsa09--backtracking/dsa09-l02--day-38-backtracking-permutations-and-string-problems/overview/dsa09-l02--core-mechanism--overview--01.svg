@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 732" width="1080" height="732" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 38 — Backtracking: Permutations &amp; String Problems</title><desc id="lesson-description">[] → 1 → 1,2 → 1,2,3. 1 → 1,3 → 1,3,2. [] → 2 → 2,1 → 2,1,3. 2 → 2,3 → 2,3,1. [] → 3 → 3,1 → 3,1,2. 3 → 3,2 → 3,2,1. Choose unused element, recurse, then unmark; six leaves for three distinct values.. Worked example: [1,2,3] has six orderings.. Caution: Duplicate values require a separate skip strategy; this lab assumes distinct values.</desc><rect x="0" y="0" width="1080" height="732" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA09-L02  /  Graphs &amp; search</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 38 — Backtracking: Permutations &amp; String Problems</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Permutation tree</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="63.90" y="0" width="952.19" height="419.70"
+ viewBox="0.00 0.00 595.12 262.31" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 249.35)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M257.94,-205.52C231.16,-193.61 186.88,-173.91 160.15,-162.03"/>
+</g>
+<!-- n0&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n0&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M280.6,-196.51C280.6,-188.46 280.6,-179.11 280.6,-171.06"/>
+</g>
+<!-- n0&#45;&gt;n11 -->
+<g id="edge11" class="edge">
+<title>n0&#45;&gt;n11</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M303.53,-205.93C331.91,-193.98 379.97,-173.74 408.45,-161.75"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M118.51,-136.51C103.65,-126.01 83.07,-111.46 67.91,-100.75"/>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M137.6,-130.91C137.6,-122.86 137.6,-113.51 137.6,-105.46"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M45.2,-65.32C44.19,-57.27 43.01,-47.91 42,-39.87"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M137.6,-65.32C137.6,-57.27 137.6,-47.91 137.6,-39.87"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M269.39,-132.62C263.7,-123.79 256.8,-113.08 251.07,-104.2"/>
+</g>
+<!-- n6&#45;&gt;n9 -->
+<g id="edge9" class="edge">
+<title>n6&#45;&gt;n9</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292.66,-132.95C299.01,-123.97 306.79,-112.98 313.19,-103.93"/>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge8" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M238.4,-65.32C237.89,-57.27 237.3,-47.91 236.8,-39.87"/>
+</g>
+<!-- n9&#45;&gt;n10 -->
+<g id="edge10" class="edge">
+<title>n9&#45;&gt;n10</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M328,-65.32C329.01,-57.27 330.19,-47.91 331.2,-39.87"/>
+</g>
+<!-- n11&#45;&gt;n12 -->
+<g id="edge12" class="edge">
+<title>n11&#45;&gt;n12</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M431.6,-130.91C431.6,-122.86 431.6,-113.51 431.6,-105.46"/>
+</g>
+<!-- n11&#45;&gt;n14 -->
+<g id="edge14" class="edge">
+<title>n11&#45;&gt;n14</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M450.47,-136.51C465.17,-126.01 485.52,-111.46 500.51,-100.75"/>
+</g>
+<!-- n12&#45;&gt;n13 -->
+<g id="edge13" class="edge">
+<title>n12&#45;&gt;n13</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M431.6,-65.32C431.6,-57.27 431.6,-47.91 431.6,-39.87"/>
+</g>
+<!-- n14&#45;&gt;n15 -->
+<g id="edge15" class="edge">
+<title>n14&#45;&gt;n15</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M523.25,-65.66C524.41,-57.45 525.77,-47.84 526.93,-39.62"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" cx="280.6" cy="-216.59" rx="27" ry="19.6"/>
+<text text-anchor="middle" x="280.6" y="-213.19" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">[]</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="137.6" cy="-150.99" rx="27" ry="19.6"/>
+<text text-anchor="middle" x="137.6" y="-147.59" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">1</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="47.6" cy="-85.4" rx="31.23" ry="19.6"/>
+<text text-anchor="middle" x="47.6" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">1,2</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="39.6" cy="-19.8" rx="39.7" ry="19.6"/>
+<text text-anchor="middle" x="39.6" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">1,2,3</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="137.6" cy="-85.4" rx="31.23" ry="19.6"/>
+<text text-anchor="middle" x="137.6" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">1,3</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="137.6" cy="-19.8" rx="39.7" ry="19.6"/>
+<text text-anchor="middle" x="137.6" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">1,3,2</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="280.6" cy="-150.99" rx="27" ry="19.6"/>
+<text text-anchor="middle" x="280.6" y="-147.59" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">2</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="239.6" cy="-85.4" rx="31.23" ry="19.6"/>
+<text text-anchor="middle" x="239.6" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">2,1</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="235.6" cy="-19.8" rx="39.7" ry="19.6"/>
+<text text-anchor="middle" x="235.6" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">2,1,3</text>
+</g>
+<!-- n9 -->
+<g id="node10" class="node">
+<title>n9</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="325.6" cy="-85.4" rx="31.23" ry="19.6"/>
+<text text-anchor="middle" x="325.6" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">2,3</text>
+</g>
+<!-- n10 -->
+<g id="node11" class="node">
+<title>n10</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="333.6" cy="-19.8" rx="39.7" ry="19.6"/>
+<text text-anchor="middle" x="333.6" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">2,3,1</text>
+</g>
+<!-- n11 -->
+<g id="node12" class="node">
+<title>n11</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="431.6" cy="-150.99" rx="27" ry="19.6"/>
+<text text-anchor="middle" x="431.6" y="-147.59" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">3</text>
+</g>
+<!-- n12 -->
+<g id="node13" class="node">
+<title>n12</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="431.6" cy="-85.4" rx="31.23" ry="19.6"/>
+<text text-anchor="middle" x="431.6" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">3,1</text>
+</g>
+<!-- n13 -->
+<g id="node14" class="node">
+<title>n13</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="431.6" cy="-19.8" rx="39.7" ry="19.6"/>
+<text text-anchor="middle" x="431.6" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">3,1,2</text>
+</g>
+<!-- n14 -->
+<g id="node15" class="node">
+<title>n14</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="520.6" cy="-85.4" rx="31.23" ry="19.6"/>
+<text text-anchor="middle" x="520.6" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">3,2</text>
+</g>
+<!-- n15 -->
+<g id="node16" class="node">
+<title>n15</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="529.6" cy="-19.8" rx="39.7" ry="19.6"/>
+<text text-anchor="middle" x="529.6" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">3,2,1</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="558.696" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="586.696" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="610.696" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Choose unused element, recurse, then unmark; six leaves for three distinct values.</text><text x="68" y="643.696" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="667.696" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Duplicate values require a separate skip strategy; this lab assumes distinct values.</text></svg>

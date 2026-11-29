@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 718" width="1080" height="718" role="img" aria-labelledby="title description"><title id="title">Fold isolation</title><desc id="description">Raw dataset → Training fold → Fit scaler and model → Transform validation with fitted scaler → Score held-out fold. Raw dataset → Validation fold → Transform validation with fitted scaler. Validation fold → Never fit scaler here</desc><rect width="1080" height="718" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">M01-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Fold isolation</text><svg x="162.51" y="118" width="754.97" height="567.12"
+ viewBox="0.00 0.00 444.10 333.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 322.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M210.5,-312C210.5,-312 116.5,-312 116.5,-312 110.5,-312 104.5,-306 104.5,-300 104.5,-300 104.5,-288 104.5,-288 104.5,-282 110.5,-276 116.5,-276 116.5,-276 210.5,-276 210.5,-276 216.5,-276 222.5,-282 222.5,-288 222.5,-288 222.5,-300 222.5,-300 222.5,-306 216.5,-312 210.5,-312"/>
+<text text-anchor="middle" x="163.5" y="-290.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Raw dataset</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M136.5,-247C136.5,-247 40.5,-247 40.5,-247 34.5,-247 28.5,-241 28.5,-235 28.5,-235 28.5,-223 28.5,-223 28.5,-217 34.5,-211 40.5,-211 40.5,-211 136.5,-211 136.5,-211 142.5,-211 148.5,-217 148.5,-223 148.5,-223 148.5,-235 148.5,-235 148.5,-241 142.5,-247 136.5,-247"/>
+<text text-anchor="middle" x="88.5" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Training fold</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M143.01,-275.78C134.16,-268.35 123.71,-259.58 114.34,-251.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="115.91,-249.82 108.97,-247.19 112.75,-253.57 115.91,-249.82"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M294,-247C294,-247 183,-247 183,-247 177,-247 171,-241 171,-235 171,-235 171,-223 171,-223 171,-217 177,-211 183,-211 183,-211 294,-211 294,-211 300,-211 306,-217 306,-223 306,-223 306,-235 306,-235 306,-241 300,-247 294,-247"/>
+<text text-anchor="middle" x="238.5" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Validation fold</text>
+</g>
+<!-- n0&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M183.99,-275.78C192.84,-268.35 203.29,-259.58 212.66,-251.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="214.25,-253.57 218.03,-247.19 211.09,-249.82 214.25,-253.57"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M165,-182C165,-182 12,-182 12,-182 6,-182 0,-176 0,-170 0,-170 0,-158 0,-158 0,-152 6,-146 12,-146 12,-146 165,-146 165,-146 171,-146 177,-152 177,-158 177,-158 177,-170 177,-170 177,-176 171,-182 165,-182"/>
+<text text-anchor="middle" x="88.5" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Fit scaler and model</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M88.5,-210.78C88.5,-204.26 88.5,-196.69 88.5,-189.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="90.95,-189.19 88.5,-182.19 86.05,-189.19 90.95,-189.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M245.5,-117C245.5,-117 53.5,-117 53.5,-117 47.5,-117 41.5,-111 41.5,-105 41.5,-105 41.5,-77 41.5,-77 41.5,-71 47.5,-65 53.5,-65 53.5,-65 245.5,-65 245.5,-65 251.5,-65 257.5,-71 257.5,-77 257.5,-77 257.5,-105 257.5,-105 257.5,-111 251.5,-117 245.5,-117"/>
+<text text-anchor="middle" x="149.5" y="-96" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Transform validation with</text>
+<text text-anchor="middle" x="149.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#193049">fitted scaler</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M103.27,-145.81C109.28,-138.81 116.42,-130.5 123.27,-122.53"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="125.24,-123.99 127.95,-117.09 121.53,-120.8 125.24,-123.99"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M222.5,-36C222.5,-36 76.5,-36 76.5,-36 70.5,-36 64.5,-30 64.5,-24 64.5,-24 64.5,-12 64.5,-12 64.5,-6 70.5,0 76.5,0 76.5,0 222.5,0 222.5,0 228.5,0 234.5,-6 234.5,-12 234.5,-12 234.5,-24 234.5,-24 234.5,-30 228.5,-36 222.5,-36"/>
+<text text-anchor="middle" x="149.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Score held&#45;out fold</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M149.5,-64.77C149.5,-57.86 149.5,-50.38 149.5,-43.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="151.95,-43.36 149.5,-36.36 147.05,-43.36 151.95,-43.36"/>
+</g>
+<!-- n5&#45;&gt;n3 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M227.68,-210.61C212.71,-186.54 187.5,-146 187.5,-146 187.5,-146 179.81,-135.07 171.35,-123.05"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="173.2,-121.42 167.17,-117.1 169.19,-124.24 173.2,-121.42"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M410.5,-182C410.5,-182 256.5,-182 256.5,-182 250.5,-182 244.5,-176 244.5,-170 244.5,-170 244.5,-158 244.5,-158 244.5,-152 250.5,-146 256.5,-146 256.5,-146 410.5,-146 410.5,-146 416.5,-146 422.5,-152 422.5,-158 422.5,-158 422.5,-170 422.5,-170 422.5,-176 416.5,-182 410.5,-182"/>
+<text text-anchor="middle" x="333.5" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Never fit scaler here</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M264.46,-210.78C275.87,-203.22 289.39,-194.25 301.43,-186.27"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="303.09,-188.1 307.57,-182.19 300.38,-184.02 303.09,-188.1"/>
+</g>
+</g>
+</svg>
+</svg>

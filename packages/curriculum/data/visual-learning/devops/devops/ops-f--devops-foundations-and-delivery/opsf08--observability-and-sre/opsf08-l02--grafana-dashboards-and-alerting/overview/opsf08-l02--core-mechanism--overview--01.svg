@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Grafana dashboards and alerting</title><desc id="lesson-description">Prometheus metrics → Grafana query + dashboard → Alert condition → For 5 minutes → Notify on-call. Alert condition → Transient spike: no sustained alert. Worked example: A 5-minute sustained error-rate alert is less noisy than one transient failure.. Caution: Dashboards are not alert policies; alert on user impact rather than every CPU spike.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF08-L02  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Grafana dashboards and alerting</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="296.46" y="0" width="487.07" height="505.47"
+ viewBox="0.00 0.00 304.42 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M130.5,-253.97C130.5,-248.06 130.5,-241.33 130.5,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="132.78,-234.78 130.5,-228.28 128.23,-234.78 132.78,-234.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M130.5,-191.97C130.5,-186.06 130.5,-179.33 130.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="132.78,-172.78 130.5,-166.28 128.23,-172.78 132.78,-172.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M110.28,-129.78C101.47,-122.28 91.05,-113.41 81.74,-105.49"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="83.12,-103.68 76.7,-101.19 80.17,-107.14 83.12,-103.68"/>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M150.99,-129.78C158.82,-123.21 167.91,-115.58 176.39,-108.45"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="178.06,-110.02 181.58,-104.1 175.14,-106.53 178.06,-110.02"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M56.5,-64.78C56.5,-57.98 56.5,-50.04 56.5,-42.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="58.78,-42.69 56.5,-36.19 54.23,-42.69 58.78,-42.69"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M196,-290C196,-290 65,-290 65,-290 59,-290 53,-284 53,-278 53,-278 53,-266 53,-266 53,-260 59,-254 65,-254 65,-254 196,-254 196,-254 202,-254 208,-260 208,-266 208,-266 208,-278 208,-278 208,-284 202,-290 196,-290"/>
+<text text-anchor="middle" x="130.5" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prometheus metrics</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M222,-228C222,-228 39,-228 39,-228 33,-228 27,-222 27,-216 27,-216 27,-204 27,-204 27,-198 33,-192 39,-192 39,-192 222,-192 222,-192 228,-192 234,-198 234,-204 234,-204 234,-216 234,-216 234,-222 228,-228 222,-228"/>
+<text text-anchor="middle" x="130.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Grafana query + dashboard</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M178.5,-166C178.5,-166 82.5,-166 82.5,-166 76.5,-166 70.5,-160 70.5,-154 70.5,-154 70.5,-142 70.5,-142 70.5,-136 76.5,-130 82.5,-130 82.5,-130 178.5,-130 178.5,-130 184.5,-130 190.5,-136 190.5,-142 190.5,-142 190.5,-154 190.5,-154 190.5,-160 184.5,-166 178.5,-166"/>
+<text text-anchor="middle" x="130.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Alert condition</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M101,-101C101,-101 12,-101 12,-101 6,-101 0,-95 0,-89 0,-89 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 101,-65 101,-65 107,-65 113,-71 113,-77 113,-77 113,-89 113,-89 113,-95 107,-101 101,-101"/>
+<text text-anchor="middle" x="56.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">For 5 minutes</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M99.5,-36C99.5,-36 13.5,-36 13.5,-36 7.5,-36 1.5,-30 1.5,-24 1.5,-24 1.5,-12 1.5,-12 1.5,-6 7.5,0 13.5,0 13.5,0 99.5,0 99.5,0 105.5,0 111.5,-6 111.5,-12 111.5,-12 111.5,-24 111.5,-24 111.5,-30 105.5,-36 99.5,-36"/>
+<text text-anchor="middle" x="56.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Notify on&#45;call</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M266.5,-104C266.5,-104 144.5,-104 144.5,-104 138.5,-104 132.5,-98 132.5,-92 132.5,-92 132.5,-74 132.5,-74 132.5,-68 138.5,-62 144.5,-62 144.5,-62 266.5,-62 266.5,-62 272.5,-62 278.5,-68 278.5,-74 278.5,-74 278.5,-92 278.5,-92 278.5,-98 272.5,-104 266.5,-104"/>
+<text text-anchor="middle" x="205.5" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Transient spike: no</text>
+<text text-anchor="middle" x="205.5" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">sustained alert</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A 5-minute sustained error-rate alert is less noisy than one transient failure.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Dashboards are not alert policies; alert on user impact rather than every CPU spike.</text></svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 939" width="1080" height="939" role="img" aria-labelledby="title description"><title id="title">Deployment controller</title><desc id="description">Deployment desired replicas=3 → ReplicaSet compares live count=2 → Create Pod → Scheduler binds node → Kubelet starts containers → Ready Pod. Ready Pod → Observed replicas=3</desc><rect width="1080" height="939" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">OPSF06-L01 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Deployment controller</text><svg x="297.24" y="118" width="485.52" height="788.12"
+ viewBox="0.00 0.00 285.60 463.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 452.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M252,-442C252,-442 12,-442 12,-442 6,-442 0,-436 0,-430 0,-430 0,-418 0,-418 0,-412 6,-406 12,-406 12,-406 252,-406 252,-406 258,-406 264,-412 264,-418 264,-418 264,-430 264,-430 264,-436 258,-442 252,-442"/>
+<text text-anchor="middle" x="132" y="-420.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Deployment desired replicas=3</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M227.5,-377C227.5,-377 36.5,-377 36.5,-377 30.5,-377 24.5,-371 24.5,-365 24.5,-365 24.5,-337 24.5,-337 24.5,-331 30.5,-325 36.5,-325 36.5,-325 227.5,-325 227.5,-325 233.5,-325 239.5,-331 239.5,-337 239.5,-337 239.5,-365 239.5,-365 239.5,-371 233.5,-377 227.5,-377"/>
+<text text-anchor="middle" x="132" y="-356" font-family="DejaVu Sans" font-size="15.00" fill="#193049">ReplicaSet compares live</text>
+<text text-anchor="middle" x="132" y="-339" font-family="DejaVu Sans" font-size="15.00" fill="#193049">count=2</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M132,-405.81C132,-399.35 132,-391.77 132,-384.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="134.45,-384.08 132,-377.09 129.55,-384.09 134.45,-384.08"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M174,-296C174,-296 90,-296 90,-296 84,-296 78,-290 78,-284 78,-284 78,-272 78,-272 78,-266 84,-260 90,-260 90,-260 174,-260 174,-260 180,-260 186,-266 186,-272 186,-272 186,-284 186,-284 186,-290 180,-296 174,-296"/>
+<text text-anchor="middle" x="132" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Create Pod</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M132,-324.77C132,-317.86 132,-310.38 132,-303.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="134.45,-303.36 132,-296.36 129.55,-303.36 134.45,-303.36"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M215,-231C215,-231 49,-231 49,-231 43,-231 37,-225 37,-219 37,-219 37,-207 37,-207 37,-201 43,-195 49,-195 49,-195 215,-195 215,-195 221,-195 227,-201 227,-207 227,-207 227,-219 227,-219 227,-225 221,-231 215,-231"/>
+<text text-anchor="middle" x="132" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Scheduler binds node</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M132,-259.78C132,-253.26 132,-245.69 132,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="134.45,-238.19 132,-231.19 129.55,-238.19 134.45,-238.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M226.5,-166C226.5,-166 37.5,-166 37.5,-166 31.5,-166 25.5,-160 25.5,-154 25.5,-154 25.5,-142 25.5,-142 25.5,-136 31.5,-130 37.5,-130 37.5,-130 226.5,-130 226.5,-130 232.5,-130 238.5,-136 238.5,-142 238.5,-142 238.5,-154 238.5,-154 238.5,-160 232.5,-166 226.5,-166"/>
+<text text-anchor="middle" x="132" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Kubelet starts containers</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M132,-194.78C132,-188.26 132,-180.69 132,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="134.45,-173.19 132,-166.19 129.55,-173.19 134.45,-173.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M172.5,-101C172.5,-101 91.5,-101 91.5,-101 85.5,-101 79.5,-95 79.5,-89 79.5,-89 79.5,-77 79.5,-77 79.5,-71 85.5,-65 91.5,-65 91.5,-65 172.5,-65 172.5,-65 178.5,-65 184.5,-71 184.5,-77 184.5,-77 184.5,-89 184.5,-89 184.5,-95 178.5,-101 172.5,-101"/>
+<text text-anchor="middle" x="132" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Ready Pod</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M132,-129.78C132,-123.26 132,-115.69 132,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="134.45,-108.19 132,-101.19 129.55,-108.19 134.45,-108.19"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M212,-36C212,-36 52,-36 52,-36 46,-36 40,-30 40,-24 40,-24 40,-12 40,-12 40,-6 46,0 52,0 52,0 212,0 212,0 218,0 224,-6 224,-12 224,-12 224,-24 224,-24 224,-30 218,-36 212,-36"/>
+<text text-anchor="middle" x="132" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Observed replicas=3</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M132,-64.78C132,-58.26 132,-50.69 132,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="134.45,-43.19 132,-36.19 129.55,-43.19 134.45,-43.19"/>
+</g>
+</g>
+</svg>
+</svg>

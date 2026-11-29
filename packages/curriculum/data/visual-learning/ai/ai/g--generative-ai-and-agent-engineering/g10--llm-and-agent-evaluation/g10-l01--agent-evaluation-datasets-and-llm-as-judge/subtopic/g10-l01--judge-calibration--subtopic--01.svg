@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 690" width="1080" height="690" role="img" aria-labelledby="title description"><title id="title">Judge calibration</title><desc id="description">Human-labeled evaluation set → Blind model judge → Compare to human ratings → Agreement and error slices → Adjust rubric or threshold. Held-out set → Re-evaluate after changes</desc><rect width="1080" height="690" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G10-L01 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Judge calibration</text><svg x="136.16" y="118" width="807.67" height="539.92"
+ viewBox="0.00 0.00 475.10 317.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 306.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M240,-296C240,-296 12,-296 12,-296 6,-296 0,-290 0,-284 0,-284 0,-272 0,-272 0,-266 6,-260 12,-260 12,-260 240,-260 240,-260 246,-260 252,-266 252,-272 252,-272 252,-284 252,-284 252,-290 246,-296 240,-296"/>
+<text text-anchor="middle" x="126" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Human&#45;labeled evaluation set</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M196,-231C196,-231 56,-231 56,-231 50,-231 44,-225 44,-219 44,-219 44,-207 44,-207 44,-201 50,-195 56,-195 56,-195 196,-195 196,-195 202,-195 208,-201 208,-207 208,-207 208,-219 208,-219 208,-225 202,-231 196,-231"/>
+<text text-anchor="middle" x="126" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Blind model judge</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M126,-259.78C126,-253.26 126,-245.69 126,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="128.45,-238.19 126,-231.19 123.55,-238.19 128.45,-238.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M228,-166C228,-166 24,-166 24,-166 18,-166 12,-160 12,-154 12,-154 12,-142 12,-142 12,-136 18,-130 24,-130 24,-130 228,-130 228,-130 234,-130 240,-136 240,-142 240,-142 240,-154 240,-154 240,-160 234,-166 228,-166"/>
+<text text-anchor="middle" x="126" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Compare to human ratings</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M126,-194.78C126,-188.26 126,-180.69 126,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="128.45,-173.19 126,-166.19 123.55,-173.19 128.45,-173.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M228.5,-101C228.5,-101 23.5,-101 23.5,-101 17.5,-101 11.5,-95 11.5,-89 11.5,-89 11.5,-77 11.5,-77 11.5,-71 17.5,-65 23.5,-65 23.5,-65 228.5,-65 228.5,-65 234.5,-65 240.5,-71 240.5,-77 240.5,-77 240.5,-89 240.5,-89 240.5,-95 234.5,-101 228.5,-101"/>
+<text text-anchor="middle" x="126" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Agreement and error slices</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M126,-129.78C126,-123.26 126,-115.69 126,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="128.45,-108.19 126,-101.19 123.55,-108.19 128.45,-108.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M223,-36C223,-36 29,-36 29,-36 23,-36 17,-30 17,-24 17,-24 17,-12 17,-12 17,-6 23,0 29,0 29,0 223,0 223,0 229,0 235,-6 235,-12 235,-12 235,-24 235,-24 235,-30 229,-36 223,-36"/>
+<text text-anchor="middle" x="126" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Adjust rubric or threshold</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M126,-64.78C126,-58.26 126,-50.69 126,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="128.45,-43.19 126,-36.19 123.55,-43.19 128.45,-43.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M389.5,-296C389.5,-296 294.5,-296 294.5,-296 288.5,-296 282.5,-290 282.5,-284 282.5,-284 282.5,-272 282.5,-272 282.5,-266 288.5,-260 294.5,-260 294.5,-260 389.5,-260 389.5,-260 395.5,-260 401.5,-266 401.5,-272 401.5,-272 401.5,-284 401.5,-284 401.5,-290 395.5,-296 389.5,-296"/>
+<text text-anchor="middle" x="342" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Held&#45;out set</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M441.5,-231C441.5,-231 242.5,-231 242.5,-231 236.5,-231 230.5,-225 230.5,-219 230.5,-219 230.5,-207 230.5,-207 230.5,-201 236.5,-195 242.5,-195 242.5,-195 441.5,-195 441.5,-195 447.5,-195 453.5,-201 453.5,-207 453.5,-207 453.5,-219 453.5,-219 453.5,-225 447.5,-231 441.5,-231"/>
+<text text-anchor="middle" x="342" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Re&#45;evaluate after changes</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M342,-259.78C342,-253.26 342,-245.69 342,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="344.45,-238.19 342,-231.19 339.55,-238.19 344.45,-238.19"/>
+</g>
+</g>
+</svg>
+</svg>

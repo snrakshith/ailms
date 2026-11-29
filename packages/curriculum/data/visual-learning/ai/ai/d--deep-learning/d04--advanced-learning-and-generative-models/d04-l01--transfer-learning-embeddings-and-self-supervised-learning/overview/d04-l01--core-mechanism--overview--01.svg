@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Transfer learning, embeddings and self-supervised learning</title><desc id="lesson-description">Pretrained backbone (frozen) → Embeddings → Trainable head → Task loss. Task loss → Update head only. Later stage → Optionally unfreeze selected layers. Worked example: Freeze a backbone, train a classification head, then selectively unfreeze layers.. Caution: Training too aggressively can destroy useful pretrained features; domain shift can limit transfer.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">D04-L01  /  Deep Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Transfer learning, embeddings and self-supervised learning</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="205.26" y="0" width="669.47" height="505.47"
+ viewBox="0.00 0.00 418.42 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M108,-253.78C108,-246.98 108,-239.04 108,-231.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="110.28,-231.69 108,-225.19 105.73,-231.69 110.28,-231.69"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M108,-188.78C108,-181.98 108,-174.04 108,-166.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="110.28,-166.69 108,-160.19 105.73,-166.69 110.28,-166.69"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M108,-123.97C108,-118.06 108,-111.33 108,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="110.28,-104.78 108,-98.28 105.73,-104.78 110.28,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M108,-61.97C108,-56.06 108,-49.33 108,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="110.28,-42.78 108,-36.28 105.73,-42.78 110.28,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M286,-253.78C286,-248.01 286,-241.41 286,-235.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="288.28,-234.82 286,-228.32 283.73,-234.82 288.28,-234.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M204,-290C204,-290 12,-290 12,-290 6,-290 0,-284 0,-278 0,-278 0,-266 0,-266 0,-260 6,-254 12,-254 12,-254 204,-254 204,-254 210,-254 216,-260 216,-266 216,-266 216,-278 216,-278 216,-284 210,-290 204,-290"/>
+<text text-anchor="middle" x="108" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Pretrained backbone (frozen)</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M148,-225C148,-225 68,-225 68,-225 62,-225 56,-219 56,-213 56,-213 56,-201 56,-201 56,-195 62,-189 68,-189 68,-189 148,-189 148,-189 154,-189 160,-195 160,-201 160,-201 160,-213 160,-213 160,-219 154,-225 148,-225"/>
+<text text-anchor="middle" x="108" y="-203.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Embeddings</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M156,-160C156,-160 60,-160 60,-160 54,-160 48,-154 48,-148 48,-148 48,-136 48,-136 48,-130 54,-124 60,-124 60,-124 156,-124 156,-124 162,-124 168,-130 168,-136 168,-136 168,-148 168,-148 168,-154 162,-160 156,-160"/>
+<text text-anchor="middle" x="108" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Trainable head</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M136.5,-98C136.5,-98 79.5,-98 79.5,-98 73.5,-98 67.5,-92 67.5,-86 67.5,-86 67.5,-74 67.5,-74 67.5,-68 73.5,-62 79.5,-62 79.5,-62 136.5,-62 136.5,-62 142.5,-62 148.5,-68 148.5,-74 148.5,-74 148.5,-86 148.5,-86 148.5,-92 142.5,-98 136.5,-98"/>
+<text text-anchor="middle" x="108" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Task loss</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M166,-36C166,-36 50,-36 50,-36 44,-36 38,-30 38,-24 38,-24 38,-12 38,-12 38,-6 44,0 50,0 50,0 166,0 166,0 172,0 178,-6 178,-12 178,-12 178,-24 178,-24 178,-30 172,-36 166,-36"/>
+<text text-anchor="middle" x="108" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Update head only</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M323,-290C323,-290 249,-290 249,-290 243,-290 237,-284 237,-278 237,-278 237,-266 237,-266 237,-260 243,-254 249,-254 249,-254 323,-254 323,-254 329,-254 335,-260 335,-266 335,-266 335,-278 335,-278 335,-284 329,-290 323,-290"/>
+<text text-anchor="middle" x="286" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Later stage</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M380.5,-228C380.5,-228 191.5,-228 191.5,-228 185.5,-228 179.5,-222 179.5,-216 179.5,-216 179.5,-198 179.5,-198 179.5,-192 185.5,-186 191.5,-186 191.5,-186 380.5,-186 380.5,-186 386.5,-186 392.5,-192 392.5,-198 392.5,-198 392.5,-216 392.5,-216 392.5,-222 386.5,-228 380.5,-228"/>
+<text text-anchor="middle" x="286" y="-210.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Optionally unfreeze selected</text>
+<text text-anchor="middle" x="286" y="-196.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">layers</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Freeze a backbone, train a classification head, then selectively unfreeze layers.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Training too aggressively can destroy useful pretrained features; domain shift can limit transfer.</text></svg>

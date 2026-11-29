@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 690" width="1080" height="690" role="img" aria-labelledby="title description"><title id="title">Approval and replay</title><desc id="description">Checkpoint before side effect → Interrupt for approval → Approved: resume → Idempotency key lookup → Not executed: perform effect. Interrupt for approval → Rejected: stop. Idempotency key lookup → Already executed: reuse result</desc><rect width="1080" height="690" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G06-L04 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Approval and replay</text><svg x="78.37" y="118" width="923.27" height="539.92"
+ viewBox="0.00 0.00 543.10 317.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 306.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M455,-296C455,-296 232,-296 232,-296 226,-296 220,-290 220,-284 220,-284 220,-272 220,-272 220,-266 226,-260 232,-260 232,-260 455,-260 455,-260 461,-260 467,-266 467,-272 467,-272 467,-284 467,-284 467,-290 461,-296 455,-296"/>
+<text text-anchor="middle" x="343.5" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Checkpoint before side effect</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M426,-231C426,-231 261,-231 261,-231 255,-231 249,-225 249,-219 249,-219 249,-207 249,-207 249,-201 255,-195 261,-195 261,-195 426,-195 426,-195 432,-195 438,-201 438,-207 438,-207 438,-219 438,-219 438,-225 432,-231 426,-231"/>
+<text text-anchor="middle" x="343.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Interrupt for approval</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M343.5,-259.78C343.5,-253.26 343.5,-245.69 343.5,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="345.95,-238.19 343.5,-231.19 341.05,-238.19 345.95,-238.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M328,-166C328,-166 187,-166 187,-166 181,-166 175,-160 175,-154 175,-154 175,-142 175,-142 175,-136 181,-130 187,-130 187,-130 328,-130 328,-130 334,-130 340,-136 340,-142 340,-142 340,-154 340,-154 340,-160 334,-166 328,-166"/>
+<text text-anchor="middle" x="257.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Approved: resume</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M320,-194.78C309.76,-187.28 297.65,-178.41 286.83,-170.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="288.07,-168.35 280.97,-166.19 285.17,-172.31 288.07,-168.35"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M484.5,-166C484.5,-166 374.5,-166 374.5,-166 368.5,-166 362.5,-160 362.5,-154 362.5,-154 362.5,-142 362.5,-142 362.5,-136 368.5,-130 374.5,-130 374.5,-130 484.5,-130 484.5,-130 490.5,-130 496.5,-136 496.5,-142 496.5,-142 496.5,-154 496.5,-154 496.5,-160 490.5,-166 484.5,-166"/>
+<text text-anchor="middle" x="429.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Rejected: stop</text>
+</g>
+<!-- n1&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M367,-194.78C377.24,-187.28 389.35,-178.41 400.17,-170.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="401.83,-172.31 406.03,-166.19 398.93,-168.35 401.83,-172.31"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M350.5,-101C350.5,-101 164.5,-101 164.5,-101 158.5,-101 152.5,-95 152.5,-89 152.5,-89 152.5,-77 152.5,-77 152.5,-71 158.5,-65 164.5,-65 164.5,-65 350.5,-65 350.5,-65 356.5,-65 362.5,-71 362.5,-77 362.5,-77 362.5,-89 362.5,-89 362.5,-95 356.5,-101 350.5,-101"/>
+<text text-anchor="middle" x="257.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Idempotency key lookup</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M257.5,-129.78C257.5,-123.26 257.5,-115.69 257.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="259.95,-108.19 257.5,-101.19 255.05,-108.19 259.95,-108.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M231,-36C231,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 231,0 231,0 237,0 243,-6 243,-12 243,-12 243,-24 243,-24 243,-30 237,-36 231,-36"/>
+<text text-anchor="middle" x="121.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Not executed: perform effect</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M220.7,-64.95C203.46,-56.97 182.81,-47.4 164.83,-39.07"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="165.71,-36.78 158.33,-36.06 163.65,-41.23 165.71,-36.78"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M509.5,-36C509.5,-36 277.5,-36 277.5,-36 271.5,-36 265.5,-30 265.5,-24 265.5,-24 265.5,-12 265.5,-12 265.5,-6 271.5,0 277.5,0 277.5,0 509.5,0 509.5,0 515.5,0 521.5,-6 521.5,-12 521.5,-12 521.5,-24 521.5,-24 521.5,-30 515.5,-36 509.5,-36"/>
+<text text-anchor="middle" x="393.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Already executed: reuse result</text>
+</g>
+<!-- n3&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M294.3,-64.95C311.54,-56.97 332.19,-47.4 350.17,-39.07"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="351.35,-41.23 356.67,-36.06 349.29,-36.78 351.35,-41.23"/>
+</g>
+</g>
+</svg>
+</svg>

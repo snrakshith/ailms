@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 690" width="1080" height="690" role="img" aria-labelledby="title description"><title id="title">Tool contract</title><desc id="description">Model proposes tool arguments → Schema validation → Authorize user and scope → Execute tool → Return bounded result. Schema validation → Invalid: reject. Authorize user and scope → Denied: do not execute</desc><rect width="1080" height="690" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G05-L01 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Tool contract</text><svg x="140.41" y="118" width="799.17" height="539.92"
+ viewBox="0.00 0.00 470.10 317.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 306.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M404.5,-296C404.5,-296 166.5,-296 166.5,-296 160.5,-296 154.5,-290 154.5,-284 154.5,-284 154.5,-272 154.5,-272 154.5,-266 160.5,-260 166.5,-260 166.5,-260 404.5,-260 404.5,-260 410.5,-260 416.5,-266 416.5,-272 416.5,-272 416.5,-284 416.5,-284 416.5,-290 410.5,-296 404.5,-296"/>
+<text text-anchor="middle" x="285.5" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Model proposes tool arguments</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M356.5,-231C356.5,-231 214.5,-231 214.5,-231 208.5,-231 202.5,-225 202.5,-219 202.5,-219 202.5,-207 202.5,-207 202.5,-201 208.5,-195 214.5,-195 214.5,-195 356.5,-195 356.5,-195 362.5,-195 368.5,-201 368.5,-207 368.5,-207 368.5,-219 368.5,-219 368.5,-225 362.5,-231 356.5,-231"/>
+<text text-anchor="middle" x="285.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Schema validation</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M285.5,-259.78C285.5,-253.26 285.5,-245.69 285.5,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="287.95,-238.19 285.5,-231.19 283.05,-238.19 287.95,-238.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M284.5,-166C284.5,-166 92.5,-166 92.5,-166 86.5,-166 80.5,-160 80.5,-154 80.5,-154 80.5,-142 80.5,-142 80.5,-136 86.5,-130 92.5,-130 92.5,-130 284.5,-130 284.5,-130 290.5,-130 296.5,-136 296.5,-142 296.5,-142 296.5,-154 296.5,-154 296.5,-160 290.5,-166 284.5,-166"/>
+<text text-anchor="middle" x="188.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Authorize user and scope</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M259.25,-194.95C247.39,-187.25 233.26,-178.07 220.76,-169.95"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="221.98,-167.82 214.77,-166.06 219.31,-171.93 221.98,-167.82"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M436.5,-166C436.5,-166 330.5,-166 330.5,-166 324.5,-166 318.5,-160 318.5,-154 318.5,-154 318.5,-142 318.5,-142 318.5,-136 324.5,-130 330.5,-130 330.5,-130 436.5,-130 436.5,-130 442.5,-130 448.5,-136 448.5,-142 448.5,-142 448.5,-154 448.5,-154 448.5,-160 442.5,-166 436.5,-166"/>
+<text text-anchor="middle" x="383.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Invalid: reject</text>
+</g>
+<!-- n1&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M312.02,-194.95C324,-187.25 338.28,-178.07 350.91,-169.95"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="352.4,-171.91 356.96,-166.06 349.75,-167.79 352.4,-171.91"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M145.5,-101C145.5,-101 49.5,-101 49.5,-101 43.5,-101 37.5,-95 37.5,-89 37.5,-89 37.5,-77 37.5,-77 37.5,-71 43.5,-65 49.5,-65 49.5,-65 145.5,-65 145.5,-65 151.5,-65 157.5,-71 157.5,-77 157.5,-77 157.5,-89 157.5,-89 157.5,-95 151.5,-101 145.5,-101"/>
+<text text-anchor="middle" x="97.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Execute tool</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M163.63,-129.78C152.7,-122.22 139.75,-113.25 128.22,-105.27"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="129.49,-103.16 122.34,-101.19 126.7,-107.19 129.49,-103.16"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M369,-101C369,-101 192,-101 192,-101 186,-101 180,-95 180,-89 180,-89 180,-77 180,-77 180,-71 186,-65 192,-65 192,-65 369,-65 369,-65 375,-65 381,-71 381,-77 381,-77 381,-89 381,-89 381,-95 375,-101 369,-101"/>
+<text text-anchor="middle" x="280.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Denied: do not execute</text>
+</g>
+<!-- n2&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M213.64,-129.78C224.69,-122.22 237.79,-113.25 249.44,-105.27"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="251,-107.17 255.39,-101.19 248.23,-103.13 251,-107.17"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M183,-36C183,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 183,0 183,0 189,0 195,-6 195,-12 195,-12 195,-24 195,-24 195,-30 189,-36 183,-36"/>
+<text text-anchor="middle" x="97.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Return bounded result</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M97.5,-64.78C97.5,-58.26 97.5,-50.69 97.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="99.95,-43.19 97.5,-36.19 95.05,-43.19 99.95,-43.19"/>
+</g>
+</g>
+</svg>
+</svg>

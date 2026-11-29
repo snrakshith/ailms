@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 332" width="1080" height="332" role="img" aria-labelledby="title description"><title id="title">Segmentation granularity</title><desc id="description">Image with two dogs and road → Semantic: dog pixels share label. Image with two dogs and road → Instance: dog 1 and dog 2 separate. Image with two dogs and road → Panoptic: instances plus road region</desc><rect width="1080" height="332" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">C03-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Segmentation granularity</text><svg x="40.00" y="118" width="1000.00" height="181.39"
+ viewBox="0.00 0.00 764.10 138.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 127.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M477,-117C477,-117 248,-117 248,-117 242,-117 236,-111 236,-105 236,-105 236,-93 236,-93 236,-87 242,-81 248,-81 248,-81 477,-81 477,-81 483,-81 489,-87 489,-93 489,-93 489,-105 489,-105 489,-111 483,-117 477,-117"/>
+<text text-anchor="middle" x="362.5" y="-95.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Image with two dogs and road</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M217,-52C217,-52 12,-52 12,-52 6,-52 0,-46 0,-40 0,-40 0,-12 0,-12 0,-6 6,0 12,0 12,0 217,0 217,0 223,0 229,-6 229,-12 229,-12 229,-40 229,-40 229,-46 223,-52 217,-52"/>
+<text text-anchor="middle" x="114.5" y="-31" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Semantic: dog pixels share</text>
+<text text-anchor="middle" x="114.5" y="-14" font-family="DejaVu Sans" font-size="15.00" fill="#193049">label</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M303.1,-80.99C274.99,-72.95 240.73,-63.14 209.17,-54.1"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="209.46,-51.64 202.06,-52.07 208.11,-56.35 209.46,-51.64"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M462,-52C462,-52 263,-52 263,-52 257,-52 251,-46 251,-40 251,-40 251,-12 251,-12 251,-6 257,0 263,0 263,0 462,0 462,0 468,0 474,-6 474,-12 474,-12 474,-40 474,-40 474,-46 468,-52 462,-52"/>
+<text text-anchor="middle" x="362.5" y="-31" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Instance: dog 1 and dog 2</text>
+<text text-anchor="middle" x="362.5" y="-14" font-family="DejaVu Sans" font-size="15.00" fill="#193049">separate</text>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M362.5,-80.81C362.5,-74.35 362.5,-66.77 362.5,-59.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="364.95,-59.08 362.5,-52.09 360.05,-59.09 364.95,-59.08"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M730.5,-52C730.5,-52 508.5,-52 508.5,-52 502.5,-52 496.5,-46 496.5,-40 496.5,-40 496.5,-12 496.5,-12 496.5,-6 502.5,0 508.5,0 508.5,0 730.5,0 730.5,0 736.5,0 742.5,-6 742.5,-12 742.5,-12 742.5,-40 742.5,-40 742.5,-46 736.5,-52 730.5,-52"/>
+<text text-anchor="middle" x="619.5" y="-31" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Panoptic: instances plus road</text>
+<text text-anchor="middle" x="619.5" y="-14" font-family="DejaVu Sans" font-size="15.00" fill="#193049">region</text>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M424.06,-80.99C453.31,-72.91 488.98,-63.06 521.81,-53.99"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="522.67,-56.29 528.77,-52.07 521.37,-51.57 522.67,-56.29"/>
+</g>
+</g>
+</svg>
+</svg>

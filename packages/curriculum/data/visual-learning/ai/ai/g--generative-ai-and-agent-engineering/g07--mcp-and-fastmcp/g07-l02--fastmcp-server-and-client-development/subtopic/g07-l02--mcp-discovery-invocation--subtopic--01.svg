@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 718" width="1080" height="718" role="img" aria-labelledby="title description"><title id="title">Mcp discovery invocation</title><desc id="description">MCP host client → Initialize capability negotiation → List tools → Call authorized tool → Tool result. MCP server → Expose typed tool schema → List tools</desc><rect width="1080" height="718" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G07-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Mcp discovery invocation</text><svg x="169.31" y="118" width="741.37" height="567.12"
+ viewBox="0.00 0.00 436.10 333.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 322.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M143.5,-312C143.5,-312 25.5,-312 25.5,-312 19.5,-312 13.5,-306 13.5,-300 13.5,-300 13.5,-288 13.5,-288 13.5,-282 19.5,-276 25.5,-276 25.5,-276 143.5,-276 143.5,-276 149.5,-276 155.5,-282 155.5,-288 155.5,-288 155.5,-300 155.5,-300 155.5,-306 149.5,-312 143.5,-312"/>
+<text text-anchor="middle" x="84.5" y="-290.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">MCP host client</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M157,-247C157,-247 12,-247 12,-247 6,-247 0,-241 0,-235 0,-235 0,-207 0,-207 0,-201 6,-195 12,-195 12,-195 157,-195 157,-195 163,-195 169,-201 169,-207 169,-207 169,-235 169,-235 169,-241 163,-247 157,-247"/>
+<text text-anchor="middle" x="84.5" y="-226" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Initialize capability</text>
+<text text-anchor="middle" x="84.5" y="-209" font-family="DejaVu Sans" font-size="15.00" fill="#193049">negotiation</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M84.5,-275.81C84.5,-269.35 84.5,-261.77 84.5,-254.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="86.95,-254.08 84.5,-247.09 82.05,-254.09 86.95,-254.08"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M228,-166C228,-166 159,-166 159,-166 153,-166 147,-160 147,-154 147,-154 147,-142 147,-142 147,-136 153,-130 159,-130 159,-130 228,-130 228,-130 234,-130 240,-136 240,-142 240,-142 240,-154 240,-154 240,-160 234,-166 228,-166"/>
+<text text-anchor="middle" x="193.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">List tools</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M122.93,-194.97C135.46,-186.81 149.23,-177.84 161.25,-170.01"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="162.84,-171.9 167.37,-166.02 160.16,-167.79 162.84,-171.9"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M268,-101C268,-101 119,-101 119,-101 113,-101 107,-95 107,-89 107,-89 107,-77 107,-77 107,-71 113,-65 119,-65 119,-65 268,-65 268,-65 274,-65 280,-71 280,-77 280,-77 280,-89 280,-89 280,-95 274,-101 268,-101"/>
+<text text-anchor="middle" x="193.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Call authorized tool</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M193.5,-129.78C193.5,-123.26 193.5,-115.69 193.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="195.95,-108.19 193.5,-101.19 191.05,-108.19 195.95,-108.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M233,-36C233,-36 154,-36 154,-36 148,-36 142,-30 142,-24 142,-24 142,-12 142,-12 142,-6 148,0 154,0 154,0 233,0 233,0 239,0 245,-6 245,-12 245,-12 245,-24 245,-24 245,-30 239,-36 233,-36"/>
+<text text-anchor="middle" x="193.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Tool result</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M193.5,-64.78C193.5,-58.26 193.5,-50.69 193.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="195.95,-43.19 193.5,-36.19 191.05,-43.19 195.95,-43.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M345.5,-312C345.5,-312 259.5,-312 259.5,-312 253.5,-312 247.5,-306 247.5,-300 247.5,-300 247.5,-288 247.5,-288 247.5,-282 253.5,-276 259.5,-276 259.5,-276 345.5,-276 345.5,-276 351.5,-276 357.5,-282 357.5,-288 357.5,-288 357.5,-300 357.5,-300 357.5,-306 351.5,-312 345.5,-312"/>
+<text text-anchor="middle" x="302.5" y="-290.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">MCP server</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M402.5,-239C402.5,-239 202.5,-239 202.5,-239 196.5,-239 190.5,-233 190.5,-227 190.5,-227 190.5,-215 190.5,-215 190.5,-209 196.5,-203 202.5,-203 202.5,-203 402.5,-203 402.5,-203 408.5,-203 414.5,-209 414.5,-215 414.5,-215 414.5,-227 414.5,-227 414.5,-233 408.5,-239 402.5,-239"/>
+<text text-anchor="middle" x="302.5" y="-217.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Expose typed tool schema</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M302.5,-275.81C302.5,-266.92 302.5,-255.91 302.5,-246.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="304.95,-246.03 302.5,-239.03 300.05,-246.03 304.95,-246.03"/>
+</g>
+<!-- n6&#45;&gt;n2 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M276.39,-202.99C261.27,-193.14 242.1,-180.66 226,-170.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="226.98,-167.88 219.77,-166.11 224.3,-171.99 226.98,-167.88"/>
+</g>
+</g>
+</svg>
+</svg>

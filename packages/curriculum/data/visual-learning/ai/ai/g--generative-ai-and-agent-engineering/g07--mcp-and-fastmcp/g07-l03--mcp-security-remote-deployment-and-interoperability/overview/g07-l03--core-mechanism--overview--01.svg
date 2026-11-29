@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">MCP security, remote deployment and interoperability</title><desc id="lesson-description">Authenticated client → Remote MCP endpoint → Tenant authorization → Read-only resources. Tenant authorization → Write request → Human approval → Authorized write. Tenant authorization → Denied: no access. Worked example: Integrate a remote document server behind tenant-scoped permissions and explicit write approval.. Caution: Token passthrough without audience validation, prompt injection and SSRF through arbitrary URLs.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G07-L03  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">MCP security, remote deployment and interoperability</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="157.66" y="0" width="764.67" height="595.07"
+ viewBox="0.00 0.00 477.92 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M233,-309.97C233,-304.06 233,-297.33 233,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="235.28,-290.78 233,-284.28 230.73,-290.78 235.28,-290.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M233,-247.97C233,-242.06 233,-235.33 233,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="235.28,-228.78 233,-222.28 230.73,-228.78 235.28,-228.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M189.28,-185.97C170.51,-178.65 148.46,-170.06 129.03,-162.49"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="129.71,-160.32 122.83,-160.08 128.06,-164.56 129.71,-160.32"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M233,-185.97C233,-180.06 233,-173.33 233,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="235.28,-166.78 233,-160.28 230.73,-166.78 235.28,-166.78"/>
+</g>
+<!-- n2&#45;&gt;n7 -->
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M274.73,-185.97C292.58,-178.68 313.52,-170.14 332,-162.59"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="333.01,-164.64 338.16,-160.08 331.29,-160.43 333.01,-164.64"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M233,-123.97C233,-118.06 233,-111.33 233,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="235.28,-104.78 233,-98.28 230.73,-104.78 235.28,-104.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M233,-61.97C233,-56.06 233,-49.33 233,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="235.28,-42.78 233,-36.28 230.73,-42.78 235.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M300,-346C300,-346 166,-346 166,-346 160,-346 154,-340 154,-334 154,-334 154,-322 154,-322 154,-316 160,-310 166,-310 166,-310 300,-310 300,-310 306,-310 312,-316 312,-322 312,-322 312,-334 312,-334 312,-340 306,-346 300,-346"/>
+<text text-anchor="middle" x="233" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Authenticated client</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M305.5,-284C305.5,-284 160.5,-284 160.5,-284 154.5,-284 148.5,-278 148.5,-272 148.5,-272 148.5,-260 148.5,-260 148.5,-254 154.5,-248 160.5,-248 160.5,-248 305.5,-248 305.5,-248 311.5,-248 317.5,-254 317.5,-260 317.5,-260 317.5,-272 317.5,-272 317.5,-278 311.5,-284 305.5,-284"/>
+<text text-anchor="middle" x="233" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Remote MCP endpoint</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M300.5,-222C300.5,-222 165.5,-222 165.5,-222 159.5,-222 153.5,-216 153.5,-210 153.5,-210 153.5,-198 153.5,-198 153.5,-192 159.5,-186 165.5,-186 165.5,-186 300.5,-186 300.5,-186 306.5,-186 312.5,-192 312.5,-198 312.5,-198 312.5,-210 312.5,-210 312.5,-216 306.5,-222 300.5,-222"/>
+<text text-anchor="middle" x="233" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Tenant authorization</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M146,-160C146,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 146,-124 146,-124 152,-124 158,-130 158,-136 158,-136 158,-148 158,-148 158,-154 152,-160 146,-160"/>
+<text text-anchor="middle" x="79" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Read&#45;only resources</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M277,-160C277,-160 189,-160 189,-160 183,-160 177,-154 177,-148 177,-148 177,-136 177,-136 177,-130 183,-124 189,-124 189,-124 277,-124 277,-124 283,-124 289,-130 289,-136 289,-136 289,-148 289,-148 289,-154 283,-160 277,-160"/>
+<text text-anchor="middle" x="233" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Write request</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M287,-98C287,-98 179,-98 179,-98 173,-98 167,-92 167,-86 167,-86 167,-74 167,-74 167,-68 173,-62 179,-62 179,-62 287,-62 287,-62 293,-62 299,-68 299,-74 299,-74 299,-86 299,-86 299,-92 293,-98 287,-98"/>
+<text text-anchor="middle" x="233" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Human approval</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M286.5,-36C286.5,-36 179.5,-36 179.5,-36 173.5,-36 167.5,-30 167.5,-24 167.5,-24 167.5,-12 167.5,-12 167.5,-6 173.5,0 179.5,0 179.5,0 286.5,0 286.5,0 292.5,0 298.5,-6 298.5,-12 298.5,-12 298.5,-24 298.5,-24 298.5,-30 292.5,-36 286.5,-36"/>
+<text text-anchor="middle" x="233" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Authorized write</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M440,-160C440,-160 320,-160 320,-160 314,-160 308,-154 308,-148 308,-148 308,-136 308,-136 308,-130 314,-124 320,-124 320,-124 440,-124 440,-124 446,-124 452,-130 452,-136 452,-136 452,-148 452,-148 452,-154 446,-160 440,-160"/>
+<text text-anchor="middle" x="380" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Denied: no access</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Integrate a remote document server behind tenant-scoped permissions and explicit write approval.</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Token passthrough without audience validation, prompt injection and SSRF through arbitrary URLs.</text></svg>

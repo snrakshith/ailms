@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 742" width="1080" height="742" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">OWASP ZAP and Burp Suite DAST</title><desc id="lesson-description">Authorized staging target → ZAP passive scan → Header findings. Authorized staging target → Scoped authenticated active scan → Runtime findings. Burp Suite → Manual authorized verification. Runtime findings → Fix + retest. Worked example: Missing security headers can be found via passive analysis; authenticated checks need test users and scoped sessions.. Caution: Do not point scanners at production or public third-party hosts without authorization.</desc><rect x="0" y="0" width="1080" height="742" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSS05-L01  /  DevSecOps &amp; supply chain</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">OWASP ZAP and Burp Suite DAST</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="90.86" y="0" width="898.27" height="406.27"
+ viewBox="0.00 0.00 561.42 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M139.98,-191.95C127.89,-184.18 113.46,-174.9 100.75,-166.73"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="101.74,-164.66 95.04,-163.06 99.28,-168.49 101.74,-164.66"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M192.75,-191.95C203.26,-185.12 215.55,-177.14 226.91,-169.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="228.19,-171.64 232.41,-166.2 225.71,-167.83 228.19,-171.64"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M68.5,-126.78C68.5,-119.98 68.5,-112.04 68.5,-104.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="70.78,-104.69 68.5,-98.19 66.23,-104.69 70.78,-104.69"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M263.5,-123.72C263.5,-117.7 263.5,-111.04 263.5,-104.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="265.78,-104.78 263.5,-98.28 261.23,-104.78 265.78,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M263.5,-61.97C263.5,-56.06 263.5,-49.33 263.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="265.78,-42.78 263.5,-36.28 261.23,-42.78 265.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M462.5,-191.78C462.5,-186.01 462.5,-179.41 462.5,-173.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="464.78,-172.82 462.5,-166.32 460.23,-172.82 464.78,-172.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M250.5,-228C250.5,-228 82.5,-228 82.5,-228 76.5,-228 70.5,-222 70.5,-216 70.5,-216 70.5,-204 70.5,-204 70.5,-198 76.5,-192 82.5,-192 82.5,-192 250.5,-192 250.5,-192 256.5,-192 262.5,-198 262.5,-204 262.5,-204 262.5,-216 262.5,-216 262.5,-222 256.5,-228 250.5,-228"/>
+<text text-anchor="middle" x="166.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Authorized staging target</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M125,-163C125,-163 12,-163 12,-163 6,-163 0,-157 0,-151 0,-151 0,-139 0,-139 0,-133 6,-127 12,-127 12,-127 125,-127 125,-127 131,-127 137,-133 137,-139 137,-139 137,-151 137,-151 137,-157 131,-163 125,-163"/>
+<text text-anchor="middle" x="68.5" y="-141.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">ZAP passive scan</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M120,-98C120,-98 17,-98 17,-98 11,-98 5,-92 5,-86 5,-86 5,-74 5,-74 5,-68 11,-62 17,-62 17,-62 120,-62 120,-62 126,-62 132,-68 132,-74 132,-74 132,-86 132,-86 132,-92 126,-98 120,-98"/>
+<text text-anchor="middle" x="68.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Header findings</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M358.5,-166C358.5,-166 168.5,-166 168.5,-166 162.5,-166 156.5,-160 156.5,-154 156.5,-154 156.5,-136 156.5,-136 156.5,-130 162.5,-124 168.5,-124 168.5,-124 358.5,-124 358.5,-124 364.5,-124 370.5,-130 370.5,-136 370.5,-136 370.5,-154 370.5,-154 370.5,-160 364.5,-166 358.5,-166"/>
+<text text-anchor="middle" x="263.5" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Scoped authenticated active</text>
+<text text-anchor="middle" x="263.5" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">scan</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M318.5,-98C318.5,-98 208.5,-98 208.5,-98 202.5,-98 196.5,-92 196.5,-86 196.5,-86 196.5,-74 196.5,-74 196.5,-68 202.5,-62 208.5,-62 208.5,-62 318.5,-62 318.5,-62 324.5,-62 330.5,-68 330.5,-74 330.5,-74 330.5,-86 330.5,-86 330.5,-92 324.5,-98 318.5,-98"/>
+<text text-anchor="middle" x="263.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Runtime findings</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M496.5,-228C496.5,-228 428.5,-228 428.5,-228 422.5,-228 416.5,-222 416.5,-216 416.5,-216 416.5,-204 416.5,-204 416.5,-198 422.5,-192 428.5,-192 428.5,-192 496.5,-192 496.5,-192 502.5,-192 508.5,-198 508.5,-204 508.5,-204 508.5,-216 508.5,-216 508.5,-222 502.5,-228 496.5,-228"/>
+<text text-anchor="middle" x="462.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Burp Suite</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M523.5,-166C523.5,-166 401.5,-166 401.5,-166 395.5,-166 389.5,-160 389.5,-154 389.5,-154 389.5,-136 389.5,-136 389.5,-130 395.5,-124 401.5,-124 401.5,-124 523.5,-124 523.5,-124 529.5,-124 535.5,-130 535.5,-136 535.5,-136 535.5,-154 535.5,-154 535.5,-160 529.5,-166 523.5,-166"/>
+<text text-anchor="middle" x="462.5" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Manual authorized</text>
+<text text-anchor="middle" x="462.5" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">verification</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M301.5,-36C301.5,-36 225.5,-36 225.5,-36 219.5,-36 213.5,-30 213.5,-24 213.5,-24 213.5,-12 213.5,-12 213.5,-6 219.5,0 225.5,0 225.5,0 301.5,0 301.5,0 307.5,0 313.5,-6 313.5,-12 313.5,-12 313.5,-24 313.5,-24 313.5,-30 307.5,-36 301.5,-36"/>
+<text text-anchor="middle" x="263.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Fix + retest</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Missing security headers can be found via passive analysis; authenticated checks need test users and</text><text x="68" y="620.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">scoped sessions.</text><text x="68" y="653.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="677.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Do not point scanners at production or public third-party hosts without authorization.</text></svg>

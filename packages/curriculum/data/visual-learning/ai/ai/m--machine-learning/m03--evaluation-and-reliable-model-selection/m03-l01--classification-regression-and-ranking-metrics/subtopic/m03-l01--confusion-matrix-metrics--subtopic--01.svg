@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-labelledby="title description"><title id="title">Confusion matrix metrics</title><desc id="description">Predictions vs labels → TP=8, FP=2 → Precision=8/10=0.8. Predictions vs labels → TP=8, FN=4 → Recall=8/12≈0.667. Precision=8/10=0.8 → F1≈0.727. Recall=8/12≈0.667 → F1≈0.727</desc><rect width="1080" height="580" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">M03-L01 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Confusion matrix metrics</text><svg x="202.46" y="118" width="675.07" height="429.42"
+ viewBox="0.00 0.00 397.10 252.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 241.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M266,-231C266,-231 110,-231 110,-231 104,-231 98,-225 98,-219 98,-219 98,-207 98,-207 98,-201 104,-195 110,-195 110,-195 266,-195 266,-195 272,-195 278,-201 278,-207 278,-207 278,-219 278,-219 278,-225 272,-231 266,-231"/>
+<text text-anchor="middle" x="188" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Predictions vs labels</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M164.5,-166C164.5,-166 71.5,-166 71.5,-166 65.5,-166 59.5,-160 59.5,-154 59.5,-154 59.5,-142 59.5,-142 59.5,-136 65.5,-130 71.5,-130 71.5,-130 164.5,-130 164.5,-130 170.5,-130 176.5,-136 176.5,-142 176.5,-142 176.5,-154 176.5,-154 176.5,-160 170.5,-166 164.5,-166"/>
+<text text-anchor="middle" x="118" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">TP=8, FP=2</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M168.87,-194.78C160.69,-187.42 151.05,-178.74 142.36,-170.93"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="143.95,-169.06 137.1,-166.19 140.67,-172.7 143.95,-169.06"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M320.5,-166C320.5,-166 225.5,-166 225.5,-166 219.5,-166 213.5,-160 213.5,-154 213.5,-154 213.5,-142 213.5,-142 213.5,-136 219.5,-130 225.5,-130 225.5,-130 320.5,-130 320.5,-130 326.5,-130 332.5,-136 332.5,-142 332.5,-142 332.5,-154 332.5,-154 332.5,-160 326.5,-166 320.5,-166"/>
+<text text-anchor="middle" x="273" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">TP=8, FN=4</text>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M211.23,-194.78C221.35,-187.28 233.32,-178.41 244.01,-170.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="245.64,-172.33 249.8,-166.19 242.72,-168.39 245.64,-172.33"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M166,-101C166,-101 12,-101 12,-101 6,-101 0,-95 0,-89 0,-89 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 166,-65 166,-65 172,-65 178,-71 178,-77 178,-77 178,-89 178,-89 178,-95 172,-101 166,-101"/>
+<text text-anchor="middle" x="89" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Precision=8/10=0.8</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M110.08,-129.78C106.94,-122.98 103.29,-115.04 99.91,-107.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="102.07,-106.53 96.91,-101.19 97.62,-108.58 102.07,-106.53"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M227,-36C227,-36 149,-36 149,-36 143,-36 137,-30 137,-24 137,-24 137,-12 137,-12 137,-6 143,0 149,0 149,0 227,0 227,0 233,0 239,-6 239,-12 239,-12 239,-24 239,-24 239,-30 233,-36 227,-36"/>
+<text text-anchor="middle" x="188" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">F1≈0.727</text>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M115.79,-64.95C127.9,-57.25 142.32,-48.07 155.08,-39.95"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="156.6,-41.89 161.19,-36.06 153.97,-37.75 156.6,-41.89"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M363.5,-101C363.5,-101 212.5,-101 212.5,-101 206.5,-101 200.5,-95 200.5,-89 200.5,-89 200.5,-77 200.5,-77 200.5,-71 206.5,-65 212.5,-65 212.5,-65 363.5,-65 363.5,-65 369.5,-65 375.5,-71 375.5,-77 375.5,-77 375.5,-89 375.5,-89 375.5,-95 369.5,-101 363.5,-101"/>
+<text text-anchor="middle" x="288" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Recall=8/12≈0.667</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M277.1,-129.78C278.69,-123.12 280.53,-115.37 282.25,-108.16"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="284.67,-108.57 283.91,-101.19 279.9,-107.44 284.67,-108.57"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M260.94,-64.95C248.71,-57.25 234.14,-48.07 221.26,-39.95"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="222.31,-37.72 215.08,-36.06 219.7,-41.87 222.31,-37.72"/>
+</g>
+</g>
+</svg>
+</svg>

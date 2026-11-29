@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1007" width="1080" height="1007" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Terraform configuration and lifecycle</title><desc id="lesson-description">HCL configuration → terraform init → terraform plan (diff) → Review plan → terraform apply → State updated. State updated → Next plan detects drift. Worked example: A local terraform_data resource can demonstrate plan and apply without cloud charges.. Caution: A plan can contain sensitive values; do not upload it publicly.</desc><rect x="0" y="0" width="1080" height="1007" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF05-L02  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Terraform configuration and lifecycle</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="382.46" y="0" width="315.07" height="694.27"
+ viewBox="0.00 0.00 196.92 433.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 420.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M85.5,-371.97C85.5,-366.06 85.5,-359.33 85.5,-352.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="87.78,-352.78 85.5,-346.28 83.23,-352.78 87.78,-352.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M85.5,-309.97C85.5,-304.06 85.5,-297.33 85.5,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="87.78,-290.78 85.5,-284.28 83.23,-290.78 87.78,-290.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M85.5,-247.97C85.5,-242.06 85.5,-235.33 85.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="87.78,-228.78 85.5,-222.28 83.23,-228.78 87.78,-228.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M85.5,-185.97C85.5,-180.06 85.5,-173.33 85.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="87.78,-166.78 85.5,-160.28 83.23,-166.78 87.78,-166.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M85.5,-123.97C85.5,-118.06 85.5,-111.33 85.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="87.78,-104.78 85.5,-98.28 83.23,-104.78 87.78,-104.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M85.5,-61.97C85.5,-56.06 85.5,-49.33 85.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="87.78,-42.78 85.5,-36.28 83.23,-42.78 87.78,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M144,-408C144,-408 27,-408 27,-408 21,-408 15,-402 15,-396 15,-396 15,-384 15,-384 15,-378 21,-372 27,-372 27,-372 144,-372 144,-372 150,-372 156,-378 156,-384 156,-384 156,-396 156,-396 156,-402 150,-408 144,-408"/>
+<text text-anchor="middle" x="85.5" y="-386.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">HCL configuration</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M129,-346C129,-346 42,-346 42,-346 36,-346 30,-340 30,-334 30,-334 30,-322 30,-322 30,-316 36,-310 42,-310 42,-310 129,-310 129,-310 135,-310 141,-316 141,-322 141,-322 141,-334 141,-334 141,-340 135,-346 129,-346"/>
+<text text-anchor="middle" x="85.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">terraform init</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M151,-284C151,-284 20,-284 20,-284 14,-284 8,-278 8,-272 8,-272 8,-260 8,-260 8,-254 14,-248 20,-248 20,-248 151,-248 151,-248 157,-248 163,-254 163,-260 163,-260 163,-272 163,-272 163,-278 157,-284 151,-284"/>
+<text text-anchor="middle" x="85.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">terraform plan (diff)</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M124.5,-222C124.5,-222 46.5,-222 46.5,-222 40.5,-222 34.5,-216 34.5,-210 34.5,-210 34.5,-198 34.5,-198 34.5,-192 40.5,-186 46.5,-186 46.5,-186 124.5,-186 124.5,-186 130.5,-186 136.5,-192 136.5,-198 136.5,-198 136.5,-210 136.5,-210 136.5,-216 130.5,-222 124.5,-222"/>
+<text text-anchor="middle" x="85.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Review plan</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M136.5,-160C136.5,-160 34.5,-160 34.5,-160 28.5,-160 22.5,-154 22.5,-148 22.5,-148 22.5,-136 22.5,-136 22.5,-130 28.5,-124 34.5,-124 34.5,-124 136.5,-124 136.5,-124 142.5,-124 148.5,-130 148.5,-136 148.5,-136 148.5,-148 148.5,-148 148.5,-154 142.5,-160 136.5,-160"/>
+<text text-anchor="middle" x="85.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">terraform apply</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M132,-98C132,-98 39,-98 39,-98 33,-98 27,-92 27,-86 27,-86 27,-74 27,-74 27,-68 33,-62 39,-62 39,-62 132,-62 132,-62 138,-62 144,-68 144,-74 144,-74 144,-86 144,-86 144,-92 138,-98 132,-98"/>
+<text text-anchor="middle" x="85.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">State updated</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M159,-36C159,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 159,0 159,0 165,0 171,-6 171,-12 171,-12 171,-24 171,-24 171,-30 165,-36 159,-36"/>
+<text text-anchor="middle" x="85.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Next plan detects drift</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="833.272" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="861.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="885.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A local terraform_data resource can demonstrate plan and apply without cloud charges.</text><text x="68" y="918.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="942.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A plan can contain sensitive values; do not upload it publicly.</text></svg>

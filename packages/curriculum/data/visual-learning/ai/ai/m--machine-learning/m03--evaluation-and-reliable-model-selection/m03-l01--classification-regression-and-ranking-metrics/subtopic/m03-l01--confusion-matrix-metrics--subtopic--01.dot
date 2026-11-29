@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Predictions vs labels"];
+n1 [label="TP=8, FP=2"];
+n2 [label="Precision=8/10=0.8"];
+n3 [label="TP=8, FN=4"];
+n4 [label="Recall=8/12≈0.667"];
+n5 [label="F1≈0.727"];
+n0 -> n1;
+n1 -> n2;
+n0 -> n3;
+n3 -> n4;
+n2 -> n5;
+n4 -> n5;
+}

@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Model proposes tool arguments"];
+n1 [label="Schema validation"];
+n2 [label="Authorize user and scope"];
+n3 [label="Execute tool"];
+n4 [label="Return bounded result"];
+n5 [label="Invalid: reject"];
+n6 [label="Denied: do not execute"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n3 -> n4;
+n1 -> n5;
+n2 -> n6;
+}

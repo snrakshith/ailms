@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "library_id", "review_status", "assets"],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "library_id": {
+      "type": "string"
+    },
+    "review_status": {
+      "const": "draft_review_required"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "curriculum_id",
+          "curriculum_key",
+          "domain",
+          "track_id",
+          "track_title",
+          "module_id",
+          "module_title",
+          "lesson_id",
+          "lesson_title",
+          "subtopic",
+          "asset_type",
+          "scope",
+          "path",
+          "media_type",
+          "description",
+          "alt_text",
+          "review_status",
+          "track_order",
+          "module_order",
+          "lesson_order",
+          "asset_type_order"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "curriculum_id": {
+            "type": "string"
+          },
+          "curriculum_key": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "track_id": {
+            "type": "string"
+          },
+          "track_title": {
+            "type": "string"
+          },
+          "module_id": {
+            "type": ["string", "null"]
+          },
+          "module_title": {
+            "type": ["string", "null"]
+          },
+          "lesson_id": {
+            "type": ["string", "null"]
+          },
+          "lesson_title": {
+            "type": ["string", "null"]
+          },
+          "subtopic": {
+            "type": "string"
+          },
+          "asset_type": {
+            "enum": [
+              "overview",
+              "scenario",
+              "subtopic",
+              "trace",
+              "animation",
+              "playground",
+              "mindmap"
+            ]
+          },
+          "scope": {
+            "enum": ["lesson", "module", "track"]
+          },
+          "path": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "alt_text": {
+            "type": "string"
+          },
+          "review_status": {
+            "type": "string"
+          },
+          "legacy_path": {
+            "type": "string"
+          },
+          "track_order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "module_order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lesson_order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "asset_type_order": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

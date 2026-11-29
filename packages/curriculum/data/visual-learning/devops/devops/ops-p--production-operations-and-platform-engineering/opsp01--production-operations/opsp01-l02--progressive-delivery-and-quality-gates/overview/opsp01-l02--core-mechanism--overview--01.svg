@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 709" width="1080" height="709" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Progressive delivery and quality gates</title><desc id="lesson-description">Candidate 5% traffic → Collect enough requests → Compare SLO + baseline. Compare SLO + baseline → Healthy: increase traffic. Compare SLO + baseline → Unhealthy: roll back. Collect enough requests → Insufficient sample: hold. Worked example: A candidate with 1 error in 2 requests is too small a sample for confident promotion.. Caution: Do not promote solely because no alerts fired; unknown evidence fails closed.</desc><rect x="0" y="0" width="1080" height="709" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSP01-L02  /  Production operations &amp; platform engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Progressive delivery and quality gates</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="132.46" y="0" width="815.07" height="396.67"
+ viewBox="0.00 0.00 509.42 247.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 234.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M288,-185.97C288,-180.06 288,-173.33 288,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="290.28,-166.78 288,-160.28 285.73,-166.78 290.28,-166.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M258.76,-123.97C246.69,-116.94 232.6,-108.73 219.99,-101.38"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="221.07,-99.38 214.31,-98.08 218.78,-103.31 221.07,-99.38"/>
+</g>
+<!-- n1&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M317.24,-123.97C329.31,-116.94 343.4,-108.73 356.01,-101.38"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="357.22,-103.31 361.69,-98.08 354.93,-99.38 357.22,-103.31"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M158.31,-61.97C147.4,-55 134.67,-46.88 123.25,-39.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="124.45,-37.66 117.75,-36.08 122.01,-41.49 124.45,-37.66"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M211.69,-61.97C222.6,-55 235.33,-46.88 246.75,-39.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="247.99,-41.49 252.25,-36.08 245.55,-37.66 247.99,-41.49"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M355,-222C355,-222 221,-222 221,-222 215,-222 209,-216 209,-210 209,-210 209,-198 209,-198 209,-192 215,-186 221,-186 221,-186 355,-186 355,-186 361,-186 367,-192 367,-198 367,-198 367,-210 367,-210 367,-216 361,-222 355,-222"/>
+<text text-anchor="middle" x="288" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Candidate 5% traffic</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M368,-160C368,-160 208,-160 208,-160 202,-160 196,-154 196,-148 196,-148 196,-136 196,-136 196,-130 202,-124 208,-124 208,-124 368,-124 368,-124 374,-124 380,-130 380,-136 380,-136 380,-148 380,-148 380,-154 374,-160 368,-160"/>
+<text text-anchor="middle" x="288" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Collect enough requests</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M267,-98C267,-98 103,-98 103,-98 97,-98 91,-92 91,-86 91,-86 91,-74 91,-74 91,-68 97,-62 103,-62 103,-62 267,-62 267,-62 273,-62 279,-68 279,-74 279,-74 279,-86 279,-86 279,-92 273,-98 267,-98"/>
+<text text-anchor="middle" x="185" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Compare SLO + baseline</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M170,-36C170,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 170,0 170,0 176,0 182,-6 182,-12 182,-12 182,-24 182,-24 182,-30 176,-36 170,-36"/>
+<text text-anchor="middle" x="91" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Healthy: increase traffic</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M344.5,-36C344.5,-36 213.5,-36 213.5,-36 207.5,-36 201.5,-30 201.5,-24 201.5,-24 201.5,-12 201.5,-12 201.5,-6 207.5,0 213.5,0 213.5,0 344.5,0 344.5,0 350.5,0 356.5,-6 356.5,-12 356.5,-12 356.5,-24 356.5,-24 356.5,-30 350.5,-36 344.5,-36"/>
+<text text-anchor="middle" x="279" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Unhealthy: roll back</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M471.5,-98C471.5,-98 310.5,-98 310.5,-98 304.5,-98 298.5,-92 298.5,-86 298.5,-86 298.5,-74 298.5,-74 298.5,-68 304.5,-62 310.5,-62 310.5,-62 471.5,-62 471.5,-62 477.5,-62 483.5,-68 483.5,-74 483.5,-74 483.5,-86 483.5,-86 483.5,-92 477.5,-98 471.5,-98"/>
+<text text-anchor="middle" x="391" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Insufficient sample: hold</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="535.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="563.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="587.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A candidate with 1 error in 2 requests is too small a sample for confident promotion.</text><text x="68" y="620.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="644.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Do not promote solely because no alerts fired; unknown evidence fails closed.</text></svg>

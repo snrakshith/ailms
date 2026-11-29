@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 709" width="1080" height="709" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">AWS IAM, networking and compute</title><desc id="lesson-description">Internet → Public ALB (public subnets) → Private workload A. Public ALB (public subnets) → Private workload B. Private workload A → IAM role: scoped AWS access. Private workload B → IAM role: scoped AWS access. Security groups → Allow ALB-to-app only. Worked example: An ALB in public subnets can forward to private EC2 or EKS workloads without public workload IPs.. Caution: An unrestricted SSH rule and static access keys are avoidable risk.</desc><rect x="0" y="0" width="1080" height="709" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF05-L01  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">AWS IAM, networking and compute</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="165.26" y="0" width="749.47" height="396.67"
+ viewBox="0.00 0.00 468.42 247.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 234.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M155,-185.97C155,-180.06 155,-173.33 155,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="157.28,-166.78 155,-160.28 152.73,-166.78 157.28,-166.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M131.72,-123.97C122.37,-117.13 111.5,-109.17 101.67,-101.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.93,-100.08 96.34,-98.08 100.24,-103.75 102.93,-100.08"/>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M178.56,-123.97C188.02,-117.13 199.03,-109.17 208.98,-101.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="210.44,-103.73 214.38,-98.08 207.78,-100.04 210.44,-103.73"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M96.28,-61.97C105.63,-55.13 116.5,-47.17 126.33,-39.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="127.76,-41.75 131.66,-36.08 125.07,-38.08 127.76,-41.75"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M214.44,-61.97C204.98,-55.13 193.97,-47.17 184.02,-39.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="185.22,-38.04 178.62,-36.08 182.56,-41.73 185.22,-38.04"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M359,-185.97C359,-180.06 359,-173.33 359,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="361.28,-166.78 359,-160.28 356.73,-166.78 361.28,-166.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M180.5,-222C180.5,-222 129.5,-222 129.5,-222 123.5,-222 117.5,-216 117.5,-210 117.5,-210 117.5,-198 117.5,-198 117.5,-192 123.5,-186 129.5,-186 129.5,-186 180.5,-186 180.5,-186 186.5,-186 192.5,-192 192.5,-198 192.5,-198 192.5,-210 192.5,-210 192.5,-216 186.5,-222 180.5,-222"/>
+<text text-anchor="middle" x="155" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Internet</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M244.5,-160C244.5,-160 65.5,-160 65.5,-160 59.5,-160 53.5,-154 53.5,-148 53.5,-148 53.5,-136 53.5,-136 53.5,-130 59.5,-124 65.5,-124 65.5,-124 244.5,-124 244.5,-124 250.5,-124 256.5,-130 256.5,-136 256.5,-136 256.5,-148 256.5,-148 256.5,-154 250.5,-160 244.5,-160"/>
+<text text-anchor="middle" x="155" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Public ALB (public subnets)</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M134,-98C134,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 134,-62 134,-62 140,-62 146,-68 146,-74 146,-74 146,-86 146,-86 146,-92 140,-98 134,-98"/>
+<text text-anchor="middle" x="73" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Private workload A</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M299,-98C299,-98 177,-98 177,-98 171,-98 165,-92 165,-86 165,-86 165,-74 165,-74 165,-68 171,-62 177,-62 177,-62 299,-62 299,-62 305,-62 311,-68 311,-74 311,-74 311,-86 311,-86 311,-92 305,-98 299,-98"/>
+<text text-anchor="middle" x="238" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Private workload B</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M251,-36C251,-36 59,-36 59,-36 53,-36 47,-30 47,-24 47,-24 47,-12 47,-12 47,-6 53,0 59,0 59,0 251,0 251,0 257,0 263,-6 263,-12 263,-12 263,-24 263,-24 263,-30 257,-36 251,-36"/>
+<text text-anchor="middle" x="155" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">IAM role: scoped AWS access</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M410,-222C410,-222 308,-222 308,-222 302,-222 296,-216 296,-210 296,-210 296,-198 296,-198 296,-192 302,-186 308,-186 308,-186 410,-186 410,-186 416,-186 422,-192 422,-198 422,-198 422,-210 422,-210 422,-216 416,-222 410,-222"/>
+<text text-anchor="middle" x="359" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Security groups</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M430.5,-160C430.5,-160 287.5,-160 287.5,-160 281.5,-160 275.5,-154 275.5,-148 275.5,-148 275.5,-136 275.5,-136 275.5,-130 281.5,-124 287.5,-124 287.5,-124 430.5,-124 430.5,-124 436.5,-124 442.5,-130 442.5,-136 442.5,-136 442.5,-148 442.5,-148 442.5,-154 436.5,-160 430.5,-160"/>
+<text text-anchor="middle" x="359" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Allow ALB&#45;to&#45;app only</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="535.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="563.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="587.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">An ALB in public subnets can forward to private EC2 or EKS workloads without public workload IPs.</text><text x="68" y="620.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="644.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">An unrestricted SSH rule and static access keys are avoidable risk.</text></svg>

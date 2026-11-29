@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 607" width="1080" height="607" role="img" aria-labelledby="title description"><title id="title">Knapsack order</title><desc id="description">Items processed once → Descending capacity update → dp[w] reads previous-item state → 0/1 knapsack. Items processed once → Ascending capacity update → Can reuse current item → Unbounded variant (when intended)</desc><rect width="1080" height="607" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA10-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Knapsack order</text><svg x="91.12" y="118" width="897.77" height="456.62"
+ viewBox="0.00 0.00 528.10 268.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 257.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M344.5,-247C344.5,-247 179.5,-247 179.5,-247 173.5,-247 167.5,-241 167.5,-235 167.5,-235 167.5,-223 167.5,-223 167.5,-217 173.5,-211 179.5,-211 179.5,-211 344.5,-211 344.5,-211 350.5,-211 356.5,-217 356.5,-223 356.5,-223 356.5,-235 356.5,-235 356.5,-241 350.5,-247 344.5,-247"/>
+<text text-anchor="middle" x="262" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Items processed once</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M241.5,-182C241.5,-182 24.5,-182 24.5,-182 18.5,-182 12.5,-176 12.5,-170 12.5,-170 12.5,-158 12.5,-158 12.5,-152 18.5,-146 24.5,-146 24.5,-146 241.5,-146 241.5,-146 247.5,-146 253.5,-152 253.5,-158 253.5,-158 253.5,-170 253.5,-170 253.5,-176 247.5,-182 241.5,-182"/>
+<text text-anchor="middle" x="133" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Descending capacity update</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M227.09,-210.95C210.89,-203.04 191.5,-193.57 174.55,-185.29"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="175.3,-182.93 167.94,-182.06 173.15,-187.34 175.3,-182.93"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M494.5,-182C494.5,-182 287.5,-182 287.5,-182 281.5,-182 275.5,-176 275.5,-170 275.5,-170 275.5,-158 275.5,-158 275.5,-152 281.5,-146 287.5,-146 287.5,-146 494.5,-146 494.5,-146 500.5,-146 506.5,-152 506.5,-158 506.5,-158 506.5,-170 506.5,-170 506.5,-176 500.5,-182 494.5,-182"/>
+<text text-anchor="middle" x="391" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Ascending capacity update</text>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M296.91,-210.95C313.11,-203.04 332.5,-193.57 349.45,-185.29"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="350.85,-187.34 356.06,-182.06 348.7,-182.93 350.85,-187.34"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M254,-117C254,-117 12,-117 12,-117 6,-117 0,-111 0,-105 0,-105 0,-93 0,-93 0,-87 6,-81 12,-81 12,-81 254,-81 254,-81 260,-81 266,-87 266,-93 266,-93 266,-105 266,-105 266,-111 260,-117 254,-117"/>
+<text text-anchor="middle" x="133" y="-95.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">dp[w] reads previous&#45;item state</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M133,-145.78C133,-139.26 133,-131.69 133,-124.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="135.45,-124.19 133,-117.19 130.55,-124.19 135.45,-124.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M184.5,-44C184.5,-44 81.5,-44 81.5,-44 75.5,-44 69.5,-38 69.5,-32 69.5,-32 69.5,-20 69.5,-20 69.5,-14 75.5,-8 81.5,-8 81.5,-8 184.5,-8 184.5,-8 190.5,-8 196.5,-14 196.5,-20 196.5,-20 196.5,-32 196.5,-32 196.5,-38 190.5,-44 184.5,-44"/>
+<text text-anchor="middle" x="133" y="-22.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">0/1 knapsack</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M133,-80.81C133,-71.92 133,-60.91 133,-51.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="135.45,-51.03 133,-44.03 130.55,-51.03 135.45,-51.03"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M478.5,-117C478.5,-117 303.5,-117 303.5,-117 297.5,-117 291.5,-111 291.5,-105 291.5,-105 291.5,-93 291.5,-93 291.5,-87 297.5,-81 303.5,-81 303.5,-81 478.5,-81 478.5,-81 484.5,-81 490.5,-87 490.5,-93 490.5,-93 490.5,-105 490.5,-105 490.5,-111 484.5,-117 478.5,-117"/>
+<text text-anchor="middle" x="391" y="-95.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Can reuse current item</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M391,-145.78C391,-139.26 391,-131.69 391,-124.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="393.45,-124.19 391,-117.19 388.55,-124.19 393.45,-124.19"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M490.5,-52C490.5,-52 291.5,-52 291.5,-52 285.5,-52 279.5,-46 279.5,-40 279.5,-40 279.5,-12 279.5,-12 279.5,-6 285.5,0 291.5,0 291.5,0 490.5,0 490.5,0 496.5,0 502.5,-6 502.5,-12 502.5,-12 502.5,-40 502.5,-40 502.5,-46 496.5,-52 490.5,-52"/>
+<text text-anchor="middle" x="391" y="-31" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Unbounded variant (when</text>
+<text text-anchor="middle" x="391" y="-14" font-family="DejaVu Sans" font-size="15.00" fill="#193049">intended)</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M391,-80.81C391,-74.35 391,-66.77 391,-59.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="393.45,-59.08 391,-52.09 388.55,-59.09 393.45,-59.08"/>
+</g>
+</g>
+</svg>
+</svg>

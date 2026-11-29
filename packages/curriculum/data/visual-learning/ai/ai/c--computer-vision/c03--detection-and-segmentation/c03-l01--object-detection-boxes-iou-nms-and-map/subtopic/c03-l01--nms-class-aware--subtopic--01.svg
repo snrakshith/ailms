@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 745" width="1080" height="745" role="img" aria-labelledby="title description"><title id="title">Nms class aware</title><desc id="description">Boxes sorted by score → Keep highest score → Compute IoU with remaining same-class boxes → Suppress above threshold → Repeat. Different class → Do not suppress merely due to overlap</desc><rect width="1080" height="745" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">C03-L01 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Nms class aware</text><svg x="111.09" y="118" width="857.82" height="594.32"
+ viewBox="0.00 0.00 504.60 349.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 338.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M204,-328C204,-328 38,-328 38,-328 32,-328 26,-322 26,-316 26,-316 26,-304 26,-304 26,-298 32,-292 38,-292 38,-292 204,-292 204,-292 210,-292 216,-298 216,-304 216,-304 216,-316 216,-316 216,-322 210,-328 204,-328"/>
+<text text-anchor="middle" x="121" y="-306.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Boxes sorted by score</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M193,-255C193,-255 49,-255 49,-255 43,-255 37,-249 37,-243 37,-243 37,-231 37,-231 37,-225 43,-219 49,-219 49,-219 193,-219 193,-219 199,-219 205,-225 205,-231 205,-231 205,-243 205,-243 205,-249 199,-255 193,-255"/>
+<text text-anchor="middle" x="121" y="-233.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Keep highest score</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M121,-291.81C121,-282.92 121,-271.91 121,-262.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="123.45,-262.03 121,-255.03 118.55,-262.03 123.45,-262.03"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M230,-182C230,-182 12,-182 12,-182 6,-182 0,-176 0,-170 0,-170 0,-142 0,-142 0,-136 6,-130 12,-130 12,-130 230,-130 230,-130 236,-130 242,-136 242,-142 242,-142 242,-170 242,-170 242,-176 236,-182 230,-182"/>
+<text text-anchor="middle" x="121" y="-161" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Compute IoU with remaining</text>
+<text text-anchor="middle" x="121" y="-144" font-family="DejaVu Sans" font-size="15.00" fill="#193049">same&#45;class boxes</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M121,-218.86C121,-210.24 121,-199.51 121,-189.41"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="123.45,-189.21 121,-182.21 118.55,-189.21 123.45,-189.21"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M220,-101C220,-101 22,-101 22,-101 16,-101 10,-95 10,-89 10,-89 10,-77 10,-77 10,-71 16,-65 22,-65 22,-65 220,-65 220,-65 226,-65 232,-71 232,-77 232,-77 232,-89 232,-89 232,-95 226,-101 220,-101"/>
+<text text-anchor="middle" x="121" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Suppress above threshold</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M121,-129.77C121,-122.86 121,-115.38 121,-108.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="123.45,-108.36 121,-101.36 118.55,-108.36 123.45,-108.36"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M148.5,-36C148.5,-36 93.5,-36 93.5,-36 87.5,-36 81.5,-30 81.5,-24 81.5,-24 81.5,-12 81.5,-12 81.5,-6 87.5,0 93.5,0 93.5,0 148.5,0 148.5,0 154.5,0 160.5,-6 160.5,-12 160.5,-12 160.5,-24 160.5,-24 160.5,-30 154.5,-36 148.5,-36"/>
+<text text-anchor="middle" x="121" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Repeat</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M121,-64.78C121,-58.26 121,-50.69 121,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="123.45,-43.19 121,-36.19 118.55,-43.19 123.45,-43.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M410,-328C410,-328 300,-328 300,-328 294,-328 288,-322 288,-316 288,-316 288,-304 288,-304 288,-298 294,-292 300,-292 300,-292 410,-292 410,-292 416,-292 422,-298 422,-304 422,-304 422,-316 422,-316 422,-322 416,-328 410,-328"/>
+<text text-anchor="middle" x="355" y="-306.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Different class</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M471,-263C471,-263 239,-263 239,-263 233,-263 227,-257 227,-251 227,-251 227,-223 227,-223 227,-217 233,-211 239,-211 239,-211 471,-211 471,-211 477,-211 483,-217 483,-223 483,-223 483,-251 483,-251 483,-257 477,-263 471,-263"/>
+<text text-anchor="middle" x="355" y="-242" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Do not suppress merely due to</text>
+<text text-anchor="middle" x="355" y="-225" font-family="DejaVu Sans" font-size="15.00" fill="#193049">overlap</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M355,-291.81C355,-285.35 355,-277.77 355,-270.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="357.45,-270.08 355,-263.09 352.55,-270.09 357.45,-270.08"/>
+</g>
+</g>
+</svg>
+</svg>

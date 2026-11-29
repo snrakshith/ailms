@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 685" width="1080" height="685" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">U-Net, Mask R-CNN, SAM and foundation vision models</title><desc id="lesson-description">Image → U-Net encoder → Skip-connected decoder → Pixel mask. Image → Mask R-CNN → Instance masks. Image → SAM image encoder → Prompt-conditioned mask decoder. Point / box prompt → Prompt-conditioned mask decoder. Worked example: Segment objects from point or box prompts and compare against labeled masks.. Caution: Assuming promptable models are accurate for every domain or using unlicensed imagery.</desc><rect x="0" y="0" width="1080" height="685" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">C03-L04  /  Computer Vision</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">U-Net, Mask R-CNN, SAM and foundation vision models</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="50.00" y="0" width="980.00" height="372.01"
+ viewBox="0.00 0.00 668.92 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M221.15,-195.23C202.66,-187.36 179.15,-177.36 158.74,-168.67"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="159.38,-166.48 152.51,-166.02 157.6,-170.66 159.38,-166.48"/>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M253.5,-191.97C253.5,-186.06 253.5,-179.33 253.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="255.78,-172.78 253.5,-166.28 251.23,-172.78 255.78,-172.78"/>
+</g>
+<!-- n0&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n0&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M285.61,-195.98C305.35,-187.98 331.02,-177.57 353.18,-168.59"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="354.16,-170.65 359.33,-166.1 352.45,-166.43 354.16,-170.65"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M106.76,-129.78C104.49,-122.98 101.85,-115.04 99.4,-107.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="101.45,-106.64 97.23,-101.19 97.13,-108.08 101.45,-106.64"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M91.5,-64.78C91.5,-57.98 91.5,-50.04 91.5,-42.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="93.78,-42.69 91.5,-36.19 89.23,-42.69 93.78,-42.69"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M256.51,-129.78C257.69,-122.98 259.08,-115.04 260.36,-107.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="262.62,-107.99 261.5,-101.19 258.14,-107.21 262.62,-107.99"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M429.91,-129.95C441.4,-123.06 454.84,-115 467.23,-107.56"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="468.44,-109.49 472.84,-104.2 466.1,-105.59 468.44,-109.49"/>
+</g>
+<!-- n8&#45;&gt;n7 -->
+<g id="edge8" class="edge">
+<title>n8&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M553.01,-129.78C546.52,-123.39 539.01,-116 531.95,-109.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="533.37,-107.26 527.15,-104.32 530.18,-110.51 533.37,-107.26"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M273.5,-228C273.5,-228 233.5,-228 233.5,-228 227.5,-228 221.5,-222 221.5,-216 221.5,-216 221.5,-204 221.5,-204 221.5,-198 227.5,-192 233.5,-192 233.5,-192 273.5,-192 273.5,-192 279.5,-192 285.5,-198 285.5,-204 285.5,-204 285.5,-216 285.5,-216 285.5,-222 279.5,-228 273.5,-228"/>
+<text text-anchor="middle" x="253.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Image</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M160,-166C160,-166 65,-166 65,-166 59,-166 53,-160 53,-154 53,-154 53,-142 53,-142 53,-136 59,-130 65,-130 65,-130 160,-130 160,-130 166,-130 172,-136 172,-142 172,-142 172,-154 172,-154 172,-160 166,-166 160,-166"/>
+<text text-anchor="middle" x="112.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">U&#45;Net encoder</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M171,-101C171,-101 12,-101 12,-101 6,-101 0,-95 0,-89 0,-89 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 171,-65 171,-65 177,-65 183,-71 183,-77 183,-77 183,-89 183,-89 183,-95 177,-101 171,-101"/>
+<text text-anchor="middle" x="91.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Skip&#45;connected decoder</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M126,-36C126,-36 57,-36 57,-36 51,-36 45,-30 45,-24 45,-24 45,-12 45,-12 45,-6 51,0 57,0 57,0 126,0 126,0 132,0 138,-6 138,-12 138,-12 138,-24 138,-24 138,-30 132,-36 126,-36"/>
+<text text-anchor="middle" x="91.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Pixel mask</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M292.5,-166C292.5,-166 214.5,-166 214.5,-166 208.5,-166 202.5,-160 202.5,-154 202.5,-154 202.5,-142 202.5,-142 202.5,-136 208.5,-130 214.5,-130 214.5,-130 292.5,-130 292.5,-130 298.5,-130 304.5,-136 304.5,-142 304.5,-142 304.5,-154 304.5,-154 304.5,-160 298.5,-166 292.5,-166"/>
+<text text-anchor="middle" x="253.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Mask R&#45;CNN</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M315,-101C315,-101 214,-101 214,-101 208,-101 202,-95 202,-89 202,-89 202,-77 202,-77 202,-71 208,-65 214,-65 214,-65 315,-65 315,-65 321,-65 327,-71 327,-77 327,-77 327,-89 327,-89 327,-95 321,-101 315,-101"/>
+<text text-anchor="middle" x="264.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Instance masks</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M467,-166C467,-166 336,-166 336,-166 330,-166 324,-160 324,-154 324,-154 324,-142 324,-142 324,-136 330,-130 336,-130 336,-130 467,-130 467,-130 473,-130 479,-136 479,-142 479,-142 479,-154 479,-154 479,-160 473,-166 467,-166"/>
+<text text-anchor="middle" x="401.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">SAM image encoder</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M590.5,-104C590.5,-104 422.5,-104 422.5,-104 416.5,-104 410.5,-98 410.5,-92 410.5,-92 410.5,-74 410.5,-74 410.5,-68 416.5,-62 422.5,-62 422.5,-62 590.5,-62 590.5,-62 596.5,-62 602.5,-68 602.5,-74 602.5,-74 602.5,-92 602.5,-92 602.5,-98 596.5,-104 590.5,-104"/>
+<text text-anchor="middle" x="506.5" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prompt&#45;conditioned mask</text>
+<text text-anchor="middle" x="506.5" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">decoder</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M631,-166C631,-166 510,-166 510,-166 504,-166 498,-160 498,-154 498,-154 498,-142 498,-142 498,-136 504,-130 510,-130 510,-130 631,-130 631,-130 637,-130 643,-136 643,-142 643,-142 643,-154 643,-154 643,-160 637,-166 631,-166"/>
+<text text-anchor="middle" x="570.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Point / box prompt</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="511.005023022185" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="539.005023022185" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="563.005023022185" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Segment objects from point or box prompts and compare against labeled masks.</text><text x="68" y="596.005023022185" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="620.005023022185" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Assuming promptable models are accurate for every domain or using unlicensed imagery.</text></svg>

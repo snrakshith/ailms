@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 917" width="1080" height="917" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">RAG retrieval, reranking and answer grounding</title><desc id="lesson-description">Acronym question → Keyword + vector retrieval → Candidate passages → Reranker → Token-budgeted context → Generate answer with citations. Worked example: Retrieve top candidates for an acronym query, rerank and build a bounded context.. Caution: Using similarity as proof of factual support or citing sources not actually retrieved.</desc><rect x="0" y="0" width="1080" height="917" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G03-L03  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">RAG retrieval, reranking and answer grounding</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="358.46" y="0" width="363.07" height="604.67"
+ viewBox="0.00 0.00 226.92 377.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 364.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-315.97C100.5,-310.06 100.5,-303.33 100.5,-296.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-296.78 100.5,-290.28 98.23,-296.78 102.78,-296.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-253.97C100.5,-248.06 100.5,-241.33 100.5,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-234.78 100.5,-228.28 98.23,-234.78 102.78,-234.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-191.97C100.5,-186.06 100.5,-179.33 100.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-172.78 100.5,-166.28 98.23,-172.78 102.78,-172.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-129.97C100.5,-124.06 100.5,-117.33 100.5,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-110.78 100.5,-104.28 98.23,-110.78 102.78,-110.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-67.78C100.5,-62.01 100.5,-55.41 100.5,-49.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-48.82 100.5,-42.32 98.23,-48.82 102.78,-48.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M160,-352C160,-352 41,-352 41,-352 35,-352 29,-346 29,-340 29,-340 29,-328 29,-328 29,-322 35,-316 41,-316 41,-316 160,-316 160,-316 166,-316 172,-322 172,-328 172,-328 172,-340 172,-340 172,-346 166,-352 160,-352"/>
+<text text-anchor="middle" x="100.5" y="-330.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Acronym question</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M189,-290C189,-290 12,-290 12,-290 6,-290 0,-284 0,-278 0,-278 0,-266 0,-266 0,-260 6,-254 12,-254 12,-254 189,-254 189,-254 195,-254 201,-260 201,-266 201,-266 201,-278 201,-278 201,-284 195,-290 189,-290"/>
+<text text-anchor="middle" x="100.5" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Keyword + vector retrieval</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M166.5,-228C166.5,-228 34.5,-228 34.5,-228 28.5,-228 22.5,-222 22.5,-216 22.5,-216 22.5,-204 22.5,-204 22.5,-198 28.5,-192 34.5,-192 34.5,-192 166.5,-192 166.5,-192 172.5,-192 178.5,-198 178.5,-204 178.5,-204 178.5,-216 178.5,-216 178.5,-222 172.5,-228 166.5,-228"/>
+<text text-anchor="middle" x="100.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Candidate passages</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M129,-166C129,-166 72,-166 72,-166 66,-166 60,-160 60,-154 60,-154 60,-142 60,-142 60,-136 66,-130 72,-130 72,-130 129,-130 129,-130 135,-130 141,-136 141,-142 141,-142 141,-154 141,-154 141,-160 135,-166 129,-166"/>
+<text text-anchor="middle" x="100.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Reranker</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M179.5,-104C179.5,-104 21.5,-104 21.5,-104 15.5,-104 9.5,-98 9.5,-92 9.5,-92 9.5,-80 9.5,-80 9.5,-74 15.5,-68 21.5,-68 21.5,-68 179.5,-68 179.5,-68 185.5,-68 191.5,-74 191.5,-80 191.5,-80 191.5,-92 191.5,-92 191.5,-98 185.5,-104 179.5,-104"/>
+<text text-anchor="middle" x="100.5" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Token&#45;budgeted context</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M172.5,-42C172.5,-42 28.5,-42 28.5,-42 22.5,-42 16.5,-36 16.5,-30 16.5,-30 16.5,-12 16.5,-12 16.5,-6 22.5,0 28.5,0 28.5,0 172.5,0 172.5,0 178.5,0 184.5,-6 184.5,-12 184.5,-12 184.5,-30 184.5,-30 184.5,-36 178.5,-42 172.5,-42"/>
+<text text-anchor="middle" x="100.5" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Generate answer with</text>
+<text text-anchor="middle" x="100.5" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">citations</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="743.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="771.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="795.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Retrieve top candidates for an acronym query, rerank and build a bounded context.</text><text x="68" y="828.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="852.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Using similarity as proof of factual support or citing sources not actually retrieved.</text></svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 808" width="1080" height="808" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Embeddings, similarity and vector databases</title><desc id="lesson-description">Query text → Query embedding → Similarity score → Top documents. Documents → Document embeddings → Vector index → Similarity score. Query text → Keyword search → Compare retrieved documents. Worked example: Embed short documents and compare semantic search with exact keyword search.. Caution: Mixing embedding models in one index or missing tenant filters.</desc><rect x="0" y="0" width="1080" height="808" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G03-L01  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Embeddings, similarity and vector databases</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="122.06" y="0" width="835.87" height="495.87"
+ viewBox="0.00 0.00 522.42 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M207.78,-185.97C217.13,-179.13 228,-171.17 237.83,-163.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="239.26,-165.75 243.16,-160.08 236.57,-162.08 239.26,-165.75"/>
+</g>
+<!-- n0&#45;&gt;n7 -->
+<g id="edge7" class="edge">
+<title>n0&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M164.06,-185.97C156.07,-179.31 146.82,-171.6 138.38,-164.56"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="139.69,-162.7 133.24,-160.28 136.78,-166.19 139.69,-162.7"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292.33,-123.97C302.8,-117.06 315,-109.03 325.98,-101.78"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="327.43,-103.55 331.6,-98.08 324.92,-99.75 327.43,-103.55"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M357.5,-61.97C357.5,-56.06 357.5,-49.33 357.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="359.78,-42.78 357.5,-36.28 355.23,-42.78 359.78,-42.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M408.5,-247.97C408.5,-242.06 408.5,-235.33 408.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="410.78,-228.78 408.5,-222.28 406.23,-228.78 410.78,-228.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M408.5,-185.97C408.5,-180.06 408.5,-173.33 408.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="410.78,-166.78 408.5,-160.28 406.23,-166.78 410.78,-166.78"/>
+</g>
+<!-- n6&#45;&gt;n2 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M394.02,-123.97C388.58,-117.56 382.3,-110.18 376.51,-103.36"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="378.13,-101.76 372.19,-98.28 374.67,-104.71 378.13,-101.76"/>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge8" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M112.5,-123.97C112.5,-118.06 112.5,-111.33 112.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="114.78,-104.78 112.5,-98.28 110.23,-104.78 114.78,-104.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M218.5,-222C218.5,-222 150.5,-222 150.5,-222 144.5,-222 138.5,-216 138.5,-210 138.5,-210 138.5,-198 138.5,-198 138.5,-192 144.5,-186 150.5,-186 150.5,-186 218.5,-186 218.5,-186 224.5,-186 230.5,-192 230.5,-198 230.5,-198 230.5,-210 230.5,-210 230.5,-216 224.5,-222 218.5,-222"/>
+<text text-anchor="middle" x="184.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Query text</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M325,-160C325,-160 208,-160 208,-160 202,-160 196,-154 196,-148 196,-148 196,-136 196,-136 196,-130 202,-124 208,-124 208,-124 325,-124 325,-124 331,-124 337,-130 337,-136 337,-136 337,-148 337,-148 337,-154 331,-160 325,-160"/>
+<text text-anchor="middle" x="266.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Query embedding</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M408,-98C408,-98 307,-98 307,-98 301,-98 295,-92 295,-86 295,-86 295,-74 295,-74 295,-68 301,-62 307,-62 307,-62 408,-62 408,-62 414,-62 420,-68 420,-74 420,-74 420,-86 420,-86 420,-92 414,-98 408,-98"/>
+<text text-anchor="middle" x="357.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Similarity score</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M407,-36C407,-36 308,-36 308,-36 302,-36 296,-30 296,-24 296,-24 296,-12 296,-12 296,-6 302,0 308,0 308,0 407,0 407,0 413,0 419,-6 419,-12 419,-12 419,-24 419,-24 419,-30 413,-36 407,-36"/>
+<text text-anchor="middle" x="357.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Top documents</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M445.5,-284C445.5,-284 371.5,-284 371.5,-284 365.5,-284 359.5,-278 359.5,-272 359.5,-272 359.5,-260 359.5,-260 359.5,-254 365.5,-248 371.5,-248 371.5,-248 445.5,-248 445.5,-248 451.5,-248 457.5,-254 457.5,-260 457.5,-260 457.5,-272 457.5,-272 457.5,-278 451.5,-284 445.5,-284"/>
+<text text-anchor="middle" x="408.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Documents</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M484.5,-222C484.5,-222 332.5,-222 332.5,-222 326.5,-222 320.5,-216 320.5,-210 320.5,-210 320.5,-198 320.5,-198 320.5,-192 326.5,-186 332.5,-186 332.5,-186 484.5,-186 484.5,-186 490.5,-186 496.5,-192 496.5,-198 496.5,-198 496.5,-210 496.5,-210 496.5,-216 490.5,-222 484.5,-222"/>
+<text text-anchor="middle" x="408.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Document embeddings</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M449,-160C449,-160 368,-160 368,-160 362,-160 356,-154 356,-148 356,-148 356,-136 356,-136 356,-130 362,-124 368,-124 368,-124 449,-124 449,-124 455,-124 461,-130 461,-136 461,-136 461,-148 461,-148 461,-154 455,-160 449,-160"/>
+<text text-anchor="middle" x="408.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Vector index</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M164.5,-160C164.5,-160 60.5,-160 60.5,-160 54.5,-160 48.5,-154 48.5,-148 48.5,-148 48.5,-136 48.5,-136 48.5,-130 54.5,-124 60.5,-124 60.5,-124 164.5,-124 164.5,-124 170.5,-124 176.5,-130 176.5,-136 176.5,-136 176.5,-148 176.5,-148 176.5,-154 170.5,-160 164.5,-160"/>
+<text text-anchor="middle" x="112.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Keyword search</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M213,-98C213,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 213,-62 213,-62 219,-62 225,-68 225,-74 225,-74 225,-86 225,-86 225,-92 219,-98 213,-98"/>
+<text text-anchor="middle" x="112.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Compare retrieved documents</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Embed short documents and compare semantic search with exact keyword search.</text><text x="68" y="719.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="743.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Mixing embedding models in one index or missing tenant filters.</text></svg>

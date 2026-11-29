@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 709" width="1080" height="709" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Image datasets, augmentation and labeling</title><desc id="lesson-description">Labeled videos → Split by video source → Training images → Augment image and boxes. Split by video source → Validation images → Deterministic preprocessing. Worked example: Build transforms for classification and bounding boxes; split by video source.. Caution: Applying random training augmentations to validation or flipping labels with directional meaning.</desc><rect x="0" y="0" width="1080" height="709" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">C02-L01  /  Computer Vision</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Image datasets, augmentation and labeling</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="176.46" y="0" width="727.07" height="396.67"
+ viewBox="0.00 0.00 454.42 247.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 234.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M211,-185.97C211,-180.06 211,-173.33 211,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="213.28,-166.78 211,-160.28 208.73,-166.78 213.28,-166.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M189.42,-123.97C180.84,-117.19 170.87,-109.32 161.83,-102.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="163.14,-100.32 156.63,-98.08 160.32,-103.89 163.14,-100.32"/>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M237.97,-123.97C249,-117 261.86,-108.88 273.41,-101.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="274.68,-103.47 278.96,-98.08 272.25,-99.62 274.68,-103.47"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M125.06,-61.97C121.47,-55.81 117.36,-48.76 113.51,-42.17"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="115.32,-40.75 110.08,-36.28 111.39,-43.04 115.32,-40.75"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M311.11,-61.97C312.92,-55.94 314.99,-49.05 316.93,-42.57"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="319.13,-43.16 318.81,-36.28 314.77,-41.86 319.13,-43.16"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M260,-222C260,-222 162,-222 162,-222 156,-222 150,-216 150,-210 150,-210 150,-198 150,-198 150,-192 156,-186 162,-186 162,-186 260,-186 260,-186 266,-186 272,-192 272,-198 272,-198 272,-210 272,-210 272,-216 266,-222 260,-222"/>
+<text text-anchor="middle" x="211" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Labeled videos</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M279.5,-160C279.5,-160 142.5,-160 142.5,-160 136.5,-160 130.5,-154 130.5,-148 130.5,-148 130.5,-136 130.5,-136 130.5,-130 136.5,-124 142.5,-124 142.5,-124 279.5,-124 279.5,-124 285.5,-124 291.5,-130 291.5,-136 291.5,-136 291.5,-148 291.5,-148 291.5,-154 285.5,-160 279.5,-160"/>
+<text text-anchor="middle" x="211" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Split by video source</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M186.5,-98C186.5,-98 83.5,-98 83.5,-98 77.5,-98 71.5,-92 71.5,-86 71.5,-86 71.5,-74 71.5,-74 71.5,-68 77.5,-62 83.5,-62 83.5,-62 186.5,-62 186.5,-62 192.5,-62 198.5,-68 198.5,-74 198.5,-74 198.5,-86 198.5,-86 198.5,-92 192.5,-98 186.5,-98"/>
+<text text-anchor="middle" x="135" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Training images</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M188,-36C188,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 188,0 188,0 194,0 200,-6 200,-12 200,-12 200,-24 200,-24 200,-30 194,-36 188,-36"/>
+<text text-anchor="middle" x="100" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Augment image and boxes</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M364.5,-98C364.5,-98 247.5,-98 247.5,-98 241.5,-98 235.5,-92 235.5,-86 235.5,-86 235.5,-74 235.5,-74 235.5,-68 241.5,-62 247.5,-62 247.5,-62 364.5,-62 364.5,-62 370.5,-62 376.5,-68 376.5,-74 376.5,-74 376.5,-86 376.5,-86 376.5,-92 370.5,-98 364.5,-98"/>
+<text text-anchor="middle" x="306" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Validation images</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M416.5,-36C416.5,-36 231.5,-36 231.5,-36 225.5,-36 219.5,-30 219.5,-24 219.5,-24 219.5,-12 219.5,-12 219.5,-6 225.5,0 231.5,0 231.5,0 416.5,0 416.5,0 422.5,0 428.5,-6 428.5,-12 428.5,-12 428.5,-24 428.5,-24 428.5,-30 422.5,-36 416.5,-36"/>
+<text text-anchor="middle" x="324" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Deterministic preprocessing</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="535.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="563.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="587.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Build transforms for classification and bounding boxes; split by video source.</text><text x="68" y="620.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="644.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Applying random training augmentations to validation or flipping labels with directional meaning.</text></svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 689" width="1080" height="689" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Zero-shot, one-shot and few-shot prompting</title><desc id="lesson-description">Same classification task → Zero-shot: instruction only → Label. Same classification task → One-shot: one example → Label. Same classification task → Few-shot: several examples → Label. Label → Held-out accuracy comparison. Worked example: Classify support messages using zero, one and several examples and compare held-out accuracy.. Caution: Example contamination, order sensitivity and assuming one-shot makes output deterministic.</desc><rect x="0" y="0" width="1080" height="689" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G02-L01  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Zero-shot, one-shot and few-shot prompting</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="50.00" y="0" width="980.00" height="376.15"
+ viewBox="0.00 0.00 645.92 247.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 234.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M247.24,-185.97C221.34,-178.46 190.82,-169.62 164.23,-161.91"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="164.79,-159.7 157.91,-160.08 163.52,-164.07 164.79,-159.7"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M306,-185.97C306,-180.06 306,-173.33 306,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="308.28,-166.78 306,-160.28 303.73,-166.78 308.28,-166.78"/>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M365.9,-185.97C392.29,-178.46 423.4,-169.62 450.51,-161.91"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="451.32,-164.04 456.95,-160.08 450.08,-159.67 451.32,-164.04"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M157.76,-123.97C193.92,-113.49 239.09,-100.39 270.01,-91.43"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="270.77,-93.58 276.38,-89.58 269.51,-89.21 270.77,-93.58"/>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M306,-61.97C306,-56.06 306,-49.33 306,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="308.28,-42.78 306,-36.28 303.73,-42.78 308.28,-42.78"/>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M306,-123.97C306,-118.06 306,-111.33 306,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="308.28,-104.78 306,-98.28 303.73,-104.78 308.28,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n2 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M457.1,-123.97C420.02,-113.42 373.63,-100.23 342.1,-91.27"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="342.48,-89.01 335.61,-89.42 341.24,-93.39 342.48,-89.01"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M385.5,-222C385.5,-222 226.5,-222 226.5,-222 220.5,-222 214.5,-216 214.5,-210 214.5,-210 214.5,-198 214.5,-198 214.5,-192 220.5,-186 226.5,-186 226.5,-186 385.5,-186 385.5,-186 391.5,-186 397.5,-192 397.5,-198 397.5,-198 397.5,-210 397.5,-210 397.5,-216 391.5,-222 385.5,-222"/>
+<text text-anchor="middle" x="306" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Same classification task</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M186,-160C186,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 186,-124 186,-124 192,-124 198,-130 198,-136 198,-136 198,-148 198,-148 198,-154 192,-160 186,-160"/>
+<text text-anchor="middle" x="99" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Zero&#45;shot: instruction only</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M323.5,-98C323.5,-98 288.5,-98 288.5,-98 282.5,-98 276.5,-92 276.5,-86 276.5,-86 276.5,-74 276.5,-74 276.5,-68 282.5,-62 288.5,-62 288.5,-62 323.5,-62 323.5,-62 329.5,-62 335.5,-68 335.5,-74 335.5,-74 335.5,-86 335.5,-86 335.5,-92 329.5,-98 323.5,-98"/>
+<text text-anchor="middle" x="306" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Label</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M382.5,-160C382.5,-160 229.5,-160 229.5,-160 223.5,-160 217.5,-154 217.5,-148 217.5,-148 217.5,-136 217.5,-136 217.5,-130 223.5,-124 229.5,-124 229.5,-124 382.5,-124 382.5,-124 388.5,-124 394.5,-130 394.5,-136 394.5,-136 394.5,-148 394.5,-148 394.5,-154 388.5,-160 382.5,-160"/>
+<text text-anchor="middle" x="306" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">One&#45;shot: one example</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M608,-160C608,-160 426,-160 426,-160 420,-160 414,-154 414,-148 414,-148 414,-136 414,-136 414,-130 420,-124 426,-124 426,-124 608,-124 608,-124 614,-124 620,-130 620,-136 620,-136 620,-148 620,-148 620,-154 614,-160 608,-160"/>
+<text text-anchor="middle" x="517" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Few&#45;shot: several examples</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M407,-36C407,-36 205,-36 205,-36 199,-36 193,-30 193,-24 193,-24 193,-12 193,-12 193,-6 199,0 205,0 205,0 407,0 407,0 413,0 419,-6 419,-12 419,-12 419,-24 419,-24 419,-30 413,-36 407,-36"/>
+<text text-anchor="middle" x="306" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Held&#45;out accuracy comparison</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="515.148129799356" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="543.148129799356" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="567.148129799356" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Classify support messages using zero, one and several examples and compare held-out accuracy.</text><text x="68" y="600.148129799356" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="624.148129799356" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Example contamination, order sensitivity and assuming one-shot makes output deterministic.</text></svg>

@@ -40,18 +40,29 @@ describe('catalog contracts', () => {
         .some((asset) => asset.path.includes('solutions')),
     ).toBe(false);
   });
-  it('provides one accessible primary SVG visual for every lesson', () => {
+  it('uses the curated visual catalog for every lesson', () => {
     for (const subject of courses) {
       const visuals = subject.assets.filter((asset) => asset.primaryVisual);
       expect(visuals).toHaveLength(subject.lessons.length);
       expect(new Set(visuals.map((asset) => asset.lessonId)).size).toBe(subject.lessons.length);
       for (const visual of visuals) {
         expect(visual.kind).toBe('diagram');
-        expect(visual.source).toMatch(/^<svg /);
-        expect(visual.mermaidSource).toContain('flowchart');
+        expect(visual.source).toMatch(/<svg[\s>]/);
+        expect(visual.path).toContain('visual-learning/');
+        expect(visual.visualType).toBe('overview');
         expect(visual.altText).toBeTruthy();
         expect(visual.caption).toBeTruthy();
       }
+    }
+  });
+  it('keeps every catalogued visual source available to the learner', () => {
+    const visuals = courses
+      .flatMap((subject) => subject.assets)
+      .filter((asset) => asset.visualType);
+    expect(visuals).toHaveLength(573);
+    for (const visual of visuals) {
+      expect(visual.source.trim()).toMatch(/^(<\?xml|<!doctype html|<svg|<html)/i);
+      expect(visual.path).toMatch(/^visual-learning\/(ai|devops|dsa)\//);
     }
   });
 });

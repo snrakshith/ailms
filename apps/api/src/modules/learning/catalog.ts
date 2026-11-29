@@ -15,6 +15,8 @@ export type CatalogResource = {
   altText?: string;
   caption?: string;
   primaryVisual?: boolean;
+  visualType?:
+    'overview' | 'scenario' | 'subtopic' | 'trace' | 'animation' | 'playground' | 'mindmap';
   source: string;
 };
 
@@ -109,6 +111,7 @@ const resourceFrom = (asset: CurriculumCourse['assets'][number]): CatalogResourc
   altText: asset.altText,
   caption: asset.caption,
   primaryVisual: asset.primaryVisual,
+  visualType: asset.visualType,
   source: asset.source,
 });
 

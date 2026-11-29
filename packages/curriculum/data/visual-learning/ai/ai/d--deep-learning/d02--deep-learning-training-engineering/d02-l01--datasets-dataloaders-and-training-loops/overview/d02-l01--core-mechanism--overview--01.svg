@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Datasets, DataLoaders and training loops</title><desc id="lesson-description">Dataset → Shuffle training indices → Mini-batches → Forward + loss → Backward + optimizer step → Next batch. Epoch end → Validation without gradient → Record metrics. Worked example: Train a classifier on generated features with batches and validation metrics.. Caution: Forgetting eval mode changes dropout and batch normalization behavior.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">D02-L01  /  Deep Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Datasets, DataLoaders and training loops</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="190.46" y="0" width="699.07" height="595.07"
+ viewBox="0.00 0.00 436.92 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101.5,-309.97C101.5,-304.06 101.5,-297.33 101.5,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.78,-290.78 101.5,-284.28 99.23,-290.78 103.78,-290.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101.5,-247.97C101.5,-242.06 101.5,-235.33 101.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.78,-228.78 101.5,-222.28 99.23,-228.78 103.78,-228.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101.5,-185.97C101.5,-180.06 101.5,-173.33 101.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.78,-166.78 101.5,-160.28 99.23,-166.78 103.78,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101.5,-123.97C101.5,-118.06 101.5,-111.33 101.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.78,-104.78 101.5,-98.28 99.23,-104.78 103.78,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101.5,-61.97C101.5,-56.06 101.5,-49.33 101.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="103.78,-42.78 101.5,-36.28 99.23,-42.78 103.78,-42.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M309.5,-309.97C309.5,-304.06 309.5,-297.33 309.5,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="311.78,-290.78 309.5,-284.28 307.23,-290.78 311.78,-290.78"/>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge7" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M309.5,-247.97C309.5,-242.06 309.5,-235.33 309.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="311.78,-228.78 309.5,-222.28 307.23,-228.78 311.78,-228.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M126.5,-346C126.5,-346 76.5,-346 76.5,-346 70.5,-346 64.5,-340 64.5,-334 64.5,-334 64.5,-322 64.5,-322 64.5,-316 70.5,-310 76.5,-310 76.5,-310 126.5,-310 126.5,-310 132.5,-310 138.5,-316 138.5,-322 138.5,-322 138.5,-334 138.5,-334 138.5,-340 132.5,-346 126.5,-346"/>
+<text text-anchor="middle" x="101.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Dataset</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M177,-284C177,-284 26,-284 26,-284 20,-284 14,-278 14,-272 14,-272 14,-260 14,-260 14,-254 20,-248 26,-248 26,-248 177,-248 177,-248 183,-248 189,-254 189,-260 189,-260 189,-272 189,-272 189,-278 183,-284 177,-284"/>
+<text text-anchor="middle" x="101.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Shuffle training indices</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M143,-222C143,-222 60,-222 60,-222 54,-222 48,-216 48,-210 48,-210 48,-198 48,-198 48,-192 54,-186 60,-186 60,-186 143,-186 143,-186 149,-186 155,-192 155,-198 155,-198 155,-210 155,-210 155,-216 149,-222 143,-222"/>
+<text text-anchor="middle" x="101.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Mini&#45;batches</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M150,-160C150,-160 53,-160 53,-160 47,-160 41,-154 41,-148 41,-148 41,-136 41,-136 41,-130 47,-124 53,-124 53,-124 150,-124 150,-124 156,-124 162,-130 162,-136 162,-136 162,-148 162,-148 162,-154 156,-160 150,-160"/>
+<text text-anchor="middle" x="101.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Forward + loss</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M191,-98C191,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 191,-62 191,-62 197,-62 203,-68 203,-74 203,-74 203,-86 203,-86 203,-92 197,-98 191,-98"/>
+<text text-anchor="middle" x="101.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Backward + optimizer step</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M137,-36C137,-36 66,-36 66,-36 60,-36 54,-30 54,-24 54,-24 54,-12 54,-12 54,-6 60,0 66,0 66,0 137,0 137,0 143,0 149,-6 149,-12 149,-12 149,-24 149,-24 149,-30 143,-36 137,-36"/>
+<text text-anchor="middle" x="101.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Next batch</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M343.5,-346C343.5,-346 275.5,-346 275.5,-346 269.5,-346 263.5,-340 263.5,-334 263.5,-334 263.5,-322 263.5,-322 263.5,-316 269.5,-310 275.5,-310 275.5,-310 343.5,-310 343.5,-310 349.5,-310 355.5,-316 355.5,-322 355.5,-322 355.5,-334 355.5,-334 355.5,-340 349.5,-346 343.5,-346"/>
+<text text-anchor="middle" x="309.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Epoch end</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M399,-284C399,-284 220,-284 220,-284 214,-284 208,-278 208,-272 208,-272 208,-260 208,-260 208,-254 214,-248 220,-248 220,-248 399,-248 399,-248 405,-248 411,-254 411,-260 411,-260 411,-272 411,-272 411,-278 405,-284 399,-284"/>
+<text text-anchor="middle" x="309.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Validation without gradient</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M358.5,-222C358.5,-222 260.5,-222 260.5,-222 254.5,-222 248.5,-216 248.5,-210 248.5,-210 248.5,-198 248.5,-198 248.5,-192 254.5,-186 260.5,-186 260.5,-186 358.5,-186 358.5,-186 364.5,-186 370.5,-192 370.5,-198 370.5,-198 370.5,-210 370.5,-210 370.5,-216 364.5,-222 358.5,-222"/>
+<text text-anchor="middle" x="309.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Record metrics</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Train a classifier on generated features with batches and validation metrics.</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Forgetting eval mode changes dropout and batch normalization behavior.</text></svg>

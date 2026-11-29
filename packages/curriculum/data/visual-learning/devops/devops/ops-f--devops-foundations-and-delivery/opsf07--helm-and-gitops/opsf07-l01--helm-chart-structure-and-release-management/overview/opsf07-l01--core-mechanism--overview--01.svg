@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1036" width="1080" height="1036" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Helm chart structure and release management</title><desc id="lesson-description">Chart templates + default values → Environment overrides → helm template → Inspect selectors and manifests → helm upgrade --install → Release revision. Release revision → Rollback to previous revision. Worked example: A wrong selector in a template can make an upgrade impossible or break routing.. Caution: helm template renders locally but does not prove cluster acceptance.</desc><rect x="0" y="0" width="1080" height="1036" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF07-L01  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Helm chart structure and release management</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="361.66" y="0" width="356.67" height="723.07"
+ viewBox="0.00 0.00 222.92 451.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 438.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-383.72C98.5,-377.7 98.5,-371.04 98.5,-364.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-364.78 98.5,-358.28 96.23,-364.78 100.78,-364.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-321.97C98.5,-316.06 98.5,-309.33 98.5,-302.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-302.78 98.5,-296.28 96.23,-302.78 100.78,-302.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-259.78C98.5,-254.01 98.5,-247.41 98.5,-241.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-240.82 98.5,-234.32 96.23,-240.82 100.78,-240.82"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-191.72C98.5,-185.7 98.5,-179.04 98.5,-172.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-172.78 98.5,-166.28 96.23,-172.78 100.78,-172.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-129.97C98.5,-124.06 98.5,-117.33 98.5,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-110.78 98.5,-104.28 96.23,-110.78 100.78,-110.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-67.78C98.5,-62.01 98.5,-55.41 98.5,-49.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-48.82 98.5,-42.32 96.23,-48.82 100.78,-48.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M185,-426C185,-426 12,-426 12,-426 6,-426 0,-420 0,-414 0,-414 0,-396 0,-396 0,-390 6,-384 12,-384 12,-384 185,-384 185,-384 191,-384 197,-390 197,-396 197,-396 197,-414 197,-414 197,-420 191,-426 185,-426"/>
+<text text-anchor="middle" x="98.5" y="-408.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Chart templates + default</text>
+<text text-anchor="middle" x="98.5" y="-394.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">values</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M173,-358C173,-358 24,-358 24,-358 18,-358 12,-352 12,-346 12,-346 12,-334 12,-334 12,-328 18,-322 24,-322 24,-322 173,-322 173,-322 179,-322 185,-328 185,-334 185,-334 185,-346 185,-346 185,-352 179,-358 173,-358"/>
+<text text-anchor="middle" x="98.5" y="-336.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Environment overrides</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M146.5,-296C146.5,-296 50.5,-296 50.5,-296 44.5,-296 38.5,-290 38.5,-284 38.5,-284 38.5,-272 38.5,-272 38.5,-266 44.5,-260 50.5,-260 50.5,-260 146.5,-260 146.5,-260 152.5,-260 158.5,-266 158.5,-272 158.5,-272 158.5,-284 158.5,-284 158.5,-290 152.5,-296 146.5,-296"/>
+<text text-anchor="middle" x="98.5" y="-274.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">helm template</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M168.5,-234C168.5,-234 28.5,-234 28.5,-234 22.5,-234 16.5,-228 16.5,-222 16.5,-222 16.5,-204 16.5,-204 16.5,-198 22.5,-192 28.5,-192 28.5,-192 168.5,-192 168.5,-192 174.5,-192 180.5,-198 180.5,-204 180.5,-204 180.5,-222 180.5,-222 180.5,-228 174.5,-234 168.5,-234"/>
+<text text-anchor="middle" x="98.5" y="-216.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Inspect selectors and</text>
+<text text-anchor="middle" x="98.5" y="-202.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">manifests</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M170.5,-166C170.5,-166 26.5,-166 26.5,-166 20.5,-166 14.5,-160 14.5,-154 14.5,-154 14.5,-142 14.5,-142 14.5,-136 20.5,-130 26.5,-130 26.5,-130 170.5,-130 170.5,-130 176.5,-130 182.5,-136 182.5,-142 182.5,-142 182.5,-154 182.5,-154 182.5,-160 176.5,-166 170.5,-166"/>
+<text text-anchor="middle" x="98.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">helm upgrade &#45;&#45;install</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M152,-104C152,-104 45,-104 45,-104 39,-104 33,-98 33,-92 33,-92 33,-80 33,-80 33,-74 39,-68 45,-68 45,-68 152,-68 152,-68 158,-68 164,-74 164,-80 164,-80 164,-92 164,-92 164,-98 158,-104 152,-104"/>
+<text text-anchor="middle" x="98.5" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Release revision</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M165,-42C165,-42 32,-42 32,-42 26,-42 20,-36 20,-30 20,-30 20,-12 20,-12 20,-6 26,0 32,0 32,0 165,0 165,0 171,0 177,-6 177,-12 177,-12 177,-30 177,-30 177,-36 171,-42 165,-42"/>
+<text text-anchor="middle" x="98.5" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Rollback to previous</text>
+<text text-anchor="middle" x="98.5" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">revision</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="862.0720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="890.0720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="914.0720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A wrong selector in a template can make an upgrade impossible or break routing.</text><text x="68" y="947.0720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="971.0720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">helm template renders locally but does not prove cluster acceptance.</text></svg>

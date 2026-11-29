@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 719" width="1080" height="719" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Guardrails, prompt injection, privacy and HITL</title><desc id="lesson-description">Model proposes write → Guardrail checks → Reject unauthorized action. Guardrail checks → Authorized + HITL if required → Execute. Execution logs → Redact sensitive fields → Audit record. Worked example: Block unauthorized writes even when a model claims approval and mask sensitive fields in logs.. Caution: Relying solely on an LLM judge or releasing unreviewed streamed content.</desc><rect x="0" y="0" width="1080" height="719" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G09-L04  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Guardrails, prompt injection, privacy and HITL</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="84.06" y="0" width="911.87" height="406.27"
+ viewBox="0.00 0.00 569.92 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M193.5,-191.97C193.5,-186.06 193.5,-179.33 193.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="195.78,-172.78 193.5,-166.28 191.23,-172.78 195.78,-172.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M168.09,-129.78C156.81,-122.15 143.43,-113.08 131.57,-105.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="132.54,-102.96 125.88,-101.19 129.99,-106.72 132.54,-102.96"/>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M221.91,-129.95C233.4,-123.06 246.84,-115 259.23,-107.56"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="260.44,-109.49 264.84,-104.2 258.1,-105.59 260.44,-109.49"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M298.5,-61.72C298.5,-55.7 298.5,-49.04 298.5,-42.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="300.78,-42.78 298.5,-36.28 296.23,-42.78 300.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M458.5,-191.97C458.5,-186.06 458.5,-179.33 458.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="460.78,-172.78 458.5,-166.28 456.23,-172.78 460.78,-172.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M458.5,-129.78C458.5,-122.98 458.5,-115.04 458.5,-107.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="460.78,-107.69 458.5,-101.19 456.23,-107.69 460.78,-107.69"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M263.5,-228C263.5,-228 123.5,-228 123.5,-228 117.5,-228 111.5,-222 111.5,-216 111.5,-216 111.5,-204 111.5,-204 111.5,-198 117.5,-192 123.5,-192 123.5,-192 263.5,-192 263.5,-192 269.5,-192 275.5,-198 275.5,-204 275.5,-204 275.5,-216 275.5,-216 275.5,-222 269.5,-228 263.5,-228"/>
+<text text-anchor="middle" x="193.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Model proposes write</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M248.5,-166C248.5,-166 138.5,-166 138.5,-166 132.5,-166 126.5,-160 126.5,-154 126.5,-154 126.5,-142 126.5,-142 126.5,-136 132.5,-130 138.5,-130 138.5,-130 248.5,-130 248.5,-130 254.5,-130 260.5,-136 260.5,-142 260.5,-142 260.5,-154 260.5,-154 260.5,-160 254.5,-166 248.5,-166"/>
+<text text-anchor="middle" x="193.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Guardrail checks</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M189,-101C189,-101 12,-101 12,-101 6,-101 0,-95 0,-89 0,-89 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 189,-65 189,-65 195,-65 201,-71 201,-77 201,-77 201,-89 201,-89 201,-95 195,-101 189,-101"/>
+<text text-anchor="middle" x="100.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Reject unauthorized action</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M364.5,-104C364.5,-104 232.5,-104 232.5,-104 226.5,-104 220.5,-98 220.5,-92 220.5,-92 220.5,-74 220.5,-74 220.5,-68 226.5,-62 232.5,-62 232.5,-62 364.5,-62 364.5,-62 370.5,-62 376.5,-68 376.5,-74 376.5,-74 376.5,-92 376.5,-92 376.5,-98 370.5,-104 364.5,-104"/>
+<text text-anchor="middle" x="298.5" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Authorized + HITL if</text>
+<text text-anchor="middle" x="298.5" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">required</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M324.5,-36C324.5,-36 272.5,-36 272.5,-36 266.5,-36 260.5,-30 260.5,-24 260.5,-24 260.5,-12 260.5,-12 260.5,-6 266.5,0 272.5,0 272.5,0 324.5,0 324.5,0 330.5,0 336.5,-6 336.5,-12 336.5,-12 336.5,-24 336.5,-24 336.5,-30 330.5,-36 324.5,-36"/>
+<text text-anchor="middle" x="298.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Execute</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M506,-228C506,-228 411,-228 411,-228 405,-228 399,-222 399,-216 399,-216 399,-204 399,-204 399,-198 405,-192 411,-192 411,-192 506,-192 506,-192 512,-192 518,-198 518,-204 518,-204 518,-216 518,-216 518,-222 512,-228 506,-228"/>
+<text text-anchor="middle" x="458.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Execution logs</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M532,-166C532,-166 385,-166 385,-166 379,-166 373,-160 373,-154 373,-154 373,-142 373,-142 373,-136 379,-130 385,-130 385,-130 532,-130 532,-130 538,-130 544,-136 544,-142 544,-142 544,-154 544,-154 544,-160 538,-166 532,-166"/>
+<text text-anchor="middle" x="458.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Redact sensitive fields</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M498.5,-101C498.5,-101 418.5,-101 418.5,-101 412.5,-101 406.5,-95 406.5,-89 406.5,-89 406.5,-77 406.5,-77 406.5,-71 412.5,-65 418.5,-65 418.5,-65 498.5,-65 498.5,-65 504.5,-65 510.5,-71 510.5,-77 510.5,-77 510.5,-89 510.5,-89 510.5,-95 504.5,-101 498.5,-101"/>
+<text text-anchor="middle" x="458.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Audit record</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Block unauthorized writes even when a model claims approval and mask sensitive fields in logs.</text><text x="68" y="630.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="654.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Relying solely on an LLM judge or releasing unreviewed streamed content.</text></svg>

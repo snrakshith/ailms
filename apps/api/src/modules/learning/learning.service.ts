@@ -123,6 +123,7 @@ export async function listLearningResources(userId: string): Promise<LibraryReso
         altText: resource.altText,
         caption: resource.caption,
         primaryVisual: resource.primaryVisual,
+        visualType: resource.visualType,
         pathId: lesson.pathId,
         lessonId: lesson.id,
         moduleId: lesson.id.split('-')[0],

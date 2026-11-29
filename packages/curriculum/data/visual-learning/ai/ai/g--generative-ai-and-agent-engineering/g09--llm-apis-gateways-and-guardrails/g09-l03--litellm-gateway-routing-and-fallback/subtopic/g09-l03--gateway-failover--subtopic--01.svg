@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 690" width="1080" height="690" role="img" aria-labelledby="title description"><title id="title">Gateway failover</title><desc id="description">Request → Route to primary model → Success: return. Route to primary model → Transient error → Retry within budget → Fallback compatible model. Route to primary model → Permanent validation error → Fail without retry</desc><rect width="1080" height="690" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G09-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Gateway failover</text><svg x="53.71" y="118" width="972.57" height="539.92"
+ viewBox="0.00 0.00 572.10 317.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 306.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M264,-296C264,-296 201,-296 201,-296 195,-296 189,-290 189,-284 189,-284 189,-272 189,-272 189,-266 195,-260 201,-260 201,-260 264,-260 264,-260 270,-260 276,-266 276,-272 276,-272 276,-284 276,-284 276,-290 270,-296 264,-296"/>
+<text text-anchor="middle" x="232.5" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Request</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M322.5,-231C322.5,-231 142.5,-231 142.5,-231 136.5,-231 130.5,-225 130.5,-219 130.5,-219 130.5,-207 130.5,-207 130.5,-201 136.5,-195 142.5,-195 142.5,-195 322.5,-195 322.5,-195 328.5,-195 334.5,-201 334.5,-207 334.5,-207 334.5,-219 334.5,-219 334.5,-225 328.5,-231 322.5,-231"/>
+<text text-anchor="middle" x="232.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Route to primary model</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M232.5,-259.78C232.5,-253.26 232.5,-245.69 232.5,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="234.95,-238.19 232.5,-231.19 230.05,-238.19 234.95,-238.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M131,-166C131,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-142 0,-142 0,-136 6,-130 12,-130 12,-130 131,-130 131,-130 137,-130 143,-136 143,-142 143,-142 143,-154 143,-154 143,-160 137,-166 131,-166"/>
+<text text-anchor="middle" x="71.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Success: return</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M188.93,-194.95C168.17,-186.83 143.22,-177.07 121.67,-168.63"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="122.52,-166.33 115.1,-166.06 120.73,-170.89 122.52,-166.33"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M288,-166C288,-166 177,-166 177,-166 171,-166 165,-160 165,-154 165,-154 165,-142 165,-142 165,-136 171,-130 177,-130 177,-130 288,-130 288,-130 294,-130 300,-136 300,-142 300,-142 300,-154 300,-154 300,-160 294,-166 288,-166"/>
+<text text-anchor="middle" x="232.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Transient error</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M232.5,-194.78C232.5,-188.26 232.5,-180.69 232.5,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="234.95,-173.19 232.5,-166.19 230.05,-173.19 234.95,-173.19"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M538.5,-166C538.5,-166 334.5,-166 334.5,-166 328.5,-166 322.5,-160 322.5,-154 322.5,-154 322.5,-142 322.5,-142 322.5,-136 328.5,-130 334.5,-130 334.5,-130 538.5,-130 538.5,-130 544.5,-130 550.5,-136 550.5,-142 550.5,-142 550.5,-154 550.5,-154 550.5,-160 544.5,-166 538.5,-166"/>
+<text text-anchor="middle" x="436.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Permanent validation error</text>
+</g>
+<!-- n1&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n1&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M287.71,-194.95C314.47,-186.69 346.71,-176.73 374.33,-168.2"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="375.29,-170.47 381.25,-166.06 373.84,-165.79 375.29,-170.47"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M308.5,-101C308.5,-101 156.5,-101 156.5,-101 150.5,-101 144.5,-95 144.5,-89 144.5,-89 144.5,-77 144.5,-77 144.5,-71 150.5,-65 156.5,-65 156.5,-65 308.5,-65 308.5,-65 314.5,-65 320.5,-71 320.5,-77 320.5,-77 320.5,-89 320.5,-89 320.5,-95 314.5,-101 308.5,-101"/>
+<text text-anchor="middle" x="232.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Retry within budget</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M232.5,-129.78C232.5,-123.26 232.5,-115.69 232.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="234.95,-108.19 232.5,-101.19 230.05,-108.19 234.95,-108.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M334.5,-36C334.5,-36 130.5,-36 130.5,-36 124.5,-36 118.5,-30 118.5,-24 118.5,-24 118.5,-12 118.5,-12 118.5,-6 124.5,0 130.5,0 130.5,0 334.5,0 334.5,0 340.5,0 346.5,-6 346.5,-12 346.5,-12 346.5,-24 346.5,-24 346.5,-30 340.5,-36 334.5,-36"/>
+<text text-anchor="middle" x="232.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Fallback compatible model</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M232.5,-64.78C232.5,-58.26 232.5,-50.69 232.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="234.95,-43.19 232.5,-36.19 230.05,-43.19 234.95,-43.19"/>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M501.5,-101C501.5,-101 371.5,-101 371.5,-101 365.5,-101 359.5,-95 359.5,-89 359.5,-89 359.5,-77 359.5,-77 359.5,-71 365.5,-65 371.5,-65 371.5,-65 501.5,-65 501.5,-65 507.5,-65 513.5,-71 513.5,-77 513.5,-77 513.5,-89 513.5,-89 513.5,-95 507.5,-101 501.5,-101"/>
+<text text-anchor="middle" x="436.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Fail without retry</text>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M436.5,-129.78C436.5,-123.26 436.5,-115.69 436.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="438.95,-108.19 436.5,-101.19 434.05,-108.19 438.95,-108.19"/>
+</g>
+</g>
+</svg>
+</svg>

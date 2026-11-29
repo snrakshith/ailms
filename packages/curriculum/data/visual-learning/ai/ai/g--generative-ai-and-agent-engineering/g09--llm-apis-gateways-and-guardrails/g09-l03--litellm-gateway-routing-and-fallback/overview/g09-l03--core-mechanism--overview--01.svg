@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">LiteLLM gateway, routing and fallback</title><desc id="lesson-description">App request to model alias → LiteLLM gateway → Primary deployment → Response. LiteLLM gateway → Rate limit / transient failure → Approved fallback → Response. LiteLLM gateway → Budget + access checks. Worked example: Route two configured model deployments behind a common alias and simulate rate limiting.. Caution: Retrying non-idempotent side effects or switching models that do not support the required schema.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G09-L03  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">LiteLLM gateway, routing and fallback</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="106.86" y="0" width="866.27" height="505.47"
+ viewBox="0.00 0.00 541.42 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M231,-253.97C231,-248.06 231,-241.33 231,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="233.28,-234.78 231,-228.28 228.73,-234.78 233.28,-234.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M195.57,-191.88C170.75,-179.89 142,-166 142,-166 142,-166 114.04,-128.87 95.08,-103.69"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="96.68,-102.03 90.95,-98.2 93.04,-104.76 96.68,-102.03"/>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M231,-191.78C231,-186.01 231,-179.41 231,-173.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="233.28,-172.82 231,-166.32 228.73,-172.82 233.28,-172.82"/>
+</g>
+<!-- n1&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n1&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M282.96,-191.95C308.25,-183.65 338.75,-173.64 364.82,-165.09"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="365.53,-167.25 371,-163.06 364.12,-162.93 365.53,-167.25"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101.85,-61.97C111.42,-55.13 122.56,-47.17 132.63,-39.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="134.13,-41.71 138.09,-36.08 131.48,-38 134.13,-41.71"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M235.83,-123.72C237.26,-117.7 238.85,-111.04 240.33,-104.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="242.59,-105.13 241.89,-98.28 238.17,-104.08 242.59,-105.13"/>
+</g>
+<!-- n5&#45;&gt;n3 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M222.15,-61.97C212.58,-55.13 201.44,-47.17 191.37,-39.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="192.52,-38 185.91,-36.08 189.87,-41.71 192.52,-38"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M320,-290C320,-290 142,-290 142,-290 136,-290 130,-284 130,-278 130,-278 130,-266 130,-266 130,-260 136,-254 142,-254 142,-254 320,-254 320,-254 326,-254 332,-260 332,-266 332,-266 332,-278 332,-278 332,-284 326,-290 320,-290"/>
+<text text-anchor="middle" x="231" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">App request to model alias</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M286,-228C286,-228 176,-228 176,-228 170,-228 164,-222 164,-216 164,-216 164,-204 164,-204 164,-198 170,-192 176,-192 176,-192 286,-192 286,-192 292,-192 298,-198 298,-204 298,-204 298,-216 298,-216 298,-222 292,-228 286,-228"/>
+<text text-anchor="middle" x="231" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">LiteLLM gateway</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M144,-98C144,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 144,-62 144,-62 150,-62 156,-68 156,-74 156,-74 156,-86 156,-86 156,-92 150,-98 144,-98"/>
+<text text-anchor="middle" x="78" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Primary deployment</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M193,-36C193,-36 131,-36 131,-36 125,-36 119,-30 119,-24 119,-24 119,-12 119,-12 119,-6 125,0 131,0 131,0 193,0 193,0 199,0 205,-6 205,-12 205,-12 205,-24 205,-24 205,-30 199,-36 193,-36"/>
+<text text-anchor="middle" x="162" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Response</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M299,-166C299,-166 163,-166 163,-166 157,-166 151,-160 151,-154 151,-154 151,-136 151,-136 151,-130 157,-124 163,-124 163,-124 299,-124 299,-124 305,-124 311,-130 311,-136 311,-136 311,-154 311,-154 311,-160 305,-166 299,-166"/>
+<text text-anchor="middle" x="231" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Rate limit / transient</text>
+<text text-anchor="middle" x="231" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">failure</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M305,-98C305,-98 187,-98 187,-98 181,-98 175,-92 175,-86 175,-86 175,-74 175,-74 175,-68 181,-62 187,-62 187,-62 305,-62 305,-62 311,-62 317,-68 317,-74 317,-74 317,-86 317,-86 317,-92 311,-98 305,-98"/>
+<text text-anchor="middle" x="246" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Approved fallback</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M503.5,-163C503.5,-163 342.5,-163 342.5,-163 336.5,-163 330.5,-157 330.5,-151 330.5,-151 330.5,-139 330.5,-139 330.5,-133 336.5,-127 342.5,-127 342.5,-127 503.5,-127 503.5,-127 509.5,-127 515.5,-133 515.5,-139 515.5,-139 515.5,-151 515.5,-151 515.5,-157 509.5,-163 503.5,-163"/>
+<text text-anchor="middle" x="423" y="-141.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Budget + access checks</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Route two configured model deployments behind a common alias and simulate rate limiting.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Retrying non-idempotent side effects or switching models that do not support the required schema.</text></svg>

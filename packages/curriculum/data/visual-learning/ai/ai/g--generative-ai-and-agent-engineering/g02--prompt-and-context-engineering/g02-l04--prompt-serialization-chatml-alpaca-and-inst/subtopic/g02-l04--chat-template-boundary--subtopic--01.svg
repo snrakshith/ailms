@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 634" width="1080" height="634" role="img" aria-labelledby="title description"><title id="title">Chat template boundary</title><desc id="description">Role-tagged messages → Model-specific tokenizer chat template → Serialized control tokens → Token IDs. Different model → Use its own template. Serialized control tokens → Do not concatenate arbitrary role delimiters</desc><rect width="1080" height="634" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G02-L04 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Chat template boundary</text><svg x="119.16" y="118" width="841.67" height="483.82"
+ viewBox="0.00 0.00 495.10 284.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 273.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M230,-263C230,-263 59,-263 59,-263 53,-263 47,-257 47,-251 47,-251 47,-239 47,-239 47,-233 53,-227 59,-227 59,-227 230,-227 230,-227 236,-227 242,-233 242,-239 242,-239 242,-251 242,-251 242,-257 236,-263 230,-263"/>
+<text text-anchor="middle" x="144.5" y="-241.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Role&#45;tagged messages</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M255,-198C255,-198 34,-198 34,-198 28,-198 22,-192 22,-186 22,-186 22,-158 22,-158 22,-152 28,-146 34,-146 34,-146 255,-146 255,-146 261,-146 267,-152 267,-158 267,-158 267,-186 267,-186 267,-192 261,-198 255,-198"/>
+<text text-anchor="middle" x="144.5" y="-177" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Model&#45;specific tokenizer chat</text>
+<text text-anchor="middle" x="144.5" y="-160" font-family="DejaVu Sans" font-size="15.00" fill="#193049">template</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M144.5,-226.81C144.5,-220.35 144.5,-212.77 144.5,-205.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="146.95,-205.08 144.5,-198.09 142.05,-205.09 146.95,-205.08"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M238,-117C238,-117 51,-117 51,-117 45,-117 39,-111 39,-105 39,-105 39,-93 39,-93 39,-87 45,-81 51,-81 51,-81 238,-81 238,-81 244,-81 250,-87 250,-93 250,-93 250,-105 250,-105 250,-111 244,-117 238,-117"/>
+<text text-anchor="middle" x="144.5" y="-95.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Serialized control tokens</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M144.5,-145.77C144.5,-138.86 144.5,-131.38 144.5,-124.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="146.95,-124.36 144.5,-117.36 142.05,-124.36 146.95,-124.36"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M85,-44C85,-44 12,-44 12,-44 6,-44 0,-38 0,-32 0,-32 0,-20 0,-20 0,-14 6,-8 12,-8 12,-8 85,-8 85,-8 91,-8 97,-14 97,-20 97,-20 97,-32 97,-32 97,-38 91,-44 85,-44"/>
+<text text-anchor="middle" x="48.5" y="-22.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Token IDs</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M121.26,-80.81C108.05,-71.05 91.4,-58.73 77.36,-48.35"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="78.61,-46.22 71.52,-44.03 75.7,-50.16 78.61,-46.22"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M350,-52C350,-52 131,-52 131,-52 125,-52 119,-46 119,-40 119,-40 119,-12 119,-12 119,-6 125,0 131,0 131,0 350,0 350,0 356,0 362,-6 362,-12 362,-12 362,-40 362,-40 362,-46 356,-52 350,-52"/>
+<text text-anchor="middle" x="240.5" y="-31" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Do not concatenate arbitrary</text>
+<text text-anchor="middle" x="240.5" y="-14" font-family="DejaVu Sans" font-size="15.00" fill="#193049">role delimiters</text>
+</g>
+<!-- n2&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M167.74,-80.81C177.66,-73.47 189.53,-64.7 200.77,-56.38"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="202.41,-58.22 206.58,-52.09 199.5,-54.28 202.41,-58.22"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M441.5,-263C441.5,-263 321.5,-263 321.5,-263 315.5,-263 309.5,-257 309.5,-251 309.5,-251 309.5,-239 309.5,-239 309.5,-233 315.5,-227 321.5,-227 321.5,-227 441.5,-227 441.5,-227 447.5,-227 453.5,-233 453.5,-239 453.5,-239 453.5,-251 453.5,-251 453.5,-257 447.5,-263 441.5,-263"/>
+<text text-anchor="middle" x="381.5" y="-241.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Different model</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M461.5,-190C461.5,-190 301.5,-190 301.5,-190 295.5,-190 289.5,-184 289.5,-178 289.5,-178 289.5,-166 289.5,-166 289.5,-160 295.5,-154 301.5,-154 301.5,-154 461.5,-154 461.5,-154 467.5,-154 473.5,-160 473.5,-166 473.5,-166 473.5,-178 473.5,-178 473.5,-184 467.5,-190 461.5,-190"/>
+<text text-anchor="middle" x="381.5" y="-168.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Use its own template</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M381.5,-226.81C381.5,-217.92 381.5,-206.91 381.5,-197.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="383.95,-197.03 381.5,-190.03 379.05,-197.03 383.95,-197.03"/>
+</g>
+</g>
+</svg>
+</svg>

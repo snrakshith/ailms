@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Cloud architecture, scaling and deployment trade-offs</title><desc id="lesson-description">Client → API + tenant auth → RAG retrieval → LLM gateway → Response. Documents → Async ingestion queue → Tenant-scoped index → RAG retrieval. API + tenant auth → Metrics and traces. Worked example: Design a RAG service with tenant-scoped retrieval, gateway and async ingestion queue.. Caution: Overprovisioning GPUs, exposing indexes publicly or scaling without measurement.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">P02-L03  /  Production AI Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Cloud architecture, scaling and deployment trade-offs</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="256.46" y="0" width="567.07" height="595.07"
+ viewBox="0.00 0.00 354.42 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M73,-247.97C73,-242.06 73,-235.33 73,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="75.28,-228.78 73,-222.28 70.73,-228.78 75.28,-228.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M117.85,-185.97C137.2,-178.62 159.93,-169.99 179.92,-162.4"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="180.77,-164.51 186.03,-160.08 179.15,-160.26 180.77,-164.51"/>
+</g>
+<!-- n1&#45;&gt;n8 -->
+<g id="edge8" class="edge">
+<title>n1&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M73,-185.97C73,-180.06 73,-173.33 73,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="75.28,-166.78 73,-160.28 70.73,-166.78 75.28,-166.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M231,-123.97C231,-118.06 231,-111.33 231,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="233.28,-104.78 231,-98.28 228.73,-104.78 233.28,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M231,-61.97C231,-56.06 231,-49.33 231,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="233.28,-42.78 231,-36.28 228.73,-42.78 233.28,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M242,-309.97C242,-304.06 242,-297.33 242,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="244.28,-290.78 242,-284.28 239.73,-290.78 244.28,-290.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M242,-247.97C242,-242.06 242,-235.33 242,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="244.28,-228.78 242,-222.28 239.73,-228.78 244.28,-228.78"/>
+</g>
+<!-- n7&#45;&gt;n2 -->
+<g id="edge7" class="edge">
+<title>n7&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M238.88,-185.97C237.8,-180.06 236.56,-173.33 235.4,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="237.58,-166.27 234.17,-160.28 233.1,-167.09 237.58,-166.27"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M91.5,-284C91.5,-284 54.5,-284 54.5,-284 48.5,-284 42.5,-278 42.5,-272 42.5,-272 42.5,-260 42.5,-260 42.5,-254 48.5,-248 54.5,-248 54.5,-248 91.5,-248 91.5,-248 97.5,-248 103.5,-254 103.5,-260 103.5,-260 103.5,-272 103.5,-272 103.5,-278 97.5,-284 91.5,-284"/>
+<text text-anchor="middle" x="73" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Client</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M131.5,-222C131.5,-222 14.5,-222 14.5,-222 8.5,-222 2.5,-216 2.5,-210 2.5,-210 2.5,-198 2.5,-198 2.5,-192 8.5,-186 14.5,-186 14.5,-186 131.5,-186 131.5,-186 137.5,-186 143.5,-192 143.5,-198 143.5,-198 143.5,-210 143.5,-210 143.5,-216 137.5,-222 131.5,-222"/>
+<text text-anchor="middle" x="73" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">API + tenant auth</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M274,-160C274,-160 188,-160 188,-160 182,-160 176,-154 176,-148 176,-148 176,-136 176,-136 176,-130 182,-124 188,-124 188,-124 274,-124 274,-124 280,-124 286,-130 286,-136 286,-136 286,-148 286,-148 286,-154 280,-160 274,-160"/>
+<text text-anchor="middle" x="231" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">RAG retrieval</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M274,-98C274,-98 188,-98 188,-98 182,-98 176,-92 176,-86 176,-86 176,-74 176,-74 176,-68 182,-62 188,-62 188,-62 274,-62 274,-62 280,-62 286,-68 286,-74 286,-74 286,-86 286,-86 286,-92 280,-98 274,-98"/>
+<text text-anchor="middle" x="231" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">LLM gateway</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M262,-36C262,-36 200,-36 200,-36 194,-36 188,-30 188,-24 188,-24 188,-12 188,-12 188,-6 194,0 200,0 200,0 262,0 262,0 268,0 274,-6 274,-12 274,-12 274,-24 274,-24 274,-30 268,-36 262,-36"/>
+<text text-anchor="middle" x="231" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Response</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M279,-346C279,-346 205,-346 205,-346 199,-346 193,-340 193,-334 193,-334 193,-322 193,-322 193,-316 199,-310 205,-310 205,-310 279,-310 279,-310 285,-310 291,-316 291,-322 291,-322 291,-334 291,-334 291,-340 285,-346 279,-346"/>
+<text text-anchor="middle" x="242" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Documents</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M316.5,-284C316.5,-284 167.5,-284 167.5,-284 161.5,-284 155.5,-278 155.5,-272 155.5,-272 155.5,-260 155.5,-260 155.5,-254 161.5,-248 167.5,-248 167.5,-248 316.5,-248 316.5,-248 322.5,-248 328.5,-254 328.5,-260 328.5,-260 328.5,-272 328.5,-272 328.5,-278 322.5,-284 316.5,-284"/>
+<text text-anchor="middle" x="242" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Async ingestion queue</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M309,-222C309,-222 175,-222 175,-222 169,-222 163,-216 163,-210 163,-210 163,-198 163,-198 163,-192 169,-186 175,-186 175,-186 309,-186 309,-186 315,-186 321,-192 321,-198 321,-198 321,-210 321,-210 321,-216 315,-222 309,-222"/>
+<text text-anchor="middle" x="242" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Tenant&#45;scoped index</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M134,-160C134,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 134,-124 134,-124 140,-124 146,-130 146,-136 146,-136 146,-148 146,-148 146,-154 140,-160 134,-160"/>
+<text text-anchor="middle" x="73" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Metrics and traces</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Design a RAG service with tenant-scoped retrieval, gateway and async ingestion queue.</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Overprovisioning GPUs, exposing indexes publicly or scaling without measurement.</text></svg>

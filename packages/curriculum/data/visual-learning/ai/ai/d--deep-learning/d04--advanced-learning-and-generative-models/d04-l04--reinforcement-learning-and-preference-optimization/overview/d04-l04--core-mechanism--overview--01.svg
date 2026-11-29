@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 732" width="1080" height="732" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Reinforcement learning and preference optimization</title><desc id="lesson-description">State / context → Policy chooses action → Environment returns reward → Update policy → State / context. Preference pairs → Preference objective → Update policy. Worked example: Compare random and epsilon-greedy policies on a toy bandit; relate preferences to language-model adaptation.. Caution: Reward hacking, biased preference data and conflating reward with real user value.</desc><rect x="0" y="0" width="1080" height="732" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">D04-L04  /  Deep Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Reinforcement learning and preference optimization</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Feedback &amp; control flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="178.46" y="0" width="723.07" height="396.67"
+ viewBox="0.00 0.00 451.92 247.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 234.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M155.6,-185.97C149.62,-179.56 142.73,-172.18 136.37,-165.36"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="137.73,-163.48 131.63,-160.28 134.4,-166.59 137.73,-163.48"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M112.38,-123.97C111.3,-118.06 110.06,-111.33 108.9,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="111.08,-104.27 107.67,-98.28 106.6,-105.09 111.08,-104.27"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M142.54,-61.97C158.67,-54.75 177.56,-46.29 194.3,-38.79"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="195.36,-40.81 200.36,-36.08 193.5,-36.66 195.36,-40.81"/>
+</g>
+<!-- n3&#45;&gt;n0 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n0</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M234.76,-36.01C226.52,-73.51 207.5,-160 207.5,-160 207.5,-160 199.09,-170.05 190.4,-180.43"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="188.57,-179.07 186.14,-185.51 192.06,-181.99 188.57,-179.07"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M346.5,-123.97C346.5,-118.06 346.5,-111.33 346.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="348.78,-104.78 346.5,-98.28 344.23,-104.78 348.78,-104.78"/>
+</g>
+<!-- n5&#45;&gt;n3 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M315.84,-61.97C303.19,-54.94 288.41,-46.73 275.19,-39.38"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="276.02,-37.24 269.24,-36.08 273.81,-41.22 276.02,-37.24"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M220,-222C220,-222 123,-222 123,-222 117,-222 111,-216 111,-210 111,-210 111,-198 111,-198 111,-192 117,-186 123,-186 123,-186 220,-186 220,-186 226,-186 232,-192 232,-198 232,-198 232,-210 232,-210 232,-216 226,-222 220,-222"/>
+<text text-anchor="middle" x="171.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">State / context</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M186,-160C186,-160 45,-160 45,-160 39,-160 33,-154 33,-148 33,-148 33,-136 33,-136 33,-130 39,-124 45,-124 45,-124 186,-124 186,-124 192,-124 198,-130 198,-136 198,-136 198,-148 198,-148 198,-154 192,-160 186,-160"/>
+<text text-anchor="middle" x="115.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Policy chooses action</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M197,-98C197,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 197,-62 197,-62 203,-62 209,-68 209,-74 209,-74 209,-86 209,-86 209,-92 203,-98 197,-98"/>
+<text text-anchor="middle" x="104.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Environment returns reward</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M283.5,-36C283.5,-36 193.5,-36 193.5,-36 187.5,-36 181.5,-30 181.5,-24 181.5,-24 181.5,-12 181.5,-12 181.5,-6 187.5,0 193.5,0 193.5,0 283.5,0 283.5,0 289.5,0 295.5,-6 295.5,-12 295.5,-12 295.5,-24 295.5,-24 295.5,-30 289.5,-36 283.5,-36"/>
+<text text-anchor="middle" x="238.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Update policy</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M400,-160C400,-160 293,-160 293,-160 287,-160 281,-154 281,-148 281,-148 281,-136 281,-136 281,-130 287,-124 293,-124 293,-124 400,-124 400,-124 406,-124 412,-130 412,-136 412,-136 412,-148 412,-148 412,-154 406,-160 400,-160"/>
+<text text-anchor="middle" x="346.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Preference pairs</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M414,-98C414,-98 279,-98 279,-98 273,-98 267,-92 267,-86 267,-86 267,-74 267,-74 267,-68 273,-62 279,-62 279,-62 414,-62 414,-62 420,-62 426,-68 426,-74 426,-74 426,-86 426,-86 426,-92 420,-98 414,-98"/>
+<text text-anchor="middle" x="346.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Preference objective</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="535.672" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="563.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="587.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compare random and epsilon-greedy policies on a toy bandit; relate preferences to language-model</text><text x="68" y="610.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">adaptation.</text><text x="68" y="643.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="667.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Reward hacking, biased preference data and conflating reward with real user value.</text></svg>

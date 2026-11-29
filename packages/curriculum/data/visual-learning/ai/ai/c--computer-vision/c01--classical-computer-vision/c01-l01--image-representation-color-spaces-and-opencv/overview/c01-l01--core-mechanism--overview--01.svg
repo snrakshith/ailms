@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 610" width="1080" height="610" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Image representation, color spaces and OpenCV</title><desc id="lesson-description">BGR pixel array (H × W × 3) → Grayscale (H × W) → Intensity histogram. BGR pixel array (H × W × 3) → HSV channels → Hue / saturation histograms. Worked example: Convert a BGR image to grayscale and HSV; inspect channel histograms.. Caution: Displaying BGR as RGB or overflowing uint8 during arithmetic.</desc><rect x="0" y="0" width="1080" height="610" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">C01-L01  /  Computer Vision</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Image representation, color spaces and OpenCV</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="216.46" y="0" width="647.07" height="297.47"
+ viewBox="0.00 0.00 404.42 185.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 172.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M153.49,-123.97C145.21,-117.25 135.61,-109.47 126.87,-102.38"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="128.04,-100.4 121.56,-98.08 125.18,-103.94 128.04,-100.4"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M199.2,-123.97C209.21,-117.06 220.86,-109.03 231.37,-101.78"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="232.68,-103.64 236.74,-98.08 230.1,-99.89 232.68,-103.64"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M93.4,-61.97C90.89,-55.94 88.02,-49.05 85.32,-42.57"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="87.3,-41.41 82.7,-36.28 83.1,-43.16 87.3,-41.41"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M265.19,-61.97C266.47,-56.06 267.93,-49.33 269.31,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="271.6,-43.12 270.76,-36.28 267.16,-42.15 271.6,-43.12"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M268.5,-160C268.5,-160 80.5,-160 80.5,-160 74.5,-160 68.5,-154 68.5,-148 68.5,-148 68.5,-136 68.5,-136 68.5,-130 74.5,-124 80.5,-124 80.5,-124 268.5,-124 268.5,-124 274.5,-124 280.5,-130 280.5,-136 280.5,-136 280.5,-148 280.5,-148 280.5,-154 274.5,-160 268.5,-160"/>
+<text text-anchor="middle" x="174.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">BGR pixel array (H × W × 3)</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M161.5,-98C161.5,-98 39.5,-98 39.5,-98 33.5,-98 27.5,-92 27.5,-86 27.5,-86 27.5,-74 27.5,-74 27.5,-68 33.5,-62 39.5,-62 39.5,-62 161.5,-62 161.5,-62 167.5,-62 173.5,-68 173.5,-74 173.5,-74 173.5,-86 173.5,-86 173.5,-92 167.5,-98 161.5,-98"/>
+<text text-anchor="middle" x="100.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Grayscale (H × W)</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M139,-36C139,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 139,0 139,0 145,0 151,-6 151,-12 151,-12 151,-24 151,-24 151,-30 145,-36 139,-36"/>
+<text text-anchor="middle" x="75.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Intensity histogram</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M306,-98C306,-98 217,-98 217,-98 211,-98 205,-92 205,-86 205,-86 205,-74 205,-74 205,-68 211,-62 217,-62 217,-62 306,-62 306,-62 312,-62 318,-68 318,-74 318,-74 318,-86 318,-86 318,-92 312,-98 306,-98"/>
+<text text-anchor="middle" x="261.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">HSV channels</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M366.5,-36C366.5,-36 182.5,-36 182.5,-36 176.5,-36 170.5,-30 170.5,-24 170.5,-24 170.5,-12 170.5,-12 170.5,-6 176.5,0 182.5,0 182.5,0 366.5,0 366.5,0 372.5,0 378.5,-6 378.5,-12 378.5,-12 378.5,-24 378.5,-24 378.5,-30 372.5,-36 366.5,-36"/>
+<text text-anchor="middle" x="274.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Hue / saturation histograms</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="436.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="464.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="488.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Convert a BGR image to grayscale and HSV; inspect channel histograms.</text><text x="68" y="521.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="545.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Displaying BGR as RGB or overflowing uint8 during arithmetic.</text></svg>

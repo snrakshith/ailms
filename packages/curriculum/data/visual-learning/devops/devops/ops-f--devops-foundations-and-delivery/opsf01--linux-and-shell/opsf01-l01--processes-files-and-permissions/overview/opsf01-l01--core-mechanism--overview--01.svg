@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 841" width="1080" height="841" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Processes, files and permissions</title><desc id="lesson-description">Service process (UID app) → Open config. File owner: root, mode 600 → Permission check. Open config → Permission check → Denied for app UID. Denied for app UID → Fix owner/group or path access. Denied for app UID → Do not use chmod 777. Worked example: A service cannot read a config with mode 600 owned by another account. Check identity and path permissions before changing modes.. Caution: chmod 777 hides the root cause and broadens access.</desc><rect x="0" y="0" width="1080" height="841" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF01-L01  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Processes, files and permissions</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="218.86" y="0" width="642.27" height="505.47"
+ viewBox="0.00 0.00 401.42 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M102.5,-253.97C102.5,-248.06 102.5,-241.33 102.5,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="104.78,-234.78 102.5,-228.28 100.23,-234.78 104.78,-234.78"/>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M126.91,-191.97C136.72,-185.13 148.12,-177.17 158.43,-169.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="160,-171.66 164.02,-166.08 157.39,-167.93 160,-171.66"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M250.09,-191.97C240.28,-185.13 228.88,-177.17 218.57,-169.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="219.61,-167.93 212.98,-166.08 217,-171.66 219.61,-167.93"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M188.5,-129.97C188.5,-124.06 188.5,-117.33 188.5,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="190.78,-110.78 188.5,-104.28 186.23,-110.78 190.78,-110.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M161.98,-67.95C151.36,-61.12 138.94,-53.14 127.46,-45.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="128.61,-43.8 121.92,-42.2 126.15,-47.62 128.61,-43.8"/>
+</g>
+<!-- n4&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M215.02,-67.95C227.11,-60.18 241.54,-50.9 254.25,-42.73"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="255.72,-44.49 259.96,-39.06 253.26,-40.66 255.72,-44.49"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M187.5,-290C187.5,-290 17.5,-290 17.5,-290 11.5,-290 5.5,-284 5.5,-278 5.5,-278 5.5,-266 5.5,-266 5.5,-260 11.5,-254 17.5,-254 17.5,-254 187.5,-254 187.5,-254 193.5,-254 199.5,-260 199.5,-266 199.5,-266 199.5,-278 199.5,-278 199.5,-284 193.5,-290 187.5,-290"/>
+<text text-anchor="middle" x="102.5" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Service process (UID app)</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M142,-228C142,-228 63,-228 63,-228 57,-228 51,-222 51,-216 51,-216 51,-204 51,-204 51,-198 57,-192 63,-192 63,-192 142,-192 142,-192 148,-192 154,-198 154,-204 154,-204 154,-216 154,-216 154,-222 148,-228 142,-228"/>
+<text text-anchor="middle" x="102.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Open config</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M363.5,-228C363.5,-228 185.5,-228 185.5,-228 179.5,-228 173.5,-222 173.5,-216 173.5,-216 173.5,-204 173.5,-204 173.5,-198 179.5,-192 185.5,-192 185.5,-192 363.5,-192 363.5,-192 369.5,-192 375.5,-198 375.5,-204 375.5,-204 375.5,-216 375.5,-216 375.5,-222 369.5,-228 363.5,-228"/>
+<text text-anchor="middle" x="274.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">File owner: root, mode 600</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M245,-166C245,-166 132,-166 132,-166 126,-166 120,-160 120,-154 120,-154 120,-142 120,-142 120,-136 126,-130 132,-130 132,-130 245,-130 245,-130 251,-130 257,-136 257,-142 257,-142 257,-154 257,-154 257,-160 251,-166 245,-166"/>
+<text text-anchor="middle" x="188.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Permission check</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M251,-104C251,-104 126,-104 126,-104 120,-104 114,-98 114,-92 114,-92 114,-80 114,-80 114,-74 120,-68 126,-68 126,-68 251,-68 251,-68 257,-68 263,-74 263,-80 263,-80 263,-92 263,-92 263,-98 257,-104 251,-104"/>
+<text text-anchor="middle" x="188.5" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Denied for app UID</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M169,-42C169,-42 12,-42 12,-42 6,-42 0,-36 0,-30 0,-30 0,-12 0,-12 0,-6 6,0 12,0 12,0 169,0 169,0 175,0 181,-6 181,-12 181,-12 181,-30 181,-30 181,-36 175,-42 169,-42"/>
+<text text-anchor="middle" x="90.5" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Fix owner/group or path</text>
+<text text-anchor="middle" x="90.5" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">access</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M361,-39C361,-39 212,-39 212,-39 206,-39 200,-33 200,-27 200,-27 200,-15 200,-15 200,-9 206,-3 212,-3 212,-3 361,-3 361,-3 367,-3 373,-9 373,-15 373,-15 373,-27 373,-27 373,-33 367,-39 361,-39"/>
+<text text-anchor="middle" x="286.5" y="-17.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Do not use chmod 777</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A service cannot read a config with mode 600 owned by another account. Check identity and path</text><text x="68" y="719.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">permissions before changing modes.</text><text x="68" y="752.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="776.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">chmod 777 hides the root cause and broadens access.</text></svg>

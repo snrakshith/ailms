@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 501" width="1080" height="501" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Terraform modules, state and environments</title><desc id="lesson-description">Root module → Child module: network. Root module → Child module: app. Dev workspace / backend → Dev state. Prod workspace / backend → Prod state. Resource address change → moved block → Preserve resource identity. Worked example: Moving a resource into a module without a moved block may propose replacement.. Caution: Do not commit state, plans or credentials; sensitive output masks display but not state contents.</desc><rect x="0" y="0" width="1080" height="501" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF05-L03  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Terraform modules, state and environments</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="50.00" y="0" width="980.00" height="188.73"
+ viewBox="0.00 0.00 965.42 185.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 172.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M143.29,-123.97C134.17,-117.13 123.56,-109.17 113.97,-101.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="115.33,-100.16 108.77,-98.08 112.6,-103.8 115.33,-100.16"/>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M193.54,-123.97C204.8,-117 217.93,-108.88 229.73,-101.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="231.06,-103.43 235.39,-98.08 228.67,-99.56 231.06,-103.43"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M414,-123.97C414,-118.06 414,-111.33 414,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="416.28,-104.78 414,-98.28 411.73,-104.78 416.28,-104.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge4" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M627,-123.97C627,-118.06 627,-111.33 627,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="629.28,-104.78 627,-98.28 624.73,-104.78 629.28,-104.78"/>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge5" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M841,-123.97C841,-118.06 841,-111.33 841,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="843.28,-104.78 841,-98.28 838.73,-104.78 843.28,-104.78"/>
+</g>
+<!-- n8&#45;&gt;n9 -->
+<g id="edge6" class="edge">
+<title>n8&#45;&gt;n9</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M841,-61.97C841,-56.06 841,-49.33 841,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="843.28,-42.78 841,-36.28 838.73,-42.78 843.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M207.5,-160C207.5,-160 124.5,-160 124.5,-160 118.5,-160 112.5,-154 112.5,-148 112.5,-148 112.5,-136 112.5,-136 112.5,-130 118.5,-124 124.5,-124 124.5,-124 207.5,-124 207.5,-124 213.5,-124 219.5,-130 219.5,-136 219.5,-136 219.5,-148 219.5,-148 219.5,-154 213.5,-160 207.5,-160"/>
+<text text-anchor="middle" x="166" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Root module</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M160,-98C160,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 160,-62 160,-62 166,-62 172,-68 172,-74 172,-74 172,-86 172,-86 172,-92 166,-98 160,-98"/>
+<text text-anchor="middle" x="86" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Child module: network</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M322.5,-98C322.5,-98 203.5,-98 203.5,-98 197.5,-98 191.5,-92 191.5,-86 191.5,-86 191.5,-74 191.5,-74 191.5,-68 197.5,-62 203.5,-62 203.5,-62 322.5,-62 322.5,-62 328.5,-62 334.5,-68 334.5,-74 334.5,-74 334.5,-86 334.5,-86 334.5,-92 328.5,-98 322.5,-98"/>
+<text text-anchor="middle" x="263" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Child module: app</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M498,-160C498,-160 330,-160 330,-160 324,-160 318,-154 318,-148 318,-148 318,-136 318,-136 318,-130 324,-124 330,-124 330,-124 498,-124 498,-124 504,-124 510,-130 510,-136 510,-136 510,-148 510,-148 510,-154 504,-160 498,-160"/>
+<text text-anchor="middle" x="414" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Dev workspace / backend</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M445,-98C445,-98 383,-98 383,-98 377,-98 371,-92 371,-86 371,-86 371,-74 371,-74 371,-68 377,-62 383,-62 383,-62 445,-62 445,-62 451,-62 457,-68 457,-74 457,-74 457,-86 457,-86 457,-92 451,-98 445,-98"/>
+<text text-anchor="middle" x="414" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Dev state</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M713,-160C713,-160 541,-160 541,-160 535,-160 529,-154 529,-148 529,-148 529,-136 529,-136 529,-130 535,-124 541,-124 541,-124 713,-124 713,-124 719,-124 725,-130 725,-136 725,-136 725,-148 725,-148 725,-154 719,-160 713,-160"/>
+<text text-anchor="middle" x="627" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prod workspace / backend</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M660,-98C660,-98 594,-98 594,-98 588,-98 582,-92 582,-86 582,-86 582,-74 582,-74 582,-68 588,-62 594,-62 594,-62 660,-62 660,-62 666,-62 672,-68 672,-74 672,-74 672,-86 672,-86 672,-92 666,-98 660,-98"/>
+<text text-anchor="middle" x="627" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prod state</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M925.5,-160C925.5,-160 756.5,-160 756.5,-160 750.5,-160 744.5,-154 744.5,-148 744.5,-148 744.5,-136 744.5,-136 744.5,-130 750.5,-124 756.5,-124 756.5,-124 925.5,-124 925.5,-124 931.5,-124 937.5,-130 937.5,-136 937.5,-136 937.5,-148 937.5,-148 937.5,-154 931.5,-160 925.5,-160"/>
+<text text-anchor="middle" x="841" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Resource address change</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M882.5,-98C882.5,-98 799.5,-98 799.5,-98 793.5,-98 787.5,-92 787.5,-86 787.5,-86 787.5,-74 787.5,-74 787.5,-68 793.5,-62 799.5,-62 799.5,-62 882.5,-62 882.5,-62 888.5,-62 894.5,-68 894.5,-74 894.5,-74 894.5,-86 894.5,-86 894.5,-92 888.5,-98 882.5,-98"/>
+<text text-anchor="middle" x="841" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">moved block</text>
+</g>
+<!-- n9 -->
+<g id="node10" class="node">
+<title>n9</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M927.5,-36C927.5,-36 754.5,-36 754.5,-36 748.5,-36 742.5,-30 742.5,-24 742.5,-24 742.5,-12 742.5,-12 742.5,-6 748.5,0 754.5,0 754.5,0 927.5,0 927.5,0 933.5,0 939.5,-6 939.5,-12 939.5,-12 939.5,-24 939.5,-24 939.5,-30 933.5,-36 927.5,-36"/>
+<text text-anchor="middle" x="841" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Preserve resource identity</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="327.7278075863355" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="355.7278075863355" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="379.7278075863355" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Moving a resource into a module without a moved block may propose replacement.</text><text x="68" y="412.7278075863355" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="436.7278075863355" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Do not commit state, plans or credentials; sensitive output masks display but not state contents.</text></svg>

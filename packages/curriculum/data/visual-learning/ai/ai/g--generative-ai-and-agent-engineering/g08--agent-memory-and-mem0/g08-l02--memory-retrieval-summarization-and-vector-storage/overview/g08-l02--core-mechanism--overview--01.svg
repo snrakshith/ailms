@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 709" width="1080" height="709" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Memory retrieval, summarization and vector storage</title><desc id="lesson-description">Chat history → Recent turns → Context builder. Chat history → Rolling summary → Context builder. Persistent memory → Retrieve relevant records → Context builder → Bounded prompt. Worked example: Compare raw chat history, rolling summary and retrieved memory on a follow-up question.. Caution: Stale preferences, accidental cross-user retrieval and treating retrieved memory as instructions.</desc><rect x="0" y="0" width="1080" height="709" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G08-L02  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Memory retrieval, summarization and vector storage</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="144.06" y="0" width="791.87" height="396.67"
+ viewBox="0.00 0.00 494.92 247.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 234.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M102.91,-185.97C95.26,-179.31 86.39,-171.6 78.3,-164.56"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="79.77,-162.83 73.38,-160.28 76.79,-166.27 79.77,-162.83"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M142.37,-185.97C150.14,-179.31 159.13,-171.6 167.34,-164.56"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="168.88,-166.24 172.34,-160.28 165.92,-162.79 168.88,-166.24"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M92.96,-123.97C109.69,-116.75 129.29,-108.29 146.65,-100.79"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="147.88,-102.74 152.94,-98.08 146.07,-98.56 147.88,-102.74"/>
+</g>
+<!-- n2&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M192.5,-61.97C192.5,-56.06 192.5,-49.33 192.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="194.78,-42.78 192.5,-36.28 190.23,-42.78 194.78,-42.78"/>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M192.5,-123.97C192.5,-118.06 192.5,-111.33 192.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="194.78,-104.78 192.5,-98.28 190.23,-104.78 194.78,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M373.5,-185.97C373.5,-180.06 373.5,-173.33 373.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="375.78,-166.78 373.5,-160.28 371.23,-166.78 375.78,-166.78"/>
+</g>
+<!-- n5&#45;&gt;n2 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M322.12,-123.97C299.76,-116.56 273.46,-107.84 250.42,-100.2"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="250.9,-97.96 244.01,-98.08 249.47,-102.28 250.9,-97.96"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M162,-222C162,-222 83,-222 83,-222 77,-222 71,-216 71,-210 71,-210 71,-198 71,-198 71,-192 77,-186 83,-186 83,-186 162,-186 162,-186 168,-186 174,-192 174,-198 174,-198 174,-210 174,-210 174,-216 168,-222 162,-222"/>
+<text text-anchor="middle" x="122.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Chat history</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M95,-160C95,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 95,-124 95,-124 101,-124 107,-130 107,-136 107,-136 107,-148 107,-148 107,-154 101,-160 95,-160"/>
+<text text-anchor="middle" x="53.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Recent turns</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M242.5,-98C242.5,-98 142.5,-98 142.5,-98 136.5,-98 130.5,-92 130.5,-86 130.5,-86 130.5,-74 130.5,-74 130.5,-68 136.5,-62 142.5,-62 142.5,-62 242.5,-62 242.5,-62 248.5,-62 254.5,-68 254.5,-74 254.5,-74 254.5,-86 254.5,-86 254.5,-92 248.5,-98 242.5,-98"/>
+<text text-anchor="middle" x="192.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Context builder</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M247,-160C247,-160 138,-160 138,-160 132,-160 126,-154 126,-148 126,-148 126,-136 126,-136 126,-130 132,-124 138,-124 138,-124 247,-124 247,-124 253,-124 259,-130 259,-136 259,-136 259,-148 259,-148 259,-154 253,-160 247,-160"/>
+<text text-anchor="middle" x="192.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Rolling summary</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M435,-222C435,-222 312,-222 312,-222 306,-222 300,-216 300,-210 300,-210 300,-198 300,-198 300,-192 306,-186 312,-186 312,-186 435,-186 435,-186 441,-186 447,-192 447,-198 447,-198 447,-210 447,-210 447,-216 441,-222 435,-222"/>
+<text text-anchor="middle" x="373.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Persistent memory</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M457,-160C457,-160 290,-160 290,-160 284,-160 278,-154 278,-148 278,-148 278,-136 278,-136 278,-130 284,-124 290,-124 290,-124 457,-124 457,-124 463,-124 469,-130 469,-136 469,-136 469,-148 469,-148 469,-154 463,-160 457,-160"/>
+<text text-anchor="middle" x="373.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Retrieve relevant records</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M247.5,-36C247.5,-36 137.5,-36 137.5,-36 131.5,-36 125.5,-30 125.5,-24 125.5,-24 125.5,-12 125.5,-12 125.5,-6 131.5,0 137.5,0 137.5,0 247.5,0 247.5,0 253.5,0 259.5,-6 259.5,-12 259.5,-12 259.5,-24 259.5,-24 259.5,-30 253.5,-36 247.5,-36"/>
+<text text-anchor="middle" x="192.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Bounded prompt</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="535.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="563.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="587.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compare raw chat history, rolling summary and retrieved memory on a follow-up question.</text><text x="68" y="620.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="644.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Stale preferences, accidental cross-user retrieval and treating retrieved memory as instructions.</text></svg>

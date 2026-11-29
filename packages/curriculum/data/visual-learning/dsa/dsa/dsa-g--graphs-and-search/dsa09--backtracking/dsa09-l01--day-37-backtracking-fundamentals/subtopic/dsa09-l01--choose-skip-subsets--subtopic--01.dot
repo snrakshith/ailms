@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="[] at index 0"];
+n1 [label="Choose 1: [1]"];
+n2 [label="Skip 1: []"];
+n3 [label="Choose 2: [1,2]"];
+n4 [label="Skip 2: [1]"];
+n5 [label="Choose 2: [2]"];
+n6 [label="Skip 2: []"];
+n0 -> n1;
+n0 -> n2;
+n1 -> n3;
+n1 -> n4;
+n2 -> n5;
+n2 -> n6;
+}

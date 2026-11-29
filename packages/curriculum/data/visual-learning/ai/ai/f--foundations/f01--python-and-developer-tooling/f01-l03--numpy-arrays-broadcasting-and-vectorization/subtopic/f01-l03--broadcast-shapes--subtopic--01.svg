@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-labelledby="title description"><title id="title">Broadcast shapes</title><desc id="description">X: 3 × 2 matrix → Subtract vector: 1 × 2 → Broadcast across 3 rows → Output: 3 × 2. X: 3 × 2 matrix → Vector length 3 → Incompatible trailing dimension</desc><rect width="1080" height="580" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">F01-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Broadcast shapes</text><svg x="100.46" y="118" width="879.07" height="429.42"
+ viewBox="0.00 0.00 517.10 252.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 241.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M291,-231C291,-231 174,-231 174,-231 168,-231 162,-225 162,-219 162,-219 162,-207 162,-207 162,-201 168,-195 174,-195 174,-195 291,-195 291,-195 297,-195 303,-201 303,-207 303,-207 303,-219 303,-219 303,-225 297,-231 291,-231"/>
+<text text-anchor="middle" x="232.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">X: 3 × 2 matrix</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M222.5,-166C222.5,-166 52.5,-166 52.5,-166 46.5,-166 40.5,-160 40.5,-154 40.5,-154 40.5,-142 40.5,-142 40.5,-136 46.5,-130 52.5,-130 52.5,-130 222.5,-130 222.5,-130 228.5,-130 234.5,-136 234.5,-142 234.5,-142 234.5,-154 234.5,-154 234.5,-160 228.5,-166 222.5,-166"/>
+<text text-anchor="middle" x="137.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Subtract vector: 1 × 2</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M206.54,-194.78C195.13,-187.22 181.61,-178.25 169.57,-170.27"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="170.62,-168.02 163.43,-166.19 167.91,-172.1 170.62,-168.02"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M403,-166C403,-166 286,-166 286,-166 280,-166 274,-160 274,-154 274,-154 274,-142 274,-142 274,-136 280,-130 286,-130 286,-130 403,-130 403,-130 409,-130 415,-136 415,-142 415,-142 415,-154 415,-154 415,-160 409,-166 403,-166"/>
+<text text-anchor="middle" x="344.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Vector length 3</text>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M262.81,-194.95C276.75,-187.11 293.41,-177.74 308.04,-169.51"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="309.27,-171.63 314.17,-166.06 306.86,-167.36 309.27,-171.63"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M195,-101C195,-101 12,-101 12,-101 6,-101 0,-95 0,-89 0,-89 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 195,-65 195,-65 201,-65 207,-71 207,-77 207,-77 207,-89 207,-89 207,-95 201,-101 195,-101"/>
+<text text-anchor="middle" x="103.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Broadcast across 3 rows</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M128.21,-129.78C124.54,-122.98 120.25,-115.04 116.3,-107.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="118.26,-106.19 112.78,-101.19 113.95,-108.52 118.26,-106.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M157,-36C157,-36 50,-36 50,-36 44,-36 38,-30 38,-24 38,-24 38,-12 38,-12 38,-6 44,0 50,0 50,0 157,0 157,0 163,0 169,-6 169,-12 169,-12 169,-24 169,-24 169,-30 163,-36 157,-36"/>
+<text text-anchor="middle" x="103.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Output: 3 × 2</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M103.5,-64.78C103.5,-58.26 103.5,-50.69 103.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="105.95,-43.19 103.5,-36.19 101.05,-43.19 105.95,-43.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M483.5,-101C483.5,-101 241.5,-101 241.5,-101 235.5,-101 229.5,-95 229.5,-89 229.5,-89 229.5,-77 229.5,-77 229.5,-71 235.5,-65 241.5,-65 241.5,-65 483.5,-65 483.5,-65 489.5,-65 495.5,-71 495.5,-77 495.5,-77 495.5,-89 495.5,-89 495.5,-95 489.5,-101 483.5,-101"/>
+<text text-anchor="middle" x="362.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Incompatible trailing dimension</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M349.42,-129.78C351.32,-123.12 353.54,-115.37 355.6,-108.16"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="358.02,-108.6 357.59,-101.19 353.31,-107.25 358.02,-108.6"/>
+</g>
+</g>
+</svg>
+</svg>

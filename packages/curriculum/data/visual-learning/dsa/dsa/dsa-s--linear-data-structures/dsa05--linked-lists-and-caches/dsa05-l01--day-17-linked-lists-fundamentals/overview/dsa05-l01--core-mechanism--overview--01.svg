@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 17 — Linked Lists: Fundamentals</title><desc id="lesson-description">Before: 1 → 2 → 3 → null → Save next=2 → Reverse 1→null → Advance prev=1, curr=2 → Repeat until curr=null → After: 3 → 2 → 1 → null. Worked example: 1→2→3 becomes 3→2→1.. Caution: Changing next before saving it loses the remaining list.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA05-L01  /  Linear data structures</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 17 — Linked Lists: Fundamentals</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="368.86" y="0" width="342.27" height="595.07"
+ viewBox="0.00 0.00 213.92 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M94,-309.97C94,-304.06 94,-297.33 94,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="96.28,-290.78 94,-284.28 91.73,-290.78 96.28,-290.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M94,-247.97C94,-242.06 94,-235.33 94,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="96.28,-228.78 94,-222.28 91.73,-228.78 96.28,-228.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M94,-185.97C94,-180.06 94,-173.33 94,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="96.28,-166.78 94,-160.28 91.73,-166.78 96.28,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M94,-123.97C94,-118.06 94,-111.33 94,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="96.28,-104.78 94,-98.28 91.73,-104.78 96.28,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M94,-61.97C94,-56.06 94,-49.33 94,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="96.28,-42.78 94,-36.28 91.73,-42.78 96.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M174.5,-346C174.5,-346 13.5,-346 13.5,-346 7.5,-346 1.5,-340 1.5,-334 1.5,-334 1.5,-322 1.5,-322 1.5,-316 7.5,-310 13.5,-310 13.5,-310 174.5,-310 174.5,-310 180.5,-310 186.5,-316 186.5,-322 186.5,-322 186.5,-334 186.5,-334 186.5,-340 180.5,-346 174.5,-346"/>
+<text text-anchor="middle" x="94" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Before: 1 → 2 → 3 → null</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M135.5,-284C135.5,-284 52.5,-284 52.5,-284 46.5,-284 40.5,-278 40.5,-272 40.5,-272 40.5,-260 40.5,-260 40.5,-254 46.5,-248 52.5,-248 52.5,-248 135.5,-248 135.5,-248 141.5,-248 147.5,-254 147.5,-260 147.5,-260 147.5,-272 147.5,-272 147.5,-278 141.5,-284 135.5,-284"/>
+<text text-anchor="middle" x="94" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Save next=2</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M143.5,-222C143.5,-222 44.5,-222 44.5,-222 38.5,-222 32.5,-216 32.5,-210 32.5,-210 32.5,-198 32.5,-198 32.5,-192 38.5,-186 44.5,-186 44.5,-186 143.5,-186 143.5,-186 149.5,-186 155.5,-192 155.5,-198 155.5,-198 155.5,-210 155.5,-210 155.5,-216 149.5,-222 143.5,-222"/>
+<text text-anchor="middle" x="94" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Reverse 1→null</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M176,-160C176,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 176,-124 176,-124 182,-124 188,-130 188,-136 188,-136 188,-148 188,-148 188,-154 182,-160 176,-160"/>
+<text text-anchor="middle" x="94" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Advance prev=1, curr=2</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M166.5,-98C166.5,-98 21.5,-98 21.5,-98 15.5,-98 9.5,-92 9.5,-86 9.5,-86 9.5,-74 9.5,-74 9.5,-68 15.5,-62 21.5,-62 21.5,-62 166.5,-62 166.5,-62 172.5,-62 178.5,-68 178.5,-74 178.5,-74 178.5,-86 178.5,-86 178.5,-92 172.5,-98 166.5,-98"/>
+<text text-anchor="middle" x="94" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Repeat until curr=null</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M168.5,-36C168.5,-36 19.5,-36 19.5,-36 13.5,-36 7.5,-30 7.5,-24 7.5,-24 7.5,-12 7.5,-12 7.5,-6 13.5,0 19.5,0 19.5,0 168.5,0 168.5,0 174.5,0 180.5,-6 180.5,-12 180.5,-12 180.5,-24 180.5,-24 180.5,-30 174.5,-36 168.5,-36"/>
+<text text-anchor="middle" x="94" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">After: 3 → 2 → 1 → null</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">1→2→3 becomes 3→2→1.</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Changing next before saving it loses the remaining list.</text></svg>
