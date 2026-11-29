@@ -12,6 +12,7 @@ import { LessonCompletionModel, LessonAttemptModel } from '../learning/learning.
 import { NativeRefreshModel } from '../users/native-auth.models.js';
 import { verifiedGoogleIdentity } from '../users/google-identity.js';
 import { ModelComparisonQuotaModel } from '../labs/playground.models.js';
+import { SandboxProjectModel, SandboxRunQuotaModel } from '../sandbox/sandbox.models.js';
 import {
   ReviewStateModel,
   ReviewEventModel,
@@ -37,6 +38,8 @@ export function createPrivacyRouter() {
       modelUsage,
       paymentOrders,
       entitlements,
+      sandboxes,
+      sandboxUsage,
     ] = await Promise.all([
       LessonCompletionModel.find({ userId }).lean(),
       LessonAttemptModel.find({ userId }).lean(),
@@ -48,6 +51,8 @@ export function createPrivacyRouter() {
       ModelComparisonQuotaModel.find({ userId }).lean(),
       PaymentOrderModel.find({ userId }).select('-paymentSessionId').lean(),
       EntitlementModel.find({ userId }).lean(),
+      SandboxProjectModel.find({ userId }).select('-runtimeSessionId').lean(),
+      SandboxRunQuotaModel.find({ userId }).lean(),
     ]);
     res.setHeader('content-disposition', 'attachment; filename="aiquest-data.json"');
     res.setHeader('cache-control', 'no-store');
@@ -64,6 +69,8 @@ export function createPrivacyRouter() {
       modelUsage,
       paymentOrders,
       entitlements,
+      sandboxes,
+      sandboxUsage,
     });
   });
   router.delete('/account', validateBody(deleteAccountSchema), async (req, res) => {
@@ -90,6 +97,8 @@ export function createPrivacyRouter() {
       TutorQuotaModel.deleteMany({ userId }),
       TutorEventModel.deleteMany({ userId }),
       ModelComparisonQuotaModel.deleteMany({ userId }),
+      SandboxProjectModel.deleteMany({ userId }),
+      SandboxRunQuotaModel.deleteMany({ userId }),
       NativeRefreshModel.deleteMany({ userId }),
       ContentDraftModel.deleteMany({ authorId: userId }),
       ContentReleaseModel.updateMany(
