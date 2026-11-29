@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 753" width="1080" height="753" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 60 — Final Review: Booking.com, Intuit, MoEngage Focus + Revision</title><desc id="lesson-description">[4,4,3,3,2] → Counts: 4→2, 3→2, 2→1 → Rank by frequency then smaller value → Top 1 = 3. Counts: 4→2, 3→2, 2→1 → Size-k heap or buckets. Worked example: [4,4,3,3,2], k=1 returns 3 using smaller-value tie break.. Caution: Do not assume the order of equal-frequency elements is unique.</desc><rect x="0" y="0" width="1080" height="753" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA14-L03  /  Optimization &amp; interview mastery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 60 — Final Review: Booking.com, Intuit, MoEngage Focus +</text><text x="48" y="117" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Revision</text><text x="48" y="141" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="155" x2="1032" y2="155" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,163)"><svg x="220.86" y="0" width="638.27" height="406.27"
+ viewBox="0.00 0.00 398.92 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M188.5,-191.97C188.5,-186.06 188.5,-179.33 188.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="190.78,-172.78 188.5,-166.28 186.23,-172.78 190.78,-172.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M161.98,-129.95C151.36,-123.12 138.94,-115.14 127.46,-107.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="128.61,-105.8 121.92,-104.2 126.15,-109.62 128.61,-105.8"/>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M215.02,-129.95C227.11,-122.18 241.54,-112.9 254.25,-104.73"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="255.72,-106.49 259.96,-101.06 253.26,-102.66 255.72,-106.49"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M90.5,-61.72C90.5,-55.7 90.5,-49.04 90.5,-42.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="92.78,-42.78 90.5,-36.28 88.23,-42.78 92.78,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M222.5,-228C222.5,-228 154.5,-228 154.5,-228 148.5,-228 142.5,-222 142.5,-216 142.5,-216 142.5,-204 142.5,-204 142.5,-198 148.5,-192 154.5,-192 154.5,-192 222.5,-192 222.5,-192 228.5,-192 234.5,-198 234.5,-204 234.5,-204 234.5,-216 234.5,-216 234.5,-222 228.5,-228 222.5,-228"/>
+<text text-anchor="middle" x="188.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">[4,4,3,3,2]</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M266,-166C266,-166 111,-166 111,-166 105,-166 99,-160 99,-154 99,-154 99,-142 99,-142 99,-136 105,-130 111,-130 111,-130 266,-130 266,-130 272,-130 278,-136 278,-142 278,-142 278,-154 278,-154 278,-160 272,-166 266,-166"/>
+<text text-anchor="middle" x="188.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Counts: 4→2, 3→2, 2→1</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M169,-104C169,-104 12,-104 12,-104 6,-104 0,-98 0,-92 0,-92 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 169,-62 169,-62 175,-62 181,-68 181,-74 181,-74 181,-92 181,-92 181,-98 175,-104 169,-104"/>
+<text text-anchor="middle" x="90.5" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Rank by frequency then</text>
+<text text-anchor="middle" x="90.5" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">smaller value</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M121.5,-36C121.5,-36 59.5,-36 59.5,-36 53.5,-36 47.5,-30 47.5,-24 47.5,-24 47.5,-12 47.5,-12 47.5,-6 53.5,0 59.5,0 59.5,0 121.5,0 121.5,0 127.5,0 133.5,-6 133.5,-12 133.5,-12 133.5,-24 133.5,-24 133.5,-30 127.5,-36 121.5,-36"/>
+<text text-anchor="middle" x="90.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Top 1 = 3</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M361,-101C361,-101 212,-101 212,-101 206,-101 200,-95 200,-89 200,-89 200,-77 200,-77 200,-71 206,-65 212,-65 212,-65 361,-65 361,-65 367,-65 373,-71 373,-77 373,-77 373,-89 373,-89 373,-95 367,-101 361,-101"/>
+<text text-anchor="middle" x="286.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Size&#45;k heap or buckets</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="579.2719999999999" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="607.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="631.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">[4,4,3,3,2], k=1 returns 3 using smaller-value tie break.</text><text x="68" y="664.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="688.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Do not assume the order of equal-frequency elements is unique.</text></svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 481" width="1080" height="481" role="img" aria-labelledby="title description"><title id="title">Architecture selection</title><desc id="description">Input sequence → Encoder only → Contextual representations. Input sequence → Decoder only → Autoregressive next token. Source sequence → Encoder → Decoder with cross-attention → Target sequence</desc><rect width="1080" height="481" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">D03-L04 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Architecture selection</text><svg x="40.00" y="118" width="1000.00" height="330.37"
+ viewBox="0.00 0.00 764.60 252.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 241.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M288,-231C288,-231 169,-231 169,-231 163,-231 157,-225 157,-219 157,-219 157,-207 157,-207 157,-201 163,-195 169,-195 169,-195 288,-195 288,-195 294,-195 300,-201 300,-207 300,-207 300,-219 300,-219 300,-225 294,-231 288,-231"/>
+<text text-anchor="middle" x="228.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Input sequence</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M192,-166C192,-166 91,-166 91,-166 85,-166 79,-160 79,-154 79,-154 79,-142 79,-142 79,-136 85,-130 91,-130 91,-130 192,-130 192,-130 198,-130 204,-136 204,-142 204,-142 204,-154 204,-154 204,-160 198,-166 192,-166"/>
+<text text-anchor="middle" x="141.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Encoder only</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M204.73,-194.78C194.37,-187.28 182.12,-178.41 171.17,-170.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="172.35,-168.32 165.24,-166.19 169.48,-172.28 172.35,-168.32"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M365.5,-166C365.5,-166 263.5,-166 263.5,-166 257.5,-166 251.5,-160 251.5,-154 251.5,-154 251.5,-142 251.5,-142 251.5,-136 257.5,-130 263.5,-130 263.5,-130 365.5,-130 365.5,-130 371.5,-130 377.5,-136 377.5,-142 377.5,-142 377.5,-154 377.5,-154 377.5,-160 371.5,-166 365.5,-166"/>
+<text text-anchor="middle" x="314.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Decoder only</text>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M252,-194.78C262.24,-187.28 274.35,-178.41 285.17,-170.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="286.83,-172.31 291.03,-166.19 283.93,-168.35 286.83,-172.31"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M219,-101C219,-101 12,-101 12,-101 6,-101 0,-95 0,-89 0,-89 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 219,-65 219,-65 225,-65 231,-71 231,-77 231,-77 231,-89 231,-89 231,-95 225,-101 219,-101"/>
+<text text-anchor="middle" x="115.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Contextual representations</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M134.4,-129.78C131.59,-122.98 128.31,-115.04 125.29,-107.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="127.53,-106.73 122.6,-101.19 123,-108.6 127.53,-106.73"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M465.5,-101C465.5,-101 265.5,-101 265.5,-101 259.5,-101 253.5,-95 253.5,-89 253.5,-89 253.5,-77 253.5,-77 253.5,-71 259.5,-65 265.5,-65 265.5,-65 465.5,-65 465.5,-65 471.5,-65 477.5,-71 477.5,-77 477.5,-77 477.5,-89 477.5,-89 477.5,-95 471.5,-101 465.5,-101"/>
+<text text-anchor="middle" x="365.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Autoregressive next token</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M328.44,-129.78C334.17,-122.7 340.89,-114.39 347.03,-106.82"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="349.08,-108.18 351.58,-101.19 345.27,-105.09 349.08,-108.18"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M687,-231C687,-231 556,-231 556,-231 550,-231 544,-225 544,-219 544,-219 544,-207 544,-207 544,-201 550,-195 556,-195 556,-195 687,-195 687,-195 693,-195 699,-201 699,-207 699,-207 699,-219 699,-219 699,-225 693,-231 687,-231"/>
+<text text-anchor="middle" x="621.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Source sequence</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M653.5,-166C653.5,-166 589.5,-166 589.5,-166 583.5,-166 577.5,-160 577.5,-154 577.5,-154 577.5,-142 577.5,-142 577.5,-136 583.5,-130 589.5,-130 589.5,-130 653.5,-130 653.5,-130 659.5,-130 665.5,-136 665.5,-142 665.5,-142 665.5,-154 665.5,-154 665.5,-160 659.5,-166 653.5,-166"/>
+<text text-anchor="middle" x="621.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Encoder</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M621.5,-194.78C621.5,-188.26 621.5,-180.69 621.5,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="623.95,-173.19 621.5,-166.19 619.05,-173.19 623.95,-173.19"/>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M731,-101C731,-101 512,-101 512,-101 506,-101 500,-95 500,-89 500,-89 500,-77 500,-77 500,-71 506,-65 512,-65 512,-65 731,-65 731,-65 737,-65 743,-71 743,-77 743,-77 743,-89 743,-89 743,-95 737,-101 731,-101"/>
+<text text-anchor="middle" x="621.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Decoder with cross&#45;attention</text>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M621.5,-129.78C621.5,-123.26 621.5,-115.69 621.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="623.95,-108.19 621.5,-101.19 619.05,-108.19 623.95,-108.19"/>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M684.5,-36C684.5,-36 558.5,-36 558.5,-36 552.5,-36 546.5,-30 546.5,-24 546.5,-24 546.5,-12 546.5,-12 546.5,-6 552.5,0 558.5,0 558.5,0 684.5,0 684.5,0 690.5,0 696.5,-6 696.5,-12 696.5,-12 696.5,-24 696.5,-24 696.5,-30 690.5,-36 684.5,-36"/>
+<text text-anchor="middle" x="621.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Target sequence</text>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge7" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M621.5,-64.78C621.5,-58.26 621.5,-50.69 621.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="623.95,-43.19 621.5,-36.19 619.05,-43.19 623.95,-43.19"/>
+</g>
+</g>
+</svg>
+</svg>

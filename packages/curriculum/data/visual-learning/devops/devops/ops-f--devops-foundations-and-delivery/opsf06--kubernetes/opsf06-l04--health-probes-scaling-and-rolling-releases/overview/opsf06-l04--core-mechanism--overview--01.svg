@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 588" width="1080" height="588" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Health probes, scaling and rolling releases</title><desc id="lesson-description">Application → Readiness probe → Ready: receive traffic. Application → Liveness probe → Unhealthy: restart. Application → Startup probe → Gate other probes. Metrics → HPA → Desired replicas. Worked example: A database outage may cause readiness to fail without requiring every app process to restart.. Caution: Using the same dependency-sensitive liveness and readiness can create restart storms.</desc><rect x="0" y="0" width="1080" height="588" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF06-L04  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Health probes, scaling and rolling releases</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="50.00" y="0" width="980.00" height="275.05"
+ viewBox="0.00 0.00 662.42 185.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 172.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M209.86,-123.97C190.39,-116.62 167.52,-107.99 147.4,-100.4"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="148.14,-98.24 141.25,-98.08 146.53,-102.5 148.14,-98.24"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M255,-123.97C255,-118.06 255,-111.33 255,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="257.28,-104.78 255,-98.28 252.73,-104.78 257.28,-104.78"/>
+</g>
+<!-- n0&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M297.58,-123.97C315.79,-116.68 337.16,-108.14 356.02,-100.59"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="357.12,-102.6 362.31,-98.08 355.43,-98.38 357.12,-102.6"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M92.03,-61.97C90.65,-56.06 89.08,-49.33 87.59,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="89.73,-42.1 86.03,-36.28 85.29,-43.13 89.73,-42.1"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M255,-61.97C255,-56.06 255,-49.33 255,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="257.28,-42.78 255,-36.28 252.73,-42.78 257.28,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M408.41,-61.97C409.59,-56.06 410.93,-49.33 412.2,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="414.5,-43.1 413.54,-36.28 410.04,-42.21 414.5,-43.1"/>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge7" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M572,-123.97C572,-118.06 572,-111.33 572,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="574.28,-104.78 572,-98.28 569.73,-104.78 574.28,-104.78"/>
+</g>
+<!-- n8&#45;&gt;n9 -->
+<g id="edge8" class="edge">
+<title>n8&#45;&gt;n9</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M572,-61.97C572,-56.06 572,-49.33 572,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="574.28,-42.78 572,-36.28 569.73,-42.78 574.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M291.5,-160C291.5,-160 218.5,-160 218.5,-160 212.5,-160 206.5,-154 206.5,-148 206.5,-148 206.5,-136 206.5,-136 206.5,-130 212.5,-124 218.5,-124 218.5,-124 291.5,-124 291.5,-124 297.5,-124 303.5,-130 303.5,-136 303.5,-136 303.5,-148 303.5,-148 303.5,-154 297.5,-160 291.5,-160"/>
+<text text-anchor="middle" x="255" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Application</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M150,-98C150,-98 42,-98 42,-98 36,-98 30,-92 30,-86 30,-86 30,-74 30,-74 30,-68 36,-62 42,-62 42,-62 150,-62 150,-62 156,-62 162,-68 162,-74 162,-74 162,-86 162,-86 162,-92 156,-98 150,-98"/>
+<text text-anchor="middle" x="96" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Readiness probe</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M152,-36C152,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 152,0 152,0 158,0 164,-6 164,-12 164,-12 164,-24 164,-24 164,-30 158,-36 152,-36"/>
+<text text-anchor="middle" x="82" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Ready: receive traffic</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M304,-98C304,-98 206,-98 206,-98 200,-98 194,-92 194,-86 194,-86 194,-74 194,-74 194,-68 200,-62 206,-62 206,-62 304,-62 304,-62 310,-62 316,-68 316,-74 316,-74 316,-86 316,-86 316,-92 310,-98 304,-98"/>
+<text text-anchor="middle" x="255" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Liveness probe</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M314.5,-36C314.5,-36 195.5,-36 195.5,-36 189.5,-36 183.5,-30 183.5,-24 183.5,-24 183.5,-12 183.5,-12 183.5,-6 189.5,0 195.5,0 195.5,0 314.5,0 314.5,0 320.5,0 326.5,-6 326.5,-12 326.5,-12 326.5,-24 326.5,-24 326.5,-30 320.5,-36 314.5,-36"/>
+<text text-anchor="middle" x="255" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Unhealthy: restart</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M450,-98C450,-98 360,-98 360,-98 354,-98 348,-92 348,-86 348,-86 348,-74 348,-74 348,-68 354,-62 360,-62 360,-62 450,-62 450,-62 456,-62 462,-68 462,-74 462,-74 462,-86 462,-86 462,-92 456,-98 450,-98"/>
+<text text-anchor="middle" x="405" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Startup probe</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M476.5,-36C476.5,-36 357.5,-36 357.5,-36 351.5,-36 345.5,-30 345.5,-24 345.5,-24 345.5,-12 345.5,-12 345.5,-6 351.5,0 357.5,0 357.5,0 476.5,0 476.5,0 482.5,0 488.5,-6 488.5,-12 488.5,-12 488.5,-24 488.5,-24 488.5,-30 482.5,-36 476.5,-36"/>
+<text text-anchor="middle" x="417" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Gate other probes</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M595.5,-160C595.5,-160 548.5,-160 548.5,-160 542.5,-160 536.5,-154 536.5,-148 536.5,-148 536.5,-136 536.5,-136 536.5,-130 542.5,-124 548.5,-124 548.5,-124 595.5,-124 595.5,-124 601.5,-124 607.5,-130 607.5,-136 607.5,-136 607.5,-148 607.5,-148 607.5,-154 601.5,-160 595.5,-160"/>
+<text text-anchor="middle" x="572" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Metrics</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M587,-98C587,-98 557,-98 557,-98 551,-98 545,-92 545,-86 545,-86 545,-74 545,-74 545,-68 551,-62 557,-62 557,-62 587,-62 587,-62 593,-62 599,-68 599,-74 599,-74 599,-86 599,-86 599,-92 593,-98 587,-98"/>
+<text text-anchor="middle" x="572" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">HPA</text>
+</g>
+<!-- n9 -->
+<g id="node10" class="node">
+<title>n9</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M624.5,-36C624.5,-36 519.5,-36 519.5,-36 513.5,-36 507.5,-30 507.5,-24 507.5,-24 507.5,-12 507.5,-12 507.5,-6 513.5,0 519.5,0 519.5,0 624.5,0 624.5,0 630.5,0 636.5,-6 636.5,-12 636.5,-12 636.5,-24 636.5,-24 636.5,-30 630.5,-36 624.5,-36"/>
+<text text-anchor="middle" x="572" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Desired replicas</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="414.05449714682527" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="442.05449714682527" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="466.05449714682527" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A database outage may cause readiness to fail without requiring every app process to restart.</text><text x="68" y="499.05449714682527" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="523.0544971468253" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Using the same dependency-sensitive liveness and readiness can create restart storms.</text></svg>

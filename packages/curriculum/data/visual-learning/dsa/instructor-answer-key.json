@@ -1,0 +1,702 @@
+[
+  {
+    "id": "DSA00-L01-VI01",
+    "answer_guidance": "Expected core: Input [3,1,3] → List: ordered sequence. Input [3,1,3] → Dict counts: 3→2, 1→1. Input [3,1,3] → Deque: popleft → 3. Input [3,1,3] → Min-heap: pop → 1. Explain why the failure matters using Use list, dict, set, tuple, deque and heapq. Python lists support amortized O(1) append, but popping the front shifts items. Dictionaries require hashable keys. Use the lesson exercise to devise a boundary check: Build a frequency map, FIFO queue and priority queue.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA00-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Input [3,1,3] → List: ordered sequence. Input [3,1,3] → Dict counts: 3→2, 1→1. Input [3,1,3] → Deque: popleft → 3. Input [3,1,3] → Min-heap: pop → 1. Relevant concept: Use list, dict, set, tuple, deque and heapq. Python lists support amortized O(1) append, but popping the front shifts items. Dictionaries require hashable keys.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA00-L02-VI01",
+    "answer_guidance": "Expected core: Growth rates as input doubles (illustrative example).. Explain why the failure matters using Count work as input size grows; distinguish worst, average and amortized bounds. Nested loops are not necessarily quadratic if the inner pointer advances monotonically. Auxiliary space excludes input/output unless stated. Use the lesson exercise to devise a boundary check: Compare counts for linear scan and unordered pairs at n=10 and n=20.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA00-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Growth rates as input doubles (illustrative example).. Relevant concept: Count work as input size grows; distinguish worst, average and amortized bounds. Nested loops are not necessarily quadratic if the inner pointer advances monotonically. Auxiliary space excludes input/output unless stated.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA00-L03-VI01",
+    "answer_guidance": "Expected core: sum([2,4,6], n=3) → 6 + sum(n=2) → 6 + 4 + sum(n=1) → 6 + 4 + 2 + sum(n=0) → 6 + 4 + 2 + 0 = 12. Explain why the failure matters using An invariant is true before and after every loop iteration; termination plus postcondition proves correctness. Recursion needs a decreasing measure, base case and correct subproblem contract. Use the lesson exercise to devise a boundary check: Implement recursive prefix sum and iterative equivalent; compare stack costs.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA00-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: sum([2,4,6], n=3) → 6 + sum(n=2) → 6 + 4 + sum(n=1) → 6 + 4 + 2 + sum(n=0) → 6 + 4 + 2 + 0 = 12. Relevant concept: An invariant is true before and after every loop iteration; termination plus postcondition proves correctness. Recursion needs a decreasing measure, base case and correct subproblem contract.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA00-L04-VI01",
+    "answer_guidance": "Expected core: Two-sum test matrix: Input,Target,Expected;[2;2],4,Two distinct indices;[2],4,No pair;[],4,No pair. Check duplicate values, empty input and index reuse; explain time and space.. Explain why the failure matters using Clarify constraints, derive brute force, optimize, state invariant, code and trace edge cases. Use assertion tests and compare optimized results with brute force on tiny random inputs. Use the lesson exercise to devise a boundary check: Create a deterministic test table with normal, empty and duplicate cases.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA00-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Two-sum test matrix: Input,Target,Expected;[2;2],4,Two distinct indices;[2],4,No pair;[],4,No pair. Check duplicate values, empty input and index reuse; explain time and space.. Relevant concept: Clarify constraints, derive brute force, optimize, state invariant, code and trace edge cases. Use assertion tests and compare optimized results with brute force on tiny random inputs.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA01-L01-VI01",
+    "answer_guidance": "Expected core: 4: need 4, absent → Seen {4:0} → 1: need 7, absent → Seen {4:0, 1:1} → 7: need 1, found → Return indices [1,2]. Explain why the failure matters using Hash maps trade memory for expected constant-time membership; look up the complement before inserting the current value so an index is never reused. Use the lesson exercise to devise a boundary check: Return two distinct indices for a target sum.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: 4: need 4, absent → Seen {4:0} → 1: need 7, absent → Seen {4:0, 1:1} → 7: need 1, found → Return indices [1,2]. Relevant concept: Hash maps trade memory for expected constant-time membership; look up the complement before inserting the current value so an index is never reused.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA01-L01-VS-TWO-SUM",
+    "answer_guidance": "Read 4; need 14: Seen: []; insert 4:0 → Read 1; need 17: Seen: [[4,0]]; insert 1:1 → Read 7; need 11: Seen: [[4,0],[1,1]]; insert 7:2 → Read 3; need 15: Seen: [[4,0],[1,1],[7,2]]; insert 3:3 → No pair: Every value has been considered once",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA01-L02-VI01",
+    "answer_guidance": "Expected core: Prefix sum frequency trace: Step,Prefix,Need prefix−2,New matches;Start,0,—,0;Read 2,2,0,1;Read −2,0,−2,0;Read 2,2,0,2. Initialize count[0]=1; total = 1+0+2 = 3 subarrays.. Explain why the failure matters using Prefix totals encode sums of contiguous ranges as differences. Count earlier prefixes equal to current total minus target; initialize the empty prefix once. Use the lesson exercise to devise a boundary check: Count subarrays with sum k, including negative elements.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Prefix sum frequency trace: Step,Prefix,Need prefix−2,New matches;Start,0,—,0;Read 2,2,0,1;Read −2,0,−2,0;Read 2,2,0,2. Initialize count[0]=1; total = 1+0+2 = 3 subarrays.. Relevant concept: Prefix totals encode sums of contiguous ranges as differences. Count earlier prefixes equal to current total minus target; initialize the empty prefix once.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA01-L02-VS-PREFIX-SUM",
+    "answer_guidance": "Initialize: prefix=0; count[0]=1 → Read 2; prefix=2: Need -3; +0 matches; total=0 → Read -2; prefix=0: Need -5; +0 matches; total=0 → Read 2; prefix=2: Need -3; +0 matches; total=0",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA01-L03-VI01",
+    "answer_guidance": "Expected core: Dutch national flag: partition 0/1/2: 2,0,1,2,0;0,0,1,2,2. Swap a 2 with the right boundary; re-examine the incoming value. Invariants: left zeros, middle ones, right twos.. Explain why the failure matters using Sorting groups duplicates and introduces order. A three-way partition instead maintains less-than, equal-to and unknown regions. Use the lesson exercise to devise a boundary check: Partition an array containing only 0,1,2 in place.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Dutch national flag: partition 0/1/2: 2,0,1,2,0;0,0,1,2,2. Swap a 2 with the right boundary; re-examine the incoming value. Invariants: left zeros, middle ones, right twos.. Relevant concept: Sorting groups duplicates and introduces order. A three-way partition instead maintains less-than, equal-to and unknown regions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA01-L04-VI01",
+    "answer_guidance": "Expected core: Rotate 90° clockwise: Stage,Column 1,Column 2;Original row 1,1,2;Original row 2,3,4;Transpose row 1,1,3;Transpose row 2,2,4;Final row 1,3,1;Final row 2,4,2. Transpose then reverse each row; O(n²) time, O(1) extra space in-place.. Explain why the failure matters using For square matrices, transposition swaps coordinates and reversing rows performs a clockwise rotation. Rectangular matrices need a different shape. Use the lesson exercise to devise a boundary check: Rotate a square matrix clockwise without another matrix.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA01-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Rotate 90° clockwise: Stage,Column 1,Column 2;Original row 1,1,2;Original row 2,3,4;Transpose row 1,1,3;Transpose row 2,2,4;Final row 1,3,1;Final row 2,4,2. Transpose then reverse each row; O(n²) time, O(1) extra space in-place.. Relevant concept: For square matrices, transposition swaps coordinates and reversing rows performs a clockwise rotation. Rectangular matrices need a different shape.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA01-L05-VI01",
+    "answer_guidance": "Expected core: Largest rectangle for heights [2,1,2] (illustrative example).. Explain why the failure matters using An unresolved histogram bar can remain on a monotone stack until a shorter bar defines its right boundary. The new stack top defines the left boundary. Use the lesson exercise to devise a boundary check: Compute largest histogram rectangle.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA01-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: Largest rectangle for heights [2,1,2] (illustrative example).. Relevant concept: An unresolved histogram bar can remain on a monotone stack until a shorter bar defines its right boundary. The new stack top defines the left boundary.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA02-L01-VI01",
+    "answer_guidance": "Expected core: Two pointers: sorted target 8: 1,3,5,8;1,3,5,8;1,3,5,8. L=0,R=3: 9 too high → R=2; 6 too low → L=1; 3+5=8.. Explain why the failure matters using For a sorted pair sum, a sum below target eliminates the left value paired with any remaining right value; a high sum eliminates the right value. Use the lesson exercise to devise a boundary check: Return zero-based indices in sorted input or None.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Two pointers: sorted target 8: 1,3,5,8;1,3,5,8;1,3,5,8. L=0,R=3: 9 too high → R=2; 6 too low → L=1; 3+5=8.. Relevant concept: For a sorted pair sum, a sum below target eliminates the left value paired with any remaining right value; a high sum eliminates the right value.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA02-L02-VI01",
+    "answer_guidance": "Expected core: Stable compaction: move zeroes: 0,1,0,3;1,0,0,3;1,3,0,0. Write pointer advances only for nonzero values; fill the remaining suffix with zeros.. Explain why the failure matters using Maintain a write index for the accepted prefix while a read index scans all values. The unprocessed suffix is irrelevant. Use the lesson exercise to devise a boundary check: Move zeroes to the end in place, preserving relative order.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Stable compaction: move zeroes: 0,1,0,3;1,0,0,3;1,3,0,0. Write pointer advances only for nonzero values; fill the remaining suffix with zeros.. Relevant concept: Maintain a write index for the accepted prefix while a read index scans all values. The unprocessed suffix is irrelevant.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA02-L03-VI01",
+    "answer_guidance": "Expected core: Fixed window k=2: 1,4,2,8;1,4,2,8;1,4,2,8. Window sums: 5 → 6 → 10. Each move subtracts outgoing and adds incoming.. Explain why the failure matters using A fixed-width window changes by one outgoing and one incoming value each step. Updating a running sum avoids recomputation. Use the lesson exercise to devise a boundary check: Return maximum sum among windows of size k.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA02-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Fixed window k=2: 1,4,2,8;1,4,2,8;1,4,2,8. Window sums: 5 → 6 → 10. Each move subtracts outgoing and adds incoming.. Relevant concept: A fixed-width window changes by one outgoing and one incoming value each step. Updating a running sum avoids recomputation.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA02-L03-VS-FIXED-SLIDING-WINDOW",
+    "answer_guidance": "Window [0,5]: [2,1,5,1,3,2] | sum=14 | best=14",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA02-L04-VI01",
+    "answer_guidance": "Expected core: Longest unique substring: abba: Read,Left,Current valid window; a,0,a; b,0,ab; b,2,b; a,2,ba. left = max(left, last_seen[c]+1); longest length is 2, never move left backward.. Explain why the failure matters using A variable window maintains a constraint. For unique characters, jump the left boundary past a duplicate only if it lies in the current window. Use the lesson exercise to devise a boundary check: Find longest substring without duplicate characters.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA02-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Longest unique substring: abba: Read,Left,Current valid window; a,0,a; b,0,ab; b,2,b; a,2,ba. left = max(left, last_seen[c]+1); longest length is 2, never move left backward.. Relevant concept: A variable window maintains a constraint. For unique characters, jump the left boundary past a duplicate only if it lies in the current window.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA03-L01-VI01",
+    "answer_guidance": "Expected core: Lower bound of 3 in sorted array: 1,3,3,7;1,3,3,7;1,3,3,7. Half-open [lo,hi): mid=2→hi=2; mid=1→hi=1; mid=0→lo=1. Return 1.. Explain why the failure matters using A half-open search range [lo,hi) preserves the first possible index with value >= target. When empty, lo is the insertion boundary. Use the lesson exercise to devise a boundary check: Implement lower bound, including empty arrays.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA03-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Lower bound of 3 in sorted array: 1,3,3,7;1,3,3,7;1,3,3,7. Half-open [lo,hi): mid=2→hi=2; mid=1→hi=1; mid=0→lo=1. Return 1.. Relevant concept: A half-open search range [lo,hi) preserves the first possible index with value >= target. When empty, lo is the insertion boundary.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA03-L01-VS-LOWER-BOUND",
+    "answer_guidance": "Search [0,4); mid=2, value=3: New interval [3,4) → Search [3,4); mid=3, value=7: New interval [4,4) → Return 4: Insertion at end",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA03-L02-VI01",
+    "answer_guidance": "Expected core: Binary search feasibility: Koko: Speed,Hours ceil(3/s)+ceil(6/s)+ceil(7/s)+ceil(11/s),Feasible ≤8;3,10,No;4,8,Yes;5,8,Yes. Feasibility is monotonic in speed; first feasible speed is 4.. Explain why the failure matters using Search a monotonic feasibility predicate rather than array indices. A higher processing speed never needs more time. Use the lesson exercise to devise a boundary check: Find minimum integer speed with sum ceil(pile/speed) <= hours.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA03-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Binary search feasibility: Koko: Speed,Hours ceil(3/s)+ceil(6/s)+ceil(7/s)+ceil(11/s),Feasible ≤8;3,10,No;4,8,Yes;5,8,Yes. Feasibility is monotonic in speed; first feasible speed is 4.. Relevant concept: Search a monotonic feasibility predicate rather than array indices. A higher processing speed never needs more time.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA03-L03-VI01",
+    "answer_guidance": "Expected core: Peak search on slope: 1,4,3,2;1,4,3,2. Compare a[mid] with a[mid+1]; 4>3, keep left half including mid; 1<4, move right to index 1.. Explain why the failure matters using A peak exists on the uphill side of a strict adjacent slope under the no-equal-neighbors assumption. Use the lesson exercise to devise a boundary check: Find any peak index in nonempty data with distinct neighbors.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA03-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Peak search on slope: 1,4,3,2;1,4,3,2. Compare a[mid] with a[mid+1]; 4>3, keep left half including mid; 1<4, move right to index 1.. Relevant concept: A peak exists on the uphill side of a strict adjacent slope under the no-equal-neighbors assumption.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA03-L04-VI01",
+    "answer_guidance": "Expected core: LIS tails with lower_bound: Read,Tails,Meaning;3,[3],Length 1;5,[3;5],Length 2;2,[2;5],Replace first;4,[2;4],Replace second;6,[2;4;6],Length 3. Tails hold minimum possible end values, not necessarily an actual subsequence.. Explain why the failure matters using A tails array records the smallest possible final value for each length of increasing subsequence. Binary search replaces tails without claiming tails itself is a subsequence. Use the lesson exercise to devise a boundary check: Return length of longest strictly increasing subsequence.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA03-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: LIS tails with lower_bound: Read,Tails,Meaning;3,[3],Length 1;5,[3;5],Length 2;2,[2;5],Replace first;4,[2;4],Replace second;6,[2;4;6],Length 3. Tails hold minimum possible end values, not necessarily an actual subsequence.. Relevant concept: A tails array records the smallest possible final value for each length of increasing subsequence. Binary search replaces tails without claiming tails itself is a subsequence.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA04-L01-VI01",
+    "answer_guidance": "Expected core: Read '(' → Stack top = ( → Read '[' → Stack top = [ → Read ')'  → Top is '[': mismatch → Reject. Explain why the failure matters using A stack holds unmatched opening symbols. A closing symbol must match the most recent opening. Use the lesson exercise to devise a boundary check: Validate a string of bracket characters.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA04-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Read '(' → Stack top = ( → Read '[' → Stack top = [ → Read ')'  → Top is '[': mismatch → Reject. Relevant concept: A stack holds unmatched opening symbols. A closing symbol must match the most recent opening.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA04-L02-VI01",
+    "answer_guidance": "Expected core: Monotonic decreasing index stack: Day / temp,Stack after processing,Resolved waits;0 / 73,[0],—;1 / 74,[1],day 0→1;2 / 72,[1;2],—;3 / 76,[3],day 2→1 and day 1→2. Waits [1,2,1,0]. Each index pushed and popped at most once.. Explain why the failure matters using A decreasing stack stores indices whose next strictly greater value is unknown. Each index is pushed and popped at most once. Use the lesson exercise to devise a boundary check: Return number of days until a warmer temperature.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA04-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Monotonic decreasing index stack: Day / temp,Stack after processing,Resolved waits;0 / 73,[0],—;1 / 74,[1],day 0→1;2 / 72,[1;2],—;3 / 76,[3],day 2→1 and day 1→2. Waits [1,2,1,0]. Each index pushed and popped at most once.. Relevant concept: A decreasing stack stores indices whose next strictly greater value is unknown. Each index is pushed and popped at most once.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA04-L02-VS-MONOTONIC-STACK",
+    "answer_guidance": "Day 0: 73: Pop []; stack [0]; waits [0,0,0,0] → Day 1: 74: Pop [0]; stack [1]; waits [1,0,0,0] → Day 2: 72: Pop []; stack [1,2]; waits [1,0,0,0] → Day 3: 85: Pop [2,1]; stack [3]; waits [1,2,1,0]",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA04-L03-VI01",
+    "answer_guidance": "Expected core: Subarray minimums with duplicate tie: Subarray,Minimum;[2] index 0,2;[2] index 1,2;[2;2],2. Use strict boundary on one side and non-strict on the other to avoid double counting; total 6.. Explain why the failure matters using Subarray-minimum contribution counts choices of left and right boundary for which each element is the designated minimum. Break ties asymmetrically. Use the lesson exercise to devise a boundary check: Compute sum of minimums of all nonempty subarrays, exact integer.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA04-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Subarray minimums with duplicate tie: Subarray,Minimum;[2] index 0,2;[2] index 1,2;[2;2],2. Use strict boundary on one side and non-strict on the other to avoid double counting; total 6.. Relevant concept: Subarray-minimum contribution counts choices of left and right boundary for which each element is the designated minimum. Break ties asymmetrically.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA05-L01-VI01",
+    "answer_guidance": "Expected core: Before: 1 → 2 → 3 → null → Save next=2 → Reverse 1→null → Advance prev=1, curr=2 → Repeat until curr=null → After: 3 → 2 → 1 → null. Explain why the failure matters using A linked-list reversal preserves the next pointer before changing the current link; the reversed prefix and untouched suffix form a partition. Use the lesson exercise to devise a boundary check: Reverse a singly linked list represented by node objects.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA05-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Before: 1 → 2 → 3 → null → Save next=2 → Reverse 1→null → Advance prev=1, curr=2 → Repeat until curr=null → After: 3 → 2 → 1 → null. Relevant concept: A linked-list reversal preserves the next pointer before changing the current link; the reversed prefix and untouched suffix form a partition.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA05-L01-VS-REVERSE-LINKED-LIST",
+    "answer_guidance": "Initial: 1 → 2 → 3 → 4 → 5 → 6 → 7 → null → Reverse node 1: prev: 1 → null | curr: 2 → 3 → 4 → 5 → 6 → 7 → Reverse node 2: prev: 2 → 1 → null | curr: 3 → 4 → 5 → 6 → 7 → Reverse node 3: prev: 3 → 2 → 1 → null | curr: 4 → 5 → 6 → 7 → Reverse node 4: prev: 4 → 3 → 2 → 1 → null | curr: 5 → 6 → 7 → Reverse node 5: prev: 5 → 4 → 3 → 2 → 1 → null | curr: 6 → 7 → Reverse node 6: prev: 6 → 5 → 4 → 3 → 2 → 1 → null | curr: 7 → Reverse node 7: prev: 7 → 6 → 5 → 4 → 3 → 2 → 1 → null | curr: null",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA05-L02-VI01",
+    "answer_guidance": "Expected core: 1 → 2 → 3 → 4 → Anchor prev=1, tail=2 → Move node 3 in front of 2 → Reconnect tail to 4 → 1 → 3 → 2 → 4. Explain why the failure matters using A dummy node allows uniform rewiring even when the segment begins at the head. Move each node after the segment head to the front of the segment. Use the lesson exercise to devise a boundary check: Reverse a valid 1-based inclusive sublist.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA05-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: 1 → 2 → 3 → 4 → Anchor prev=1, tail=2 → Move node 3 in front of 2 → Reconnect tail to 4 → 1 → 3 → 2 → 4. Relevant concept: A dummy node allows uniform rewiring even when the segment begins at the head. Move each node after the segment head to the front of the segment.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA05-L03-VI01",
+    "answer_guidance": "Expected core: List A: 1→4 → Heap: heads 1,2. List B: 2→3 → Heap: heads 1,2. Heap: heads 1,2 → Pop 1, push 4 → Pop 2, push 3 → Pop 3 → Pop 4 → Output 1→2→3→4. Explain why the failure matters using A heap provides the smallest current head among k sorted streams. After extracting it, advance only that stream. Use the lesson exercise to devise a boundary check: Merge k sorted lists of integers into a new list.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA05-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: List A: 1→4 → Heap: heads 1,2. List B: 2→3 → Heap: heads 1,2. Heap: heads 1,2 → Pop 1, push 4 → Pop 2, push 3 → Pop 3 → Pop 4 → Output 1→2→3→4. Relevant concept: A heap provides the smallest current head among k sorted streams. After extracting it, advance only that stream.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA05-L04-VI01",
+    "answer_guidance": "Expected core: Insert a,b: MRU b → a LRU → Read a: MRU a → b LRU → Insert c: MRU c → a → b → Evict b → Cache c,a. Hash map → Direct lookup of doubly-linked nodes. Explain why the failure matters using Recency ordering and key lookup are independent responsibilities. An ordered map can model LRU with fast lookup and move-to-end. Use the lesson exercise to devise a boundary check: Implement get/put LRU using OrderedDict; compare DLL+map in notes.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA05-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Insert a,b: MRU b → a LRU → Read a: MRU a → b LRU → Insert c: MRU c → a → b → Evict b → Cache c,a. Hash map → Direct lookup of doubly-linked nodes. Relevant concept: Recency ordering and key lookup are independent responsibilities. An ordered map can model LRU with fast lookup and move-to-end.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA06-L01-VI01",
+    "answer_guidance": "Expected core: 1 → 2. 2 → null children. height(2)=1; height(1)=1+max(1,0)=2.. Explain why the failure matters using Tree DFS defines what a node returns to its parent. Depth is one plus maximum child depth; empty has depth zero. Use the lesson exercise to devise a boundary check: Compute tree depth using recursion.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA06-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: 1 → 2. 2 → null children. height(2)=1; height(1)=1+max(1,0)=2.. Relevant concept: Tree DFS defines what a node returns to its parent. Depth is one plus maximum child depth; empty has depth zero.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA06-L02-VI01",
+    "answer_guidance": "Expected core: 1 → 2. 1 → 3. Queue [1] → output [1], queue [2,3] → output [2,3].. Explain why the failure matters using Snapshot the queue length before processing a level; appended children belong to the next level. Use the lesson exercise to devise a boundary check: Return grouped level-order traversal.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA06-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: 1 → 2. 1 → 3. Queue [1] → output [1], queue [2,3] → output [2,3].. Relevant concept: Snapshot the queue length before processing a level; appended children belong to the next level.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA06-L02-VS-TREE-BFS",
+    "answer_guidance": "Level 0: [1]: Next queue [2,3] → Level 1: [2,3]: Next queue [4,5,6,7] → Level 2: [4,5,6,7]: Next queue [8,9,10,11,12,13,14,15] → Level 3: [8,9,10,11,12,13,14,15]: Next queue []",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA06-L03-VI01",
+    "answer_guidance": "Expected core: 1 → 2. Target 3: remaining 2 at node 1, remaining 0 at leaf 2 → true. Target 1 stops at a nonleaf → false.. Explain why the failure matters using Root-to-leaf paths require a leaf check; pass remaining target downward. A matching internal node alone is not enough. Use the lesson exercise to devise a boundary check: Return whether any root-to-leaf path equals target.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA06-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: 1 → 2. Target 3: remaining 2 at node 1, remaining 0 at leaf 2 → true. Target 1 stops at a nonleaf → false.. Relevant concept: Root-to-leaf paths require a leaf check; pass remaining target downward. A matching internal node alone is not enough.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA06-L04-VI01",
+    "answer_guidance": "Expected core: 2 → 1. 2 → 3. Preorder [2,1,3] identifies root 2; inorder [1,2,3] splits left [1] and right [3].. Explain why the failure matters using For distinct node values, preorder identifies the root and an inorder position splits the subtree. Index bounds avoid slicing. Use the lesson exercise to devise a boundary check: Reconstruct a tree from consistent unique traversals.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA06-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: 2 → 1. 2 → 3. Preorder [2,1,3] identifies root 2; inorder [1,2,3] splits left [1] and right [3].. Relevant concept: For distinct node values, preorder identifies the root and an inorder position splits the subtree. Index bounds avoid slicing.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA06-L05-VI01",
+    "answer_guidance": "Expected core: 5 → 3. 3 → 6 (invalid). 6 lies in the left subtree of 5; it violates the inherited upper bound 5.. Explain why the failure matters using BST validity is global: each node must satisfy every ancestral lower and upper bound, not only its immediate parent. Use the lesson exercise to devise a boundary check: Validate a strict binary search tree.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA06-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: 5 → 3. 3 → 6 (invalid). 6 lies in the left subtree of 5; it violates the inherited upper bound 5.. Relevant concept: BST validity is global: each node must satisfy every ancestral lower and upper bound, not only its immediate parent.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA06-L06-VI01",
+    "answer_guidance": "Expected core: 3 (good) → 1 (not good). 3 (good) → 4 (good). Root path maximum starts at 3; count 2 good nodes.. Explain why the failure matters using A top-down DFS carries the maximum value on the root-to-node path. A node is good if its value is at least that maximum. Use the lesson exercise to devise a boundary check: Count good nodes in a tree.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA06-L06-VQ01",
+    "answer_guidance": "Use the actual diagram: 3 (good) → 1 (not good). 3 (good) → 4 (good). Root path maximum starts at 3; count 2 good nodes.. Relevant concept: A top-down DFS carries the maximum value on the root-to-node path. A node is good if its value is at least that maximum.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA06-L07-VI01",
+    "answer_guidance": "Expected core: 3 → 4. 3 → 5. At root: take=3+0+0; skip=max(4,0)+max(5,0)=9; optimum 9.. Explain why the failure matters using Tree DP returns mutually exclusive states. If a node is selected, its children must be skipped; otherwise choose the better state for each child. Use the lesson exercise to devise a boundary check: Maximum independent-set weight on a binary tree, permitting empty selection.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA06-L07-VQ01",
+    "answer_guidance": "Use the actual diagram: 3 → 4. 3 → 5. At root: take=3+0+0; skip=max(4,0)+max(5,0)=9; optimum 9.. Relevant concept: Tree DP returns mutually exclusive states. If a node is selected, its children must be skipped; otherwise choose the better state for each child.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA07-L01-VI01",
+    "answer_guidance": "Expected core: root → c →  a → t (terminal). Search 'ca' is false; startsWith('ca') is true. End-of-word flag only at t.. Explain why the failure matters using A trie shares prefix paths and records terminal markers separately from child maps. Use the lesson exercise to devise a boundary check: Implement insert, exact search and prefix search.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA07-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: root → c →  a → t (terminal). Search 'ca' is false; startsWith('ca') is true. End-of-word flag only at t.. Relevant concept: A trie shares prefix paths and records terminal markers separately from child maps.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA07-L02-VI01",
+    "answer_guidance": "Expected core: Two heaps for streaming median: Insert,Lower max-heap,Upper min-heap,Median;3,[3],[],3;1,[1],[3],2;2,[2;1],[3],2. Keep sizes within 1, all lower values ≤ upper values.. Explain why the failure matters using Two heaps partition a stream into lower and upper halves, with sizes differing by at most one and ordered boundary values. Use the lesson exercise to devise a boundary check: Maintain online median for nonempty integer stream.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA07-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Two heaps for streaming median: Insert,Lower max-heap,Upper min-heap,Median;3,[3],[],3;1,[1],[3],2;2,[2;1],[3],2. Keep sizes within 1, all lower values ≤ upper values.. Relevant concept: Two heaps partition a stream into lower and upper halves, with sizes differing by at most one and ordered boundary values.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA08-L01-VI01",
+    "answer_guidance": "Expected core: 4-connected islands: 1,0;0,1. Diagonal land cells are not adjacent in 4-direction connectivity; two components.. Explain why the failure matters using A flood fill marks each grid cell when discovered. Restart only from an unvisited land cell to count components. Use the lesson exercise to devise a boundary check: Count 4-connected islands without mutating the grid.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA08-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: 4-connected islands: 1,0;0,1. Diagonal land cells are not adjacent in 4-direction connectivity; two components.. Relevant concept: A flood fill marks each grid cell when discovered. Restart only from an unvisited land cell to count components.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA08-L02-VI01",
+    "answer_guidance": "Expected core: Multi-source BFS on a chain: 0,1,2,3,4;0,1,2,1,0. Initialize sources 0 and 4 at distance 0. Expand level by level; first visit fixes minimum distance.. Explain why the failure matters using Multi-source BFS seeds all sources at distance zero and expands layer by layer. First discovery is shortest in an unweighted graph. Use the lesson exercise to devise a boundary check: Compute distance from nearest source in an adjacency list.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA08-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Multi-source BFS on a chain: 0,1,2,3,4;0,1,2,1,0. Initialize sources 0 and 4 at distance 0. Expand level by level; first visit fixes minimum distance.. Relevant concept: Multi-source BFS seeds all sources at distance zero and expands layer by layer. First discovery is shortest in an unweighted graph.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA08-L03-VI01",
+    "answer_guidance": "Expected core: Parents [0,1,2] → union(0,1) → Parents [0,0,2] → union(1,2) → Parents [0,0,0] → find(0)=find(2). Explain why the failure matters using Disjoint sets store parent forests. Path compression flattens search paths; union by size limits height. Use the lesson exercise to devise a boundary check: Implement DSU with count of connected components.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA08-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Parents [0,1,2] → union(0,1) → Parents [0,0,2] → union(1,2) → Parents [0,0,0] → find(0)=find(2). Relevant concept: Disjoint sets store parent forests. Path compression flattens search paths; union by size limits height.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA08-L04-VI01",
+    "answer_guidance": "Expected core: 0 → 1 → 2. Kahn queue: [0] → Remove 0, indegree(1)=0 → Remove 1, indegree(2)=0 → Remove 2. Cycle 0↔1 → No zero-indegree node: reject. Explain why the failure matters using Kahn's algorithm starts with zero indegree vertices and removes outgoing edges. Remaining vertices after the queue empties imply a cycle. Use the lesson exercise to devise a boundary check: Return a topological order or None if cyclic.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA08-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: 0 → 1 → 2. Kahn queue: [0] → Remove 0, indegree(1)=0 → Remove 1, indegree(2)=0 → Remove 2. Cycle 0↔1 → No zero-indegree node: reject. Relevant concept: Kahn's algorithm starts with zero indegree vertices and removes outgoing edges. Remaining vertices after the queue empties imply a cycle.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA08-L05-VI01",
+    "answer_guidance": "Expected core: 0 → 1:5. 0 → 2:1. 2 → 1:1. Pop 0, tentative d(1)=5,d(2)=1; pop 2 and improve d(1)=2; pop 1.. Explain why the failure matters using Dijkstra settles the smallest tentative distance when weights are nonnegative. Lazy heap entries with stale distances are ignored. Use the lesson exercise to devise a boundary check: Compute shortest distances, leaving unreachable nodes infinite.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA08-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: 0 → 1:5. 0 → 2:1. 2 → 1:1. Pop 0, tentative d(1)=5,d(2)=1; pop 2 and improve d(1)=2; pop 1.. Relevant concept: Dijkstra settles the smallest tentative distance when weights are nonnegative. Lazy heap entries with stale distances are ignored.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA08-L05-VS-DIJKSTRA",
+    "answer_guidance": "Finalize A: Distances A=0, B=9, C=1 → Finalize C: Distances A=0, B=3, C=1 → Finalize B: Distances A=0, B=3, C=1",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA08-L06-VI01",
+    "answer_guidance": "Expected core: 0 → 1. 1 → 2. 2 → 0. 2 → 3:bridge. Removing 2–3 disconnects node 3; triangle edges have alternative routes.. Explain why the failure matters using DFS discovery time and low-link track whether a descendant can reach an ancestor without the parent edge. A tree edge is a bridge if low[child] > tin[parent]. Use the lesson exercise to devise a boundary check: Find bridges in an undirected simple graph.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA08-L06-VQ01",
+    "answer_guidance": "Use the actual diagram: 0 → 1. 1 → 2. 2 → 0. 2 → 3:bridge. Removing 2–3 disconnects node 3; triangle edges have alternative routes.. Relevant concept: DFS discovery time and low-link track whether a descendant can reach an ancestor without the parent edge. A tree edge is a bridge if low[child] > tin[parent].",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA08-L07-VI01",
+    "answer_guidance": "Expected core: Grid search with obstacle budget: S,1,G;0,0,0. State=(row,col,remaining eliminations). With k=1 the top route takes 2 moves; without it, detour takes 4.. Explain why the failure matters using A grid search may need state beyond coordinates. For obstacle elimination, remaining budget is part of the vertex. Use the lesson exercise to devise a boundary check: Find shortest 4-neighbor path allowing k blocked-cell entries, with open endpoints.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA08-L07-VQ01",
+    "answer_guidance": "Use the actual diagram: Grid search with obstacle budget: S,1,G;0,0,0. State=(row,col,remaining eliminations). With k=1 the top route takes 2 moves; without it, detour takes 4.. Relevant concept: A grid search may need state beyond coordinates. For obstacle elimination, remaining budget is part of the vertex.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA09-L01-VI01",
+    "answer_guidance": "Expected core: [] → skip 1 → skip 2: []. skip 1 → take 2: [2]. [] → take 1 → skip 2: [1]. take 1 → take 2: [1§2]. Every element has two choices; record each leaf, then undo choices.. Explain why the failure matters using Each subset branches on inclusion or exclusion; copying the current path at a leaf isolates output from later mutations. Use the lesson exercise to devise a boundary check: Enumerate subsets of distinct items.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA09-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: [] → skip 1 → skip 2: []. skip 1 → take 2: [2]. [] → take 1 → skip 2: [1]. take 1 → take 2: [1§2]. Every element has two choices; record each leaf, then undo choices.. Relevant concept: Each subset branches on inclusion or exclusion; copying the current path at a leaf isolates output from later mutations.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA09-L01-VS-SUBSET-BACKTRACKING",
+    "answer_guidance": "Leaf 1: Subset [1,2,3,4,5] → Leaf 2: Subset [1,2,3,4] → Leaf 3: Subset [1,2,3,5] → Leaf 4: Subset [1,2,3] → Leaf 5: Subset [1,2,4,5] → Leaf 6: Subset [1,2,4] → Leaf 7: Subset [1,2,5] → Leaf 8: Subset [1,2] → Leaf 9: Subset [1,3,4,5] → Leaf 10: Subset [1,3,4] → Leaf 11: Subset [1,3,5] → Leaf 12: Subset [1,3] → Leaf 13: Subset [1,4,5] → Leaf 14: Subset [1,4] → Leaf 15: Subset [1,5] → Leaf 16: Subset [1] → Leaf 17: Subset [2,3,4,5] → Leaf 18: Subset [2,3,4] → Leaf 19: Subset [2,3,5] → Leaf 20: Subset [2,3] → Leaf 21: Subset [2,4,5] → Leaf 22: Subset [2,4] → Leaf 23: Subset [2,5] → Leaf 24: Subset [2] → Leaf 25: Subset [3,4,5] → Leaf 26: Subset [3,4] → Leaf 27: Subset [3,5] → Leaf 28: Subset [3] → Leaf 29: Subset [4,5] → Leaf 30: Subset [4] → Leaf 31: Subset [5] → Leaf 32: Subset []",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA09-L02-VI01",
+    "answer_guidance": "Expected core: [] → 1 → 1,2 → 1,2,3. 1 → 1,3 → 1,3,2. [] → 2 → 2,1 → 2,1,3. 2 → 2,3 → 2,3,1. [] → 3 → 3,1 → 3,1,2. 3 → 3,2 → 3,2,1. Choose unused element, recurse, then unmark; six leaves for three distinct values.. Explain why the failure matters using Permutations choose an unused index each level. Backtracking restores both path and used status. Use the lesson exercise to devise a boundary check: Generate all permutations of distinct integers.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA09-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: [] → 1 → 1,2 → 1,2,3. 1 → 1,3 → 1,3,2. [] → 2 → 2,1 → 2,1,3. 2 → 2,3 → 2,3,1. [] → 3 → 3,1 → 3,1,2. 3 → 3,2 → 3,2,1. Choose unused element, recurse, then unmark; six leaves for three distinct values.. Relevant concept: Permutations choose an unused index each level. Backtracking restores both path and used status.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA09-L03-VI01",
+    "answer_guidance": "Expected core: Word search: ABD: A,B;C,D. A(0,0) → B(0,1) → D(1,1); mark visited along path and undo on return.. Explain why the failure matters using Board search marks cells on the current path, not globally. Undo the mark on return so other starts remain possible. Use the lesson exercise to devise a boundary check: Test whether a word exists along 4-neighbor cells without reuse.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA09-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Word search: ABD: A,B;C,D. A(0,0) → B(0,1) → D(1,1); mark visited along path and undo on return.. Relevant concept: Board search marks cells on the current path, not globally. Undo the mark on return so other starts remain possible.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA09-L04-VI01",
+    "answer_guidance": "Expected core: aab → a / ab → a / a / b. aab → aa / b. Only recurse on palindromic prefixes; two valid partitions.. Explain why the failure matters using Partitioning considers every next cut; palindrome checks prune invalid pieces before recursion. Use the lesson exercise to devise a boundary check: Enumerate palindrome partitions.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA09-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: aab → a / ab → a / a / b. aab → aa / b. Only recurse on palindromic prefixes; two valid partitions.. Relevant concept: Partitioning considers every next cut; palindrome checks prune invalid pieces before recursion.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA10-L01-VI01",
+    "answer_guidance": "Expected core: House robber linear DP: Value,2,7,9,3,1;Best prefix,2,7,11,11,12. dp[i]=max(dp[i−1],dp[i−2]+value[i]); cannot select neighboring houses.. Explain why the failure matters using Linear DP summarizes the best solution up to a position. Nonadjacent choices compare skipping current versus taking current plus best two positions back. Use the lesson exercise to devise a boundary check: Maximum sum of nonadjacent values, allowing empty selection.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA10-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: House robber linear DP: Value,2,7,9,3,1;Best prefix,2,7,11,11,12. dp[i]=max(dp[i−1],dp[i−2]+value[i]); cannot select neighboring houses.. Relevant concept: Linear DP summarizes the best solution up to a position. Nonadjacent choices compare skipping current versus taking current plus best two positions back.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA10-L02-VI01",
+    "answer_guidance": "Expected core: LIS ending at each position: Value,3,1,2,4;dp ending here,1,1,2,3. dp[i]=1+max(dp[j]) over j<i and a[j]<a[i]; max=3.. Explain why the failure matters using Subsequence DP asks which earlier indices can precede the current item; the best predecessor determines dp[i]. Use the lesson exercise to devise a boundary check: Implement quadratic LIS for comparison with Day 13.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA10-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: LIS ending at each position: Value,3,1,2,4;dp ending here,1,1,2,3. dp[i]=1+max(dp[j]) over j<i and a[j]<a[i]; max=3.. Relevant concept: Subsequence DP asks which earlier indices can precede the current item; the best predecessor determines dp[i].",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA10-L03-VI01",
+    "answer_guidance": "Expected core: 0/1 knapsack DP, capacity 4: Item / capacity,0,1,2,3,4;None,0,0,0,0,0;w2 v3,0,0,3,3,3;w3 v4,0,0,3,4,4. Choose skip or take from previous row; best 4. In 1D update capacities backward.. Explain why the failure matters using 0/1 knapsack uses each item at most once. Descending capacity order prevents reusing a newly updated state in the same iteration. Use the lesson exercise to devise a boundary check: Return best total value within integer capacity.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA10-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: 0/1 knapsack DP, capacity 4: Item / capacity,0,1,2,3,4;None,0,0,0,0,0;w2 v3,0,0,3,3,3;w3 v4,0,0,3,4,4. Choose skip or take from previous row; best 4. In 1D update capacities backward.. Relevant concept: 0/1 knapsack uses each item at most once. Descending capacity order prevents reusing a newly updated state in the same iteration.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA10-L03-VS-KNAPSACK",
+    "answer_guidance": "Base row: dp=[0,0,0,0,0,0,0,0,0,0,0] → Item weight 2, value 3: dp=[0,0,3,3,3,3,3,3,3,3,3]; optimum 3 → Item weight 3, value 4: dp=[0,0,3,4,4,7,7,7,7,7,7]; optimum 7 → Item weight 4, value 8: dp=[0,0,3,4,8,8,11,12,12,15,15]; optimum 15",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA10-L04-VI01",
+    "answer_guidance": "Expected core: Edit distance: cat → cut: ,∅,c,u,t;∅,0,1,2,3;c,1,0,1,2;a,2,1,1,2;t,3,2,2,1. Minimum of insert, delete, substitute; matching letters use diagonal unchanged. Distance 1.. Explain why the failure matters using Edit distance uses prefixes as states. Each cell compares insertion, deletion, substitution or a free match. Use the lesson exercise to devise a boundary check: Compute Levenshtein distance.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA10-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Edit distance: cat → cut: ,∅,c,u,t;∅,0,1,2,3;c,1,0,1,2;a,2,1,1,2;t,3,2,2,1. Minimum of insert, delete, substitute; matching letters use diagonal unchanged. Distance 1.. Relevant concept: Edit distance uses prefixes as states. Each cell compares insertion, deletion, substitution or a free match.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA10-L05-VI01",
+    "answer_guidance": "Expected core: Grid path DP (top-right blocked): 1,X;1,1. dp[r,c]=dp[r−1,c]+dp[r,c−1], blocked cell=0. One path reaches bottom-right.. Explain why the failure matters using Grid path DP adds paths from top and left, resetting blocked cells to zero. One row is enough because previous row values persist. Use the lesson exercise to devise a boundary check: Count down/right paths in grid with obstacles.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA10-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: Grid path DP (top-right blocked): 1,X;1,1. dp[r,c]=dp[r−1,c]+dp[r,c−1], blocked cell=0. One path reaches bottom-right.. Relevant concept: Grid path DP adds paths from top and left, resetting blocked cells to zero. One row is enough because previous row values persist.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA11-L01-VI01",
+    "answer_guidance": "Expected core: Pad balloons: 1,3,1,5,8,1 → Choose last balloon in each interval → Combine left + right + boundary product → Max over last choices → dp(whole interval)=167. Explain why the failure matters using Interval DP chooses a final action whose neighbors are known after the interior is solved. In burst balloons, the last balloon splits independent intervals. Use the lesson exercise to devise a boundary check: Maximize burst-balloon score for nonnegative values.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA11-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Pad balloons: 1,3,1,5,8,1 → Choose last balloon in each interval → Combine left + right + boundary product → Max over last choices → dp(whole interval)=167. Relevant concept: Interval DP chooses a final action whose neighbors are known after the interior is solved. In burst balloons, the last balloon splits independent intervals.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA11-L02-VI01",
+    "answer_guidance": "Expected core: Stock DP with fee=2: Price,1,3,2,8,4,9;Cash,0,0,0,5,5,8;Hold,−1,−1,−1,−1,1,1. cash=max(old cash, old hold+price−fee); hold=max(old hold,old cash−price).. Explain why the failure matters using Stock DP describes held and cash states, with transitions using the previous day's values. Fees apply only to a sale in this convention. Use the lesson exercise to devise a boundary check: Maximize unlimited-transaction profit with fee and no overlapping holdings.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA11-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Stock DP with fee=2: Price,1,3,2,8,4,9;Cash,0,0,0,5,5,8;Hold,−1,−1,−1,−1,1,1. cash=max(old cash, old hold+price−fee); hold=max(old hold,old cash−price).. Relevant concept: Stock DP describes held and cash states, with transitions using the previous day's values. Fees apply only to a sale in this convention.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA11-L03-VI01",
+    "answer_guidance": "Expected core: n=3 → Root 1: 1×2=2. n=3 → Root 2: 1×1=1. n=3 → Root 3: 2×1=2. C₀=1; sum C_left × C_right = 5 shapes.. Explain why the failure matters using Catalan counting multiplies independent left and right subtree choices for each root then sums over roots. Use the lesson exercise to devise a boundary check: Count structurally distinct BSTs on n ordered keys.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA11-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: n=3 → Root 1: 1×2=2. n=3 → Root 2: 1×1=1. n=3 → Root 3: 2×1=2. C₀=1; sum C_left × C_right = 5 shapes.. Relevant concept: Catalan counting multiplies independent left and right subtree choices for each root then sums over roots.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA11-L04-VI01",
+    "answer_guidance": "Expected core: Wildcard DP: abef vs a*f: ,∅,a,*,f;∅,T,F,F,F;a,F,T,T,F;b,F,F,T,F;e,F,F,T,F;f,F,F,T,T. '*' matches empty (left) or consumes one character (above); '?' matches exactly one.. Explain why the failure matters using Glob wildcard DP distinguishes ? (one character) and * (zero or more arbitrary characters). Regex star has different semantics. Use the lesson exercise to devise a boundary check: Implement full-string glob matching for literals, ? and *.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA11-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Wildcard DP: abef vs a*f: ,∅,a,*,f;∅,T,F,F,F;a,F,T,T,F;b,F,F,T,F;e,F,F,T,F;f,F,F,T,T. '*' matches empty (left) or consumes one character (above); '?' matches exactly one.. Relevant concept: Glob wildcard DP distinguishes ? (one character) and * (zero or more arbitrary characters). Regex star has different semantics.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA11-L05-VI01",
+    "answer_guidance": "Expected core: 0 → 1 → 2. Leaf height 0 edges; at 1, height 1; at 0, path length 2 edges.. Explain why the failure matters using Tree DP combines child heights and records the best diameter crossing any node. Height counts nodes; diameter counts edges. Use the lesson exercise to devise a boundary check: Compute binary-tree diameter in edges.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA11-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: 0 → 1 → 2. Leaf height 0 edges; at 1, height 1; at 0, path length 2 edges.. Relevant concept: Tree DP combines child heights and records the best diameter crossing any node. Height counts nodes; diameter counts edges.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA11-L06-VI01",
+    "answer_guidance": "Expected core: BFS states: (0,001),(1,010),(2,100) → (1,011) or (1,110) → (2,111) or (0,111) → All nodes visited in 2 edges. Explain why the failure matters using A bitmask encodes visited vertices and BFS explores (vertex,mask). All starting vertices can seed distance zero. Use the lesson exercise to devise a boundary check: Find minimum walk length visiting every node in an undirected graph.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA11-L06-VQ01",
+    "answer_guidance": "Use the actual diagram: BFS states: (0,001),(1,010),(2,100) → (1,011) or (1,110) → (2,111) or (0,111) → All nodes visited in 2 edges. Relevant concept: A bitmask encodes visited vertices and BFS explores (vertex,mask). All starting vertices can seed distance zero.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA11-L07-VI01",
+    "answer_guidance": "Expected core: Longest valid parentheses: stack indices: ), (, ), (, ), ). Sentinel −1; unmatched ')' sets new base 0. At index 4, length=4−0=4; last ')' resets base.. Explain why the failure matters using A stack of unmatched opening indices and a sentinel for the last invalid boundary can compute longest valid parentheses. Use the lesson exercise to devise a boundary check: Find longest contiguous valid-parenthesis substring.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA11-L07-VQ01",
+    "answer_guidance": "Use the actual diagram: Longest valid parentheses: stack indices: ), (, ), (, ), ). Sentinel −1; unmatched ')' sets new base 0. At index 4, length=4−0=4; last ')' resets base.. Relevant concept: A stack of unmatched opening indices and a sentinel for the last invalid boundary can compute longest valid parentheses.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA12-L01-VI01",
+    "answer_guidance": "Expected core: Jump game greedy reachability: 3,2,1,0,4. Farthest=3 at indices 0..3; index 4 exceeds farthest → unreachable.. Explain why the failure matters using Greedy reachability maintains farthest reachable index; if next index is beyond it no future index can be reached. Use the lesson exercise to devise a boundary check: Decide if last index is reachable with nonnegative jump limits.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA12-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Jump game greedy reachability: 3,2,1,0,4. Farthest=3 at indices 0..3; index 4 exceeds farthest → unreachable.. Relevant concept: Greedy reachability maintains farthest reachable index; if next index is beyond it no future index can be reached.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA12-L02-VI01",
+    "answer_guidance": "Expected core: Merge overlapping closed intervals (illustrative example).. Explain why the failure matters using Sort intervals by start; merge when next start is at most current end for closed intervals. Use the lesson exercise to devise a boundary check: Merge closed intervals into sorted disjoint intervals.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA12-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Merge overlapping closed intervals (illustrative example).. Relevant concept: Sort intervals by start; merge when next start is at most current end for closed intervals.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA12-L02-VS-INTERVAL-SELECTION",
+    "answer_guidance": "Select [1,3): Selected 1; last end 3 → Select [3,5): Selected 2; last end 5 → Select [5,7): Selected 3; last end 7 → Skip [2,9): Selected 3; last end 7 → Select [7,9): Selected 4; last end 9",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA12-L03-VI01",
+    "answer_guidance": "Expected core: Course scheduling by deadline: Course (duration;deadline),Total before repair,Action;(3;3),3,Keep;(2;4),5,Remove duration 3 → total 2;(1;5),3,Keep. Process by deadline; max-heap removes longest course if infeasible. Two courses remain.. Explain why the failure matters using For maximum number of courses by deadline, process deadlines in order and remove longest duration if total exceeds deadline. Use the lesson exercise to devise a boundary check: Maximize count of courses with durations and deadlines.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA12-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Course scheduling by deadline: Course (duration;deadline),Total before repair,Action;(3;3),3,Keep;(2;4),5,Remove duration 3 → total 2;(1;5),3,Keep. Process by deadline; max-heap removes longest course if infeasible. Two courses remain.. Relevant concept: For maximum number of courses by deadline, process deadlines in order and remove longest duration if total exceeds deadline.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA13-L01-VI01",
+    "answer_guidance": "Expected core: 0 XOR 4 = 4 → 4 XOR 1 = 5 → 5 XOR 4 = 1 → 1 XOR 2 = 3 → 3 XOR 2 = 1. Explain why the failure matters using XOR is associative, commutative and cancels equal pairs. A unique value remains if every other value appears exactly twice. Use the lesson exercise to devise a boundary check: Find one unpaired integer using XOR.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA13-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: 0 XOR 4 = 4 → 4 XOR 1 = 5 → 5 XOR 4 = 1 → 1 XOR 2 = 3 → 3 XOR 2 = 1. Relevant concept: XOR is associative, commutative and cancels equal pairs. A unique value remains if every other value appears exactly twice.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA13-L01-VS-BIT-COUNT",
+    "answer_guidance": "Start: 63 = 111111 → 111111 & 111110: 111110; count=1 → 111110 & 111101: 111100; count=2 → 111100 & 111011: 111000; count=3 → 111000 & 110111: 110000; count=4 → 110000 & 101111: 100000; count=5 → 100000 & 11111: 0; count=6",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "DSA13-L02-VI01",
+    "answer_guidance": "Expected core: Exponent 13 = 1101₂ → Square powers: 3,9,81,6561 → Take set bits: 1,4,8 → 3 × 81 × 6561 → 1594323. Explain why the failure matters using Binary exponentiation squares the base while consuming exponent bits, multiplying the accumulator on set bits. Use the lesson exercise to devise a boundary check: Compute integer power for nonnegative exponent.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA13-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Exponent 13 = 1101₂ → Square powers: 3,9,81,6561 → Take set bits: 1,4,8 → 3 × 81 × 6561 → 1594323. Relevant concept: Binary exponentiation squares the base while consuming exponent bits, multiplying the accumulator on set bits.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA14-L01-VI01",
+    "answer_guidance": "Expected core: Cyclic placement: first missing positive: 3,4,−1,1;−1,4,3,1;−1,1,3,4;1,−1,3,4. Place v in index v−1 when 1≤v≤n; first mismatch at index 1 → answer 2.. Explain why the failure matters using Cyclic placement maps each positive value v in 1..n to index v-1. Each successful swap permanently places at least one value. Use the lesson exercise to devise a boundary check: Find first missing positive integer, mutating input.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA14-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Cyclic placement: first missing positive: 3,4,−1,1;−1,4,3,1;−1,1,3,4;1,−1,3,4. Place v in index v−1 when 1≤v≤n; first mismatch at index 1 → answer 2.. Relevant concept: Cyclic placement maps each positive value v in 1..n to index v-1. Each successful swap permanently places at least one value.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA14-L02-VI01",
+    "answer_guidance": "Expected core: Weighted interval scheduling: Job (start;end;profit),Compatible best,dp best;(1;3;5),0,5;(2;5;7),0,7;(3;6;8),5,13. Sort by end, binary-search last compatible job; max(skip, profit+previous best).. Explain why the failure matters using Weighted interval scheduling sorts by finish time; binary search finds the count of compatible earlier jobs; DP chooses take or skip. Use the lesson exercise to devise a boundary check: Maximize profit from nonoverlapping positive-duration jobs.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA14-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Weighted interval scheduling: Job (start;end;profit),Compatible best,dp best;(1;3;5),0,5;(2;5;7),0,7;(3;6;8),5,13. Sort by end, binary-search last compatible job; max(skip, profit+previous best).. Relevant concept: Weighted interval scheduling sorts by finish time; binary search finds the count of compatible earlier jobs; DP chooses take or skip.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "DSA14-L03-VI01",
+    "answer_guidance": "Expected core: [4,4,3,3,2] → Counts: 4→2, 3→2, 2→1 → Rank by frequency then smaller value → Top 1 = 3. Counts: 4→2, 3→2, 2→1 → Size-k heap or buckets. Explain why the failure matters using Top-k frequency combines counting with a size-k heap or bucket grouping; ties need a declared rule. Use the lesson exercise to devise a boundary check: Return k most frequent integers ordered by descending frequency then ascending value.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "DSA14-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: [4,4,3,3,2] → Counts: 4→2, 3→2, 2→1 → Rank by frequency then smaller value → Top 1 = 3. Counts: 4→2, 3→2, 2→1 → Size-k heap or buckets. Relevant concept: Top-k frequency combines counting with a size-k heap or bucket grouping; ties need a declared rule.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  }
+]

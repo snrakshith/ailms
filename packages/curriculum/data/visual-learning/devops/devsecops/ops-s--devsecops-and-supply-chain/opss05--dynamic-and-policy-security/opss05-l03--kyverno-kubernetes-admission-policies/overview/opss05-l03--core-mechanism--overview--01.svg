@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 610" width="1080" height="610" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Kyverno Kubernetes admission policies</title><desc id="lesson-description">Pod admission request → Kyverno validate rule. Kyverno validate rule → runAsNonRoot missing: reject. Kyverno validate rule → Compliant: admit. Policy exceptions → Scoped and time-limited. Worked example: A policy rejects Pods without runAsNonRoot in a controlled namespace.. Caution: A broad cluster-wide enforce rollout can break system workloads; scope and test before enforcement.</desc><rect x="0" y="0" width="1080" height="610" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSS05-L03  /  DevSecOps &amp; supply chain</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Kyverno Kubernetes admission policies</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="125.26" y="0" width="829.47" height="297.47"
+ viewBox="0.00 0.00 518.42 185.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 172.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M207,-123.97C207,-118.06 207,-111.33 207,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="209.28,-104.78 207,-98.28 204.73,-104.78 209.28,-104.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M179.18,-61.97C167.8,-55 154.53,-46.88 142.62,-39.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="143.62,-37.53 136.89,-36.08 141.25,-41.41 143.62,-37.53"/>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M235.1,-61.97C246.6,-55 260,-46.88 272.04,-39.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="273.45,-41.39 277.83,-36.08 271.09,-37.5 273.45,-41.39"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M400,-123.97C400,-118.06 400,-111.33 400,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="402.28,-104.78 400,-98.28 397.73,-104.78 402.28,-104.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M281.5,-160C281.5,-160 132.5,-160 132.5,-160 126.5,-160 120.5,-154 120.5,-148 120.5,-148 120.5,-136 120.5,-136 120.5,-130 126.5,-124 132.5,-124 132.5,-124 281.5,-124 281.5,-124 287.5,-124 293.5,-130 293.5,-136 293.5,-136 293.5,-148 293.5,-148 293.5,-154 287.5,-160 281.5,-160"/>
+<text text-anchor="middle" x="207" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Pod admission request</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M276.5,-98C276.5,-98 137.5,-98 137.5,-98 131.5,-98 125.5,-92 125.5,-86 125.5,-86 125.5,-74 125.5,-74 125.5,-68 131.5,-62 137.5,-62 137.5,-62 276.5,-62 276.5,-62 282.5,-62 288.5,-68 288.5,-74 288.5,-74 288.5,-86 288.5,-86 288.5,-92 282.5,-98 276.5,-98"/>
+<text text-anchor="middle" x="207" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Kyverno validate rule</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M206,-36C206,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 206,0 206,0 212,0 218,-6 218,-12 218,-12 218,-24 218,-24 218,-30 212,-36 206,-36"/>
+<text text-anchor="middle" x="109" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">runAsNonRoot missing: reject</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M362.5,-36C362.5,-36 249.5,-36 249.5,-36 243.5,-36 237.5,-30 237.5,-24 237.5,-24 237.5,-12 237.5,-12 237.5,-6 243.5,0 249.5,0 249.5,0 362.5,0 362.5,0 368.5,0 374.5,-6 374.5,-12 374.5,-12 374.5,-24 374.5,-24 374.5,-30 368.5,-36 362.5,-36"/>
+<text text-anchor="middle" x="306" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Compliant: admit</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M456.5,-160C456.5,-160 343.5,-160 343.5,-160 337.5,-160 331.5,-154 331.5,-148 331.5,-148 331.5,-136 331.5,-136 331.5,-130 337.5,-124 343.5,-124 343.5,-124 456.5,-124 456.5,-124 462.5,-124 468.5,-130 468.5,-136 468.5,-136 468.5,-148 468.5,-148 468.5,-154 462.5,-160 456.5,-160"/>
+<text text-anchor="middle" x="400" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Policy exceptions</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M480.5,-98C480.5,-98 319.5,-98 319.5,-98 313.5,-98 307.5,-92 307.5,-86 307.5,-86 307.5,-74 307.5,-74 307.5,-68 313.5,-62 319.5,-62 319.5,-62 480.5,-62 480.5,-62 486.5,-62 492.5,-68 492.5,-74 492.5,-74 492.5,-86 492.5,-86 492.5,-92 486.5,-98 480.5,-98"/>
+<text text-anchor="middle" x="400" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Scoped and time&#45;limited</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="436.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="464.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="488.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A policy rejects Pods without runAsNonRoot in a controlled namespace.</text><text x="68" y="521.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="545.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A broad cluster-wide enforce rollout can break system workloads; scope and test before enforcement.</text></svg>

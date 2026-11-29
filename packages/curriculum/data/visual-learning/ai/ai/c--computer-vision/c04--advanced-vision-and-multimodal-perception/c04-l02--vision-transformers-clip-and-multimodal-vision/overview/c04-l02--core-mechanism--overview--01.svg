@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 808" width="1080" height="808" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Vision transformers, CLIP and multimodal vision</title><desc id="lesson-description">Image → Image encoder → Image vector → Cosine similarity → Choose prompt. Class text prompts → Text encoder → Text vectors → Cosine similarity. Worked example: Compare class text prompts for a small image set and measure prompt sensitivity.. Caution: Assuming zero-shot scores are calibrated or ignoring training-data bias.</desc><rect x="0" y="0" width="1080" height="808" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">C04-L02  /  Computer Vision</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Vision transformers, CLIP and multimodal vision</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="304.86" y="0" width="470.27" height="495.87"
+ viewBox="0.00 0.00 293.92 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M61,-247.97C61,-242.06 61,-235.33 61,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="63.28,-228.78 61,-222.28 58.73,-228.78 63.28,-228.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M62.14,-185.97C62.53,-180.06 62.98,-173.33 63.4,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="65.69,-166.92 63.85,-160.28 61.15,-166.62 65.69,-166.92"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M82.6,-123.97C89.35,-117.44 97.15,-109.89 104.31,-102.96"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="106.05,-104.44 109.14,-98.28 102.89,-101.17 106.05,-104.44"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M127,-61.97C127,-56.06 127,-49.33 127,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="129.28,-42.78 127,-36.28 124.73,-42.78 129.28,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M195,-247.97C195,-242.06 195,-235.33 195,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="197.28,-228.78 195,-222.28 192.73,-228.78 197.28,-228.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M194.15,-185.97C193.85,-180.06 193.52,-173.33 193.2,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="195.46,-166.66 192.86,-160.28 190.92,-166.89 195.46,-166.66"/>
+</g>
+<!-- n7&#45;&gt;n3 -->
+<g id="edge7" class="edge">
+<title>n7&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M173.55,-123.97C166.47,-117.44 158.3,-109.89 150.79,-102.96"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="152.04,-101.02 145.72,-98.28 148.96,-104.36 152.04,-101.02"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M81,-284C81,-284 41,-284 41,-284 35,-284 29,-278 29,-272 29,-272 29,-260 29,-260 29,-254 35,-248 41,-248 41,-248 81,-248 81,-248 87,-248 93,-254 93,-260 93,-260 93,-272 93,-272 93,-278 87,-284 81,-284"/>
+<text text-anchor="middle" x="61" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Image</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M110,-222C110,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 110,-186 110,-186 116,-186 122,-192 122,-198 122,-198 122,-210 122,-210 122,-216 116,-222 110,-222"/>
+<text text-anchor="middle" x="61" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Image encoder</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M108,-160C108,-160 22,-160 22,-160 16,-160 10,-154 10,-148 10,-148 10,-136 10,-136 10,-130 16,-124 22,-124 22,-124 108,-124 108,-124 114,-124 120,-130 120,-136 120,-136 120,-148 120,-148 120,-154 114,-160 108,-160"/>
+<text text-anchor="middle" x="65" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Image vector</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M181,-98C181,-98 73,-98 73,-98 67,-98 61,-92 61,-86 61,-86 61,-74 61,-74 61,-68 67,-62 73,-62 73,-62 181,-62 181,-62 187,-62 193,-68 193,-74 193,-74 193,-86 193,-86 193,-92 187,-98 181,-98"/>
+<text text-anchor="middle" x="127" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Cosine similarity</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M177,-36C177,-36 77,-36 77,-36 71,-36 65,-30 65,-24 65,-24 65,-12 65,-12 65,-6 71,0 77,0 77,0 177,0 177,0 183,0 189,-6 189,-12 189,-12 189,-24 189,-24 189,-30 183,-36 177,-36"/>
+<text text-anchor="middle" x="127" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Choose prompt</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M256,-284C256,-284 134,-284 134,-284 128,-284 122,-278 122,-272 122,-272 122,-260 122,-260 122,-254 128,-248 134,-248 134,-248 256,-248 256,-248 262,-248 268,-254 268,-260 268,-260 268,-272 268,-272 268,-278 262,-284 256,-284"/>
+<text text-anchor="middle" x="195" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Class text prompts</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M236.5,-222C236.5,-222 153.5,-222 153.5,-222 147.5,-222 141.5,-216 141.5,-210 141.5,-210 141.5,-198 141.5,-198 141.5,-192 147.5,-186 153.5,-186 153.5,-186 236.5,-186 236.5,-186 242.5,-186 248.5,-192 248.5,-198 248.5,-198 248.5,-210 248.5,-210 248.5,-216 242.5,-222 236.5,-222"/>
+<text text-anchor="middle" x="195" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Text encoder</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M231,-160C231,-160 153,-160 153,-160 147,-160 141,-154 141,-148 141,-148 141,-136 141,-136 141,-130 147,-124 153,-124 153,-124 231,-124 231,-124 237,-124 243,-130 243,-136 243,-136 243,-148 243,-148 243,-154 237,-160 231,-160"/>
+<text text-anchor="middle" x="192" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Text vectors</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compare class text prompts for a small image set and measure prompt sensitivity.</text><text x="68" y="719.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="743.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Assuming zero-shot scores are calibrated or ignoring training-data bias.</text></svg>

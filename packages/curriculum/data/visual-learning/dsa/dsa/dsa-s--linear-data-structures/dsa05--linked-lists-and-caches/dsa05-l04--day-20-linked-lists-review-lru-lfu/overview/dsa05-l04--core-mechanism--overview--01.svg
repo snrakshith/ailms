@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 20 — Linked Lists: Review + LRU/LFU</title><desc id="lesson-description">Insert a,b: MRU b → a LRU → Read a: MRU a → b LRU → Insert c: MRU c → a → b → Evict b → Cache c,a. Hash map → Direct lookup of doubly-linked nodes. Worked example: Capacity 2: insert a,b, read a, insert c; b is evicted.. Caution: Updates also count as accesses; handle capacity zero.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA05-L04  /  Linear data structures</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 20 — Linked Lists: Review + LRU/LFU</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="229.66" y="0" width="620.67" height="505.47"
+ viewBox="0.00 0.00 387.92 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-253.78C98.5,-246.98 98.5,-239.04 98.5,-231.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-231.69 98.5,-225.19 96.23,-231.69 100.78,-231.69"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-188.78C98.5,-181.98 98.5,-174.04 98.5,-166.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-166.69 98.5,-160.19 96.23,-166.69 100.78,-166.69"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-123.97C98.5,-118.06 98.5,-111.33 98.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-104.78 98.5,-98.28 96.23,-104.78 100.78,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M98.5,-61.97C98.5,-56.06 98.5,-49.33 98.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="100.78,-42.78 98.5,-36.28 96.23,-42.78 100.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M284.5,-253.78C284.5,-248.01 284.5,-241.41 284.5,-235.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="286.78,-234.82 284.5,-228.32 282.23,-234.82 286.78,-234.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M185,-290C185,-290 12,-290 12,-290 6,-290 0,-284 0,-278 0,-278 0,-266 0,-266 0,-260 6,-254 12,-254 12,-254 185,-254 185,-254 191,-254 197,-260 197,-266 197,-266 197,-278 197,-278 197,-284 191,-290 185,-290"/>
+<text text-anchor="middle" x="98.5" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Insert a,b: MRU b → a LRU</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M176,-225C176,-225 21,-225 21,-225 15,-225 9,-219 9,-213 9,-213 9,-201 9,-201 9,-195 15,-189 21,-189 21,-189 176,-189 176,-189 182,-189 188,-195 188,-201 188,-201 188,-213 188,-213 188,-219 182,-225 176,-225"/>
+<text text-anchor="middle" x="98.5" y="-203.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Read a: MRU a → b LRU</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M176.5,-160C176.5,-160 20.5,-160 20.5,-160 14.5,-160 8.5,-154 8.5,-148 8.5,-148 8.5,-136 8.5,-136 8.5,-130 14.5,-124 20.5,-124 20.5,-124 176.5,-124 176.5,-124 182.5,-124 188.5,-130 188.5,-136 188.5,-136 188.5,-148 188.5,-148 188.5,-154 182.5,-160 176.5,-160"/>
+<text text-anchor="middle" x="98.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Insert c: MRU c → a → b</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M120.5,-98C120.5,-98 76.5,-98 76.5,-98 70.5,-98 64.5,-92 64.5,-86 64.5,-86 64.5,-74 64.5,-74 64.5,-68 70.5,-62 76.5,-62 76.5,-62 120.5,-62 120.5,-62 126.5,-62 132.5,-68 132.5,-74 132.5,-74 132.5,-86 132.5,-86 132.5,-92 126.5,-98 120.5,-98"/>
+<text text-anchor="middle" x="98.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Evict b</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M131,-36C131,-36 66,-36 66,-36 60,-36 54,-30 54,-24 54,-24 54,-12 54,-12 54,-6 60,0 66,0 66,0 131,0 131,0 137,0 143,-6 143,-12 143,-12 143,-24 143,-24 143,-30 137,-36 131,-36"/>
+<text text-anchor="middle" x="98.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Cache c,a</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M317,-290C317,-290 252,-290 252,-290 246,-290 240,-284 240,-278 240,-278 240,-266 240,-266 240,-260 246,-254 252,-254 252,-254 317,-254 317,-254 323,-254 329,-260 329,-266 329,-266 329,-278 329,-278 329,-284 323,-290 317,-290"/>
+<text text-anchor="middle" x="284.5" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Hash map</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M350,-228C350,-228 219,-228 219,-228 213,-228 207,-222 207,-216 207,-216 207,-198 207,-198 207,-192 213,-186 219,-186 219,-186 350,-186 350,-186 356,-186 362,-192 362,-198 362,-198 362,-216 362,-216 362,-222 356,-228 350,-228"/>
+<text text-anchor="middle" x="284.5" y="-210.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Direct lookup of</text>
+<text text-anchor="middle" x="284.5" y="-196.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">doubly&#45;linked nodes</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Capacity 2: insert a,b, read a, insert c; b is evicted.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Updates also count as accesses; handle capacity zero.</text></svg>

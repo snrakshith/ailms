@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 917" width="1080" height="917" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Cluster architecture and workloads</title><desc id="lesson-description">API server → Desired Deployment → ReplicaSet → Pod A. ReplicaSet → Pod B. Scheduler → Assign Pod to node → Kubelet runs container. Pod B → Deleted → ReplicaSet creates replacement. Worked example: Deleting a Deployment-managed Pod causes a controller to create a replacement.. Caution: A Pod IP is ephemeral; route clients through Services.</desc><rect x="0" y="0" width="1080" height="917" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF06-L01  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Cluster architecture and workloads</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="249.26" y="0" width="581.47" height="604.67"
+ viewBox="0.00 0.00 363.42 377.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 364.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M79,-315.97C79,-310.06 79,-303.33 79,-296.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="81.28,-296.78 79,-290.28 76.73,-296.78 81.28,-296.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M79,-253.97C79,-248.06 79,-241.33 79,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="81.28,-234.78 79,-228.28 76.73,-234.78 81.28,-234.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M67.93,-191.97C63.85,-185.69 59.15,-178.47 54.8,-171.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="56.68,-170.49 51.23,-166.28 52.87,-172.97 56.68,-170.49"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M90.36,-191.97C94.54,-185.69 99.35,-178.47 103.82,-171.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="105.76,-172.95 107.48,-166.28 101.98,-170.43 105.76,-172.95"/>
+</g>
+<!-- n4&#45;&gt;n8 -->
+<g id="edge7" class="edge">
+<title>n4&#45;&gt;n8</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M119,-129.97C119,-124.06 119,-117.33 119,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="121.28,-110.78 119,-104.28 116.73,-110.78 121.28,-110.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M251,-315.97C251,-310.06 251,-303.33 251,-296.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="253.28,-296.78 251,-290.28 248.73,-296.78 253.28,-296.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M251,-253.97C251,-248.06 251,-241.33 251,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="253.28,-234.78 251,-228.28 248.73,-234.78 253.28,-234.78"/>
+</g>
+<!-- n8&#45;&gt;n9 -->
+<g id="edge8" class="edge">
+<title>n8&#45;&gt;n9</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M119,-67.78C119,-62.01 119,-55.41 119,-49.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="121.28,-48.82 119,-42.32 116.73,-48.82 121.28,-48.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M111.5,-352C111.5,-352 46.5,-352 46.5,-352 40.5,-352 34.5,-346 34.5,-340 34.5,-340 34.5,-328 34.5,-328 34.5,-322 40.5,-316 46.5,-316 46.5,-316 111.5,-316 111.5,-316 117.5,-316 123.5,-322 123.5,-328 123.5,-328 123.5,-340 123.5,-340 123.5,-346 117.5,-352 111.5,-352"/>
+<text text-anchor="middle" x="79" y="-330.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">API server</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M146,-290C146,-290 12,-290 12,-290 6,-290 0,-284 0,-278 0,-278 0,-266 0,-266 0,-260 6,-254 12,-254 12,-254 146,-254 146,-254 152,-254 158,-260 158,-266 158,-266 158,-278 158,-278 158,-284 152,-290 146,-290"/>
+<text text-anchor="middle" x="79" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Desired Deployment</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M113,-228C113,-228 45,-228 45,-228 39,-228 33,-222 33,-216 33,-216 33,-204 33,-204 33,-198 39,-192 45,-192 45,-192 113,-192 113,-192 119,-192 125,-198 125,-204 125,-204 125,-216 125,-216 125,-222 119,-228 113,-228"/>
+<text text-anchor="middle" x="79" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">ReplicaSet</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M58,-166C58,-166 22,-166 22,-166 16,-166 10,-160 10,-154 10,-154 10,-142 10,-142 10,-136 16,-130 22,-130 22,-130 58,-130 58,-130 64,-130 70,-136 70,-142 70,-142 70,-154 70,-154 70,-160 64,-166 58,-166"/>
+<text text-anchor="middle" x="40" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Pod A</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M137,-166C137,-166 101,-166 101,-166 95,-166 89,-160 89,-154 89,-154 89,-142 89,-142 89,-136 95,-130 101,-130 101,-130 137,-130 137,-130 143,-130 149,-136 149,-142 149,-142 149,-154 149,-154 149,-160 143,-166 137,-166"/>
+<text text-anchor="middle" x="119" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Pod B</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M283.5,-352C283.5,-352 218.5,-352 218.5,-352 212.5,-352 206.5,-346 206.5,-340 206.5,-340 206.5,-328 206.5,-328 206.5,-322 212.5,-316 218.5,-316 218.5,-316 283.5,-316 283.5,-316 289.5,-316 295.5,-322 295.5,-328 295.5,-328 295.5,-340 295.5,-340 295.5,-346 289.5,-352 283.5,-352"/>
+<text text-anchor="middle" x="251" y="-330.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Scheduler</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M313.5,-290C313.5,-290 188.5,-290 188.5,-290 182.5,-290 176.5,-284 176.5,-278 176.5,-278 176.5,-266 176.5,-266 176.5,-260 182.5,-254 188.5,-254 188.5,-254 313.5,-254 313.5,-254 319.5,-254 325.5,-260 325.5,-266 325.5,-266 325.5,-278 325.5,-278 325.5,-284 319.5,-290 313.5,-290"/>
+<text text-anchor="middle" x="251" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Assign Pod to node</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M325.5,-228C325.5,-228 176.5,-228 176.5,-228 170.5,-228 164.5,-222 164.5,-216 164.5,-216 164.5,-204 164.5,-204 164.5,-198 170.5,-192 176.5,-192 176.5,-192 325.5,-192 325.5,-192 331.5,-192 337.5,-198 337.5,-204 337.5,-204 337.5,-216 337.5,-216 337.5,-222 331.5,-228 325.5,-228"/>
+<text text-anchor="middle" x="251" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Kubelet runs container</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M144,-104C144,-104 94,-104 94,-104 88,-104 82,-98 82,-92 82,-92 82,-80 82,-80 82,-74 88,-68 94,-68 94,-68 144,-68 144,-68 150,-68 156,-74 156,-80 156,-80 156,-92 156,-92 156,-98 150,-104 144,-104"/>
+<text text-anchor="middle" x="119" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Deleted</text>
+</g>
+<!-- n9 -->
+<g id="node10" class="node">
+<title>n9</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M180,-42C180,-42 58,-42 58,-42 52,-42 46,-36 46,-30 46,-30 46,-12 46,-12 46,-6 52,0 58,0 58,0 180,0 180,0 186,0 192,-6 192,-12 192,-12 192,-30 192,-30 192,-36 186,-42 180,-42"/>
+<text text-anchor="middle" x="119" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">ReplicaSet creates</text>
+<text text-anchor="middle" x="119" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">replacement</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="743.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="771.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="795.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Deleting a Deployment-managed Pod causes a controller to create a replacement.</text><text x="68" y="828.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="852.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A Pod IP is ephemeral; route clients through Services.</text></svg>

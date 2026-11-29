@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 511" width="1080" height="511" role="img" aria-labelledby="title description"><title id="title">Chunk overlap</title><desc id="description">Document text → Chunk A: offsets 0–399. Document text → Chunk B: offsets 350–749. Chunk A: offsets 0–399 → Embed + source metadata. Chunk B: offsets 350–749 → Embed + source metadata → Vector index. Overlap 50 tokens → Preserve boundary context but duplicates cost</desc><rect width="1080" height="511" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G03-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Chunk overlap</text><svg x="40.00" y="118" width="1000.00" height="360.49"
+ viewBox="0.00 0.00 745.10 268.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 257.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M273,-247C273,-247 159,-247 159,-247 153,-247 147,-241 147,-235 147,-235 147,-223 147,-223 147,-217 153,-211 159,-211 159,-211 273,-211 273,-211 279,-211 285,-217 285,-223 285,-223 285,-235 285,-235 285,-241 279,-247 273,-247"/>
+<text text-anchor="middle" x="216" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Document text</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M188,-174C188,-174 12,-174 12,-174 6,-174 0,-168 0,-162 0,-162 0,-150 0,-150 0,-144 6,-138 12,-138 12,-138 188,-138 188,-138 194,-138 200,-144 200,-150 200,-150 200,-162 200,-162 200,-168 194,-174 188,-174"/>
+<text text-anchor="middle" x="100" y="-152.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Chunk A: offsets 0–399</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M188.22,-210.99C171.98,-201.06 151.36,-188.43 134.14,-177.89"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="135.21,-175.68 127.96,-174.11 132.65,-179.86 135.21,-175.68"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M430,-174C430,-174 234,-174 234,-174 228,-174 222,-168 222,-162 222,-162 222,-150 222,-150 222,-144 228,-138 234,-138 234,-138 430,-138 430,-138 436,-138 442,-144 442,-150 442,-150 442,-162 442,-162 442,-168 436,-174 430,-174"/>
+<text text-anchor="middle" x="332" y="-152.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Chunk B: offsets 350–749</text>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M243.78,-210.99C260.02,-201.06 280.64,-188.43 297.86,-177.89"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="299.35,-179.86 304.04,-174.11 296.79,-175.68 299.35,-179.86"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M317.5,-101C317.5,-101 114.5,-101 114.5,-101 108.5,-101 102.5,-95 102.5,-89 102.5,-89 102.5,-77 102.5,-77 102.5,-71 108.5,-65 114.5,-65 114.5,-65 317.5,-65 317.5,-65 323.5,-65 329.5,-71 329.5,-77 329.5,-77 329.5,-89 329.5,-89 329.5,-95 323.5,-101 317.5,-101"/>
+<text text-anchor="middle" x="216" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Embed + source metadata</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M127.78,-137.99C144.02,-128.06 164.64,-115.43 181.86,-104.89"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="183.35,-106.86 188.04,-101.11 180.79,-102.68 183.35,-106.86"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M304.22,-137.99C287.98,-128.06 267.36,-115.43 250.14,-104.89"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="251.21,-102.68 243.96,-101.11 248.65,-106.86 251.21,-102.68"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M264,-36C264,-36 168,-36 168,-36 162,-36 156,-30 156,-24 156,-24 156,-12 156,-12 156,-6 162,0 168,0 168,0 264,0 264,0 270,0 276,-6 276,-12 276,-12 276,-24 276,-24 276,-30 270,-36 264,-36"/>
+<text text-anchor="middle" x="216" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Vector index</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M216,-64.78C216,-58.26 216,-50.69 216,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="218.45,-43.19 216,-36.19 213.55,-43.19 218.45,-43.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M664,-247C664,-247 524,-247 524,-247 518,-247 512,-241 512,-235 512,-235 512,-223 512,-223 512,-217 518,-211 524,-211 524,-211 664,-211 664,-211 670,-211 676,-217 676,-223 676,-223 676,-235 676,-235 676,-241 670,-247 664,-247"/>
+<text text-anchor="middle" x="594" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Overlap 50 tokens</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M711.5,-182C711.5,-182 476.5,-182 476.5,-182 470.5,-182 464.5,-176 464.5,-170 464.5,-170 464.5,-142 464.5,-142 464.5,-136 470.5,-130 476.5,-130 476.5,-130 711.5,-130 711.5,-130 717.5,-130 723.5,-136 723.5,-142 723.5,-142 723.5,-170 723.5,-170 723.5,-176 717.5,-182 711.5,-182"/>
+<text text-anchor="middle" x="594" y="-161" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Preserve boundary context but</text>
+<text text-anchor="middle" x="594" y="-144" font-family="DejaVu Sans" font-size="15.00" fill="#193049">duplicates cost</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M594,-210.81C594,-204.35 594,-196.77 594,-189.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="596.45,-189.08 594,-182.09 591.55,-189.09 596.45,-189.08"/>
+</g>
+</g>
+</svg>
+</svg>

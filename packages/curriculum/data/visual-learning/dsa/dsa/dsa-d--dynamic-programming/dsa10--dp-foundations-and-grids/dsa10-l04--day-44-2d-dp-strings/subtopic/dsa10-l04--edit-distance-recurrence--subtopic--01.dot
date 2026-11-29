@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="dp[i,j] for prefixes"];
+n1 [label="Delete: dp[i−1,j]+1"];
+n2 [label="Insert: dp[i,j−1]+1"];
+n3 [label="Match/substitute:\ndp[i−1,j−1]+cost"];
+n4 [label="Take minimum"];
+n0 -> n1;
+n0 -> n2;
+n0 -> n3;
+n1 -> n4;
+n2 -> n4;
+n3 -> n4;
+}

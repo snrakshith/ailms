@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 690" width="1080" height="690" role="img" aria-labelledby="title description"><title id="title">Nested cross validation</title><desc id="description">Outer training split → Inner CV: tune hyperparameters → Refit on outer training → Evaluate outer test. Full dataset → Outer training split. Full dataset → Outer test split → Evaluate outer test. Outer test split → Never tune here</desc><rect width="1080" height="690" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">M03-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Nested cross validation</text><svg x="110.66" y="118" width="858.67" height="539.92"
+ viewBox="0.00 0.00 505.10 317.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 306.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M206.5,-231C206.5,-231 60.5,-231 60.5,-231 54.5,-231 48.5,-225 48.5,-219 48.5,-219 48.5,-207 48.5,-207 48.5,-201 54.5,-195 60.5,-195 60.5,-195 206.5,-195 206.5,-195 212.5,-195 218.5,-201 218.5,-207 218.5,-207 218.5,-219 218.5,-219 218.5,-225 212.5,-231 206.5,-231"/>
+<text text-anchor="middle" x="133.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Outer training split</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M255,-166C255,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-142 0,-142 0,-136 6,-130 12,-130 12,-130 255,-130 255,-130 261,-130 267,-136 267,-142 267,-142 267,-154 267,-154 267,-160 261,-166 255,-166"/>
+<text text-anchor="middle" x="133.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Inner CV: tune hyperparameters</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M133.5,-194.78C133.5,-188.26 133.5,-180.69 133.5,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="135.95,-173.19 133.5,-166.19 131.05,-173.19 135.95,-173.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M236.5,-101C236.5,-101 68.5,-101 68.5,-101 62.5,-101 56.5,-95 56.5,-89 56.5,-89 56.5,-77 56.5,-77 56.5,-71 62.5,-65 68.5,-65 68.5,-65 236.5,-65 236.5,-65 242.5,-65 248.5,-71 248.5,-77 248.5,-77 248.5,-89 248.5,-89 248.5,-95 242.5,-101 236.5,-101"/>
+<text text-anchor="middle" x="152.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Refit on outer training</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M138.69,-129.78C140.7,-123.12 143.04,-115.37 145.21,-108.16"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="147.64,-108.6 147.31,-101.19 142.95,-107.19 147.64,-108.6"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M290.5,-36C290.5,-36 144.5,-36 144.5,-36 138.5,-36 132.5,-30 132.5,-24 132.5,-24 132.5,-12 132.5,-12 132.5,-6 138.5,0 144.5,0 144.5,0 290.5,0 290.5,0 296.5,0 302.5,-6 302.5,-12 302.5,-12 302.5,-24 302.5,-24 302.5,-30 296.5,-36 290.5,-36"/>
+<text text-anchor="middle" x="217.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Evaluate outer test</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M170.26,-64.78C177.71,-57.56 186.48,-49.07 194.42,-41.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="196.44,-42.83 199.76,-36.19 193.03,-39.31 196.44,-42.83"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M266.5,-296C266.5,-296 176.5,-296 176.5,-296 170.5,-296 164.5,-290 164.5,-284 164.5,-284 164.5,-272 164.5,-272 164.5,-266 170.5,-260 176.5,-260 176.5,-260 266.5,-260 266.5,-260 272.5,-260 278.5,-266 278.5,-272 278.5,-272 278.5,-284 278.5,-284 278.5,-290 272.5,-296 266.5,-296"/>
+<text text-anchor="middle" x="221.5" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Full dataset</text>
+</g>
+<!-- n4&#45;&gt;n0 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n0</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M197.45,-259.78C186.98,-252.28 174.59,-243.41 163.51,-235.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="164.64,-233.28 157.52,-231.19 161.78,-237.26 164.64,-233.28"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M368,-231C368,-231 253,-231 253,-231 247,-231 241,-225 241,-219 241,-219 241,-207 241,-207 241,-201 247,-195 253,-195 253,-195 368,-195 368,-195 374,-195 380,-201 380,-207 380,-207 380,-219 380,-219 380,-225 374,-231 368,-231"/>
+<text text-anchor="middle" x="310.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Outer test split</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M245.82,-259.78C256.51,-252.22 269.18,-243.25 280.46,-235.27"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="281.91,-237.24 286.21,-231.19 279.08,-233.24 281.91,-237.24"/>
+</g>
+<!-- n5&#45;&gt;n3 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M304.55,-194.85C291.1,-156.07 259.5,-65 259.5,-65 259.5,-65 248.66,-53.12 237.99,-41.44"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="239.67,-39.65 233.14,-36.13 236.05,-42.95 239.67,-39.65"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M471.5,-166C471.5,-166 347.5,-166 347.5,-166 341.5,-166 335.5,-160 335.5,-154 335.5,-154 335.5,-142 335.5,-142 335.5,-136 341.5,-130 347.5,-130 347.5,-130 471.5,-130 471.5,-130 477.5,-130 483.5,-136 483.5,-142 483.5,-142 483.5,-154 483.5,-154 483.5,-160 477.5,-166 471.5,-166"/>
+<text text-anchor="middle" x="409.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Never tune here</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M337.29,-194.95C349.4,-187.25 363.82,-178.07 376.58,-169.95"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="378.1,-171.89 382.69,-166.06 375.47,-167.75 378.1,-171.89"/>
+</g>
+</g>
+</svg>
+</svg>

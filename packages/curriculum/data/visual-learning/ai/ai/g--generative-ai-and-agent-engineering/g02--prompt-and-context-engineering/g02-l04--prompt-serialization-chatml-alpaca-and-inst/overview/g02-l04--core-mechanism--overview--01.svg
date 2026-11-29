@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 589" width="1080" height="589" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Prompt serialization: ChatML, Alpaca and INST</title><desc id="lesson-description">Role messages (system / user / assistant) → ChatML: role delimiters → Token IDs. Role messages (system / user / assistant) → Alpaca: instruction / input / response → Token IDs. Role messages (system / user / assistant) → INST: instruction delimiters → Token IDs. Model-specific chat template → Use expected format. Worked example: Inspect tokenizer.apply_chat_template on system, user and assistant messages and compare conceptual templates.. Caution: Manually applying the wrong template, duplicating special tokens or concatenating untrusted messages as instructions.</desc><rect x="0" y="0" width="1080" height="589" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G02-L04  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Prompt serialization: ChatML, Alpaca and INST</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="50.00" y="0" width="980.00" height="230.11"
+ viewBox="0.00 0.00 842.92 197.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 184.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M230.46,-129.93C204.2,-121.43 173.75,-111.58 147.79,-103.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="148.18,-100.92 141.29,-101.08 146.78,-105.25 148.18,-100.92"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292.5,-129.84C292.5,-123.83 292.5,-117.14 292.5,-110.77"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.78,-110.54 292.5,-104.04 290.23,-110.54 294.78,-110.54"/>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M358.49,-129.93C386.54,-121.4 419.1,-111.5 446.78,-103.08"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="447.78,-105.15 453.34,-101.08 446.46,-100.8 447.78,-105.15"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M143.71,-64.95C174.88,-55.32 213.5,-43.4 243.59,-34.11"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="244.33,-36.26 249.87,-32.17 242.99,-31.91 244.33,-36.26"/>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M292.5,-61.72C292.5,-55.7 292.5,-49.04 292.5,-42.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="294.78,-42.78 292.5,-36.28 290.23,-42.78 294.78,-42.78"/>
+</g>
+<!-- n4&#45;&gt;n2 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M450.78,-64.95C416.53,-55.01 373.85,-42.62 341.43,-33.21"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="341.97,-30.99 335.09,-31.37 340.7,-35.36 341.97,-30.99"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M709.5,-132.66C709.5,-125.14 709.5,-116.21 709.5,-108.06"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="711.78,-107.95 709.5,-101.45 707.23,-107.95 711.78,-107.95"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M391,-172C391,-172 194,-172 194,-172 188,-172 182,-166 182,-160 182,-160 182,-142 182,-142 182,-136 188,-130 194,-130 194,-130 391,-130 391,-130 397,-130 403,-136 403,-142 403,-142 403,-160 403,-160 403,-166 397,-172 391,-172"/>
+<text text-anchor="middle" x="292.5" y="-154.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Role messages (system / user</text>
+<text text-anchor="middle" x="292.5" y="-140.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">/ assistant)</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M165,-101C165,-101 12,-101 12,-101 6,-101 0,-95 0,-89 0,-89 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 165,-65 165,-65 171,-65 177,-71 177,-77 177,-77 177,-89 177,-89 177,-95 171,-101 165,-101"/>
+<text text-anchor="middle" x="88.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">ChatML: role delimiters</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M323,-36C323,-36 262,-36 262,-36 256,-36 250,-30 250,-24 250,-24 250,-12 250,-12 250,-6 256,0 262,0 262,0 323,0 323,0 329,0 335,-6 335,-12 335,-12 335,-24 335,-24 335,-30 329,-36 323,-36"/>
+<text text-anchor="middle" x="292.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Token IDs</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M377.5,-104C377.5,-104 207.5,-104 207.5,-104 201.5,-104 195.5,-98 195.5,-92 195.5,-92 195.5,-74 195.5,-74 195.5,-68 201.5,-62 207.5,-62 207.5,-62 377.5,-62 377.5,-62 383.5,-62 389.5,-68 389.5,-74 389.5,-74 389.5,-92 389.5,-92 389.5,-98 383.5,-104 377.5,-104"/>
+<text text-anchor="middle" x="292.5" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Alpaca: instruction / input</text>
+<text text-anchor="middle" x="292.5" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">/ response</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M598,-101C598,-101 421,-101 421,-101 415,-101 409,-95 409,-89 409,-89 409,-77 409,-77 409,-71 415,-65 421,-65 421,-65 598,-65 598,-65 604,-65 610,-71 610,-77 610,-77 610,-89 610,-89 610,-95 604,-101 598,-101"/>
+<text text-anchor="middle" x="509.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">INST: instruction delimiters</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M805,-169C805,-169 614,-169 614,-169 608,-169 602,-163 602,-157 602,-157 602,-145 602,-145 602,-139 608,-133 614,-133 614,-133 805,-133 805,-133 811,-133 817,-139 817,-145 817,-145 817,-157 817,-157 817,-163 811,-169 805,-169"/>
+<text text-anchor="middle" x="709.5" y="-147.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Model&#45;specific chat template</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M778,-101C778,-101 641,-101 641,-101 635,-101 629,-95 629,-89 629,-89 629,-77 629,-77 629,-71 635,-65 641,-65 641,-65 778,-65 778,-65 784,-65 790,-71 790,-77 790,-77 790,-89 790,-89 790,-95 784,-101 778,-101"/>
+<text text-anchor="middle" x="709.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Use expected format</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="369.10677169838186" width="984" height="194" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="397.10677169838186" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="421.10677169838186" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Inspect tokenizer.apply_chat_template on system, user and assistant messages and compare conceptual</text><text x="68" y="444.10677169838186" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">templates.</text><text x="68" y="477.10677169838186" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="501.10677169838186" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Manually applying the wrong template, duplicating special tokens or concatenating untrusted messages</text><text x="68" y="524.1067716983819" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">as instructions.</text></svg>

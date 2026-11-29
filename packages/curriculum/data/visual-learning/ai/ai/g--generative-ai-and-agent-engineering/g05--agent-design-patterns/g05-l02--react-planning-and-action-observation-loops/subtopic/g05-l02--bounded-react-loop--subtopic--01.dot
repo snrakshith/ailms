@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Task"];
+n1 [label="Choose action"];
+n2 [label="Tool observation"];
+n3 [label="Check completion"];
+n4 [label="Need more work: budget remains"];
+n5 [label="Complete: answer"];
+n6 [label="Budget exhausted: stop safely"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n3 -> n4;
+n4 -> n1;
+n3 -> n5;
+n3 -> n6;
+}

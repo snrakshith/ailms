@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Items processed once"];
+n1 [label="Descending capacity update"];
+n2 [label="dp[w] reads previous-item state"];
+n3 [label="0/1 knapsack"];
+n4 [label="Ascending capacity update"];
+n5 [label="Can reuse current item"];
+n6 [label="Unbounded variant (when\nintended)"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n0 -> n4;
+n4 -> n5;
+n5 -> n6;
+}

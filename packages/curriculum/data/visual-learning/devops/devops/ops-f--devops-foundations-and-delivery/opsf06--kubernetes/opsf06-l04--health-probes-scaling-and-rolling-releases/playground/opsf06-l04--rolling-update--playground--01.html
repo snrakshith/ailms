@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kubernetes rolling update</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6fa;
+        color: #193049;
+        font:
+          16px system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 36px);
+        margin: 10px 0;
+      }
+      small {
+        color: #50667c;
+      }
+      section {
+        background: white;
+        border: 1px solid #cedbe6;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 16px 0;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: #087c74;
+      }
+      button {
+        padding: 10px 15px;
+        border: 1px solid #527393;
+        border-radius: 8px;
+        background: #fff;
+        color: #193049;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #db8a24;
+      }
+      button.primary {
+        background: #175b77;
+        color: white;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .state {
+        font-size: 20px;
+        font-weight: 650;
+      }
+      .trace {
+        list-style: none;
+        padding: 0;
+      }
+      .trace li {
+        border-left: 4px solid #cad8e2;
+        background: #f3f7fa;
+        padding: 9px 14px;
+        margin: 7px 0;
+        overflow-wrap: anywhere;
+      }
+      .trace li.active {
+        border-color: #087c74;
+        background: #e0f1eb;
+      }
+      .trace li b {
+        display: block;
+      }
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .warning {
+        font-size: 14px;
+        color: #50667c;
+      }
+      a {
+        color: #205d90;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>OPSF06-L04 · rolling-update · Offline simulation</small>
+      <h1>Kubernetes rolling update</h1>
+      <p>
+        Idealized maxSurge=1, maxUnavailable=0; assume each candidate becomes ready before removing
+        old Pod.
+      </p>
+      <section>
+        <label for="value">replicas: <output id="out">4</output></label
+        ><input type="range" id="value" min="1" max="8" step="1" value="4" />
+        <div class="controls">
+          <button id="prev">Previous step</button
+          ><button id="next" class="primary">Next step</button><button id="reset">Reset</button
+          ><span id="counter" aria-live="polite"></span>
+        </div>
+      </section>
+      <section>
+        <svg id="viz" viewBox="0 0 900 250" role="img" aria-labelledby="vt vd">
+          <title id="vt">Current state</title>
+          <desc id="vd">Current simulated step</desc>
+          <rect x="10" y="10" width="880" height="220" rx="12" fill="#edf4fa" stroke="#7496b6" />
+          <g id="draw"></g></svg
+        ><svg
+          id="graphic"
+          viewBox="0 0 900 240"
+          role="img"
+          aria-label="Visual representation of current simulation state"
+        ></svg>
+        <p id="state" class="state" aria-live="polite"></p>
+        <p id="detail"></p>
+      </section>
+      <section>
+        <h2>Full execution trace</h2>
+        <ol id="trace" class="trace"></ol>
+      </section>
+      <p class="warning">
+        Illustrative learning model, not a live cluster, model training job, scanner or provider
+        integration. No data leaves your browser. Use the reset control to return to the default
+        example.
+      </p>
+    </main>
+    <script>
+      function graphic(kind, v, idx, frames) {
+        const e = (t) =>
+          String(t)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;');
+        const box = (x, y, w, h, t, on = false) =>
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${on ? '#d9f0e7' : '#edf4fa'}" stroke="${on ? '#087c74' : '#7596b6'}" stroke-width="${on ? 2.5 : 1.3}"/>${text(x + w / 2, y + h / 2 + 6, t, 17)}`;
+        const text = (x, y, t, size = 17, anchor = 'middle', fill = '#193049') =>
+          `<text x="${x}" y="${y}" font-family="DejaVu Sans,sans-serif" font-size="${size}" text-anchor="${anchor}" fill="${fill}">${e(t)}</text>`;
+        const line = (x, y, x2, y2) =>
+          `<path d="M${x} ${y} L${x2} ${y2}" fill="none" stroke="#7596b6" stroke-width="2"/>`;
+        const arr = (a, active = [], y = 65) => {
+          let w = Math.min(88, 820 / a.length),
+            left = (900 - w * a.length) / 2;
+          return a
+            .map(
+              (x, i) =>
+                box(left + i * w + 3, y, w - 6, 48, x, active.includes(i)) +
+                text(left + (i + 0.5) * w, y - 10, i, 13),
+            )
+            .join('');
+        };
+        const bar = (values, labels, max = Math.max(...values, 1)) =>
+          values
+            .map((x, i) => {
+              let w = 700 / values.length,
+                h = (130 * x) / max,
+                bx = 100 + i * w;
+              return (
+                `<rect x="${bx + 8}" y="${180 - h}" width="${w - 16}" height="${h}" fill="#87bcd1" stroke="#275e7a"/>` +
+                text(bx + w / 2, 175 - h, Number(x).toFixed(2), 15) +
+                text(bx + w / 2, 204, labels[i], 14)
+              );
+            })
+            .join('');
+        const [a, b] = frames[idx];
+        let s = '';
+        switch (kind) {
+          case 'two-sum': {
+            let A = [4, 1, 7, 3],
+              i = Math.min(idx, 3);
+            s = arr(A, [i]) + text(450, 145, 'target ' + v + ' · lookup ' + (v - A[i]));
+            break;
+          }
+          case 'prefix-sum': {
+            let A = [2, -2, 2],
+              p = [0, 2, 0, 2];
+            s =
+              arr(A, idx ? [idx - 1] : []) +
+              arr(p, [idx], 145) +
+              text(12, 201, 'Prefix values', 13, 'start');
+            break;
+          }
+          case 'fixed-sliding-window':
+            s =
+              arr(
+                [2, 1, 5, 1, 3, 2],
+                Array.from({ length: v }, (_, i) => idx + i),
+              ) + text(450, 145, 'Highlighted cells form the current window');
+            break;
+          case 'lower-bound': {
+            let l = 0,
+              h = 4,
+              A = [1, 3, 3, 7],
+              m = -1;
+            for (let i = 0; i <= idx && l < h; i++) {
+              m = Math.floor((l + h) / 2);
+              if (i === idx) break;
+              if (A[m] < v) l = m + 1;
+              else h = m;
+            }
+            s =
+              arr(A, m >= 0 ? [m] : []) +
+              text(450, 145, `Search interval [${l}, ${h}); target ${v}`);
+            break;
+          }
+          case 'monotonic-stack': {
+            let match = b.match(/stack \[([^\]]*)\]/),
+              st = match && match[1] ? match[1].split(',').map(Number) : [];
+            s = arr([73, 74, 72, v], [idx]) + text(450, 143, 'Stack indices (bottom to top)');
+            if (st.length) s += arr(st, [], 166);
+            else s += text(450, 180, 'empty');
+            break;
+          }
+          case 'reverse-linked-list': {
+            let A = Array.from({ length: v }, (_, i) => i + 1);
+            s =
+              text(100, 33, 'Reversed prefix', 15, 'start') +
+              text(100, 136, 'Remaining suffix', 15, 'start');
+            for (let [j, L] of [
+              [0, A.slice(0, idx).reverse()],
+              [1, A.slice(idx)],
+            ]) {
+              let y = 45 + j * 100;
+              L.forEach((x, i) => {
+                s += box(105 + i * 90, y, 65, 40, x, true);
+                if (i < L.length - 1) s += line(170 + i * 90, y + 20, 195 + i * 90, y + 20);
+              });
+              s += text(105 + L.length * 90, y + 26, 'null', 15, 'start');
+            }
+            break;
+          }
+          case 'tree-bfs': {
+            let depth = idx;
+            for (let i = 1; i <= v; i++) {
+              let d = Math.floor(Math.log2(i)),
+                w = 800 / 2 ** d,
+                x = 50 + w * (i - 2 ** d + 0.5),
+                y = 24 + d * 53;
+              if (i > 1) {
+                let p = Math.floor(i / 2),
+                  pd = d - 1,
+                  pw = 800 / 2 ** pd,
+                  px = 50 + pw * (p - 2 ** pd + 0.5);
+                s += line(px, y - 53 + 16, x, y - 16);
+              }
+              s +=
+                `<circle cx="${x}" cy="${y}" r="17" fill="${d === depth ? '#ccebe0' : '#edf4fa'}" stroke="#087c74"/>` +
+                text(x, y + 6, i, 16);
+            }
+            break;
+          }
+          case 'dijkstra': {
+            let xy = { A: [170, 50], B: [730, 50], C: [450, 172] };
+            s =
+              line(195, 50, 705, 50) +
+              line(190, 68, 430, 160) +
+              line(470, 160, 710, 68) +
+              text(450, 40, v) +
+              text(290, 105, 1) +
+              text(610, 105, 2);
+            for (let [k, [x, y]] of Object.entries(xy))
+              s += box(x - 32, y - 24, 64, 48, k, a.endsWith(k));
+            s += text(450, 221, 'Directed A→B, A→C, C→B', 14);
+            break;
+          }
+          case 'subset-backtracking': {
+            let match = b.match(/\[([^\]]*)\]/),
+              L = match && match[1] ? match[1].split(',').map(Number) : [];
+            s =
+              arr(
+                Array.from({ length: v }, (_, i) => i + 1),
+                L.map((x) => x - 1),
+              ) + text(450, 145, 'Green = chosen for this DFS leaf');
+            break;
+          }
+          case 'knapsack': {
+            let match = b.match(/dp=\[([^\]]*)\]/),
+              L = match ? match[1].split(',').map(Number) : [];
+            s = arr(L, [v]) + text(450, 145, 'Each cell = best value for capacity at index');
+            break;
+          }
+          case 'interval-selection': {
+            let L = [
+              [1, 3],
+              [2, v],
+              [3, 5],
+              [5, 7],
+              [7, 9],
+            ].sort((x, y) => x[1] - y[1]);
+            L.forEach(([l, r], i) => {
+              let y = 20 + i * 39;
+              s += box(90 + l * 80, y, (r - l) * 80, 30, `[${l},${r})`, i === idx);
+            });
+            break;
+          }
+          case 'bit-count': {
+            let x = v;
+            for (let i = 0; i < idx; i++) x &= x - 1;
+            let bin = x.toString(2).padStart(6, '0').split('');
+            s =
+              arr(
+                bin,
+                bin.map((z, i) => (z === '1' ? i : -1)),
+              ) + text(450, 145, 'Current set bits highlighted');
+            break;
+          }
+          case 'gradient-descent': {
+            let x = 3,
+              ys = [];
+            for (let i = 0; i <= 10; i++) {
+              ys.push(x * x);
+              x -= 2 * v * x;
+            }
+            let max = Math.max(...ys, 1);
+            s =
+              bar(
+                ys.map((x) => Math.min(x, max)),
+                ys.map((_, i) => i),
+                max,
+              ) + text(450, 224, 'Loss per iteration · full trace', 14);
+            break;
+          }
+          case 'classification-threshold': {
+            let vals = [0.2, 0.4, 0.6, 0.8, 0.9],
+              lbl = [0, 1, 0, 1, 1];
+            s =
+              line(75, 125, 825, 125) +
+              `<path d="M${75 + v * 750} 25 V160" stroke="#b65921" stroke-width="3" stroke-dasharray="5 5"/>`;
+            vals.forEach((x, i) => {
+              let px = 75 + x * 750,
+                y = lbl[i] ? 75 : 115;
+              s +=
+                `<circle cx="${px}" cy="${y}" r="10" fill="${lbl[i] ? '#087c74' : '#8b9fb0'}"/>` +
+                text(px, y - 15, x, 13);
+            });
+            s += text(450, 195, 'Dashed = threshold; green = actual positive', 15);
+            break;
+          }
+          case 'neuron-backprop':
+            s =
+              box(70, 65, 160, 60, 'x = 2') +
+              line(230, 95, 350, 95) +
+              box(350, 65, 200, 60, 'weight = ' + v, idx === 2) +
+              line(550, 95, 670, 95) +
+              box(670, 65, 160, 60, 'ŷ = ' + 2 * v, idx === 0) +
+              text(450, 165, 'Target = 3; loss = (ŷ − 3)²', 17);
+            break;
+          case 'convolution-shape': {
+            let n = Math.floor(6 / v) + 1;
+            for (let i = 0; i < 7; i++)
+              for (let j = 0; j < 7; j++)
+                s += `<rect x="${160 + j * 23}" y="${25 + i * 23}" width="22" height="22" fill="${i < 3 && j < 3 ? '#c9e7db' : '#edf4fa'}" stroke="#97afc4"/>`;
+            for (let i = 0; i < n; i++)
+              for (let j = 0; j < n; j++)
+                s += `<rect x="${590 + j * 23}" y="${25 + i * 23}" width="22" height="22" fill="#d6e9f7" stroke="#97afc4"/>`;
+            s +=
+              text(240, 205, 'Input 7×7') +
+              text(670, 205, `Output ${n}×${n}`) +
+              line(350, 90, 570, 90) +
+              text(450, 75, 'stride ' + v, 14);
+            break;
+          }
+          case 'attention-temperature': {
+            let e = [2, 1, 0].map((x) => Math.exp((x - 2) / v)),
+              sum = e.reduce((x, y) => x + y, 0);
+            s = bar(
+              e.map((x) => x / sum),
+              ['token 1', 'token 2', 'token 3'],
+              1,
+            );
+            break;
+          }
+          case 'causal-attention-mask': {
+            for (let i = 0; i < 6; i++)
+              for (let j = 0; j < 6; j++)
+                s += `<rect x="${350 + j * 31}" y="${20 + i * 31}" width="29" height="29" fill="${j <= i ? (i === v - 1 ? '#7fc6b3' : '#dceee7') : '#dce2e8'}" stroke="#91a7b8"/>`;
+            s +=
+              text(280, 108, 'Queries', 15) +
+              text(450, 224, 'Keys →  green = allowed; dark row = selected query', 14);
+            break;
+          }
+          case 'bounding-box-iou':
+            s =
+              `<rect x="250" y="30" width="150" height="150" fill="#7fb8df" fill-opacity=".55" stroke="#2365aa" stroke-width="2"/><rect x="${250 + 15 * v}" y="30" width="150" height="150" fill="#54b497" fill-opacity=".55" stroke="#087c74" stroke-width="2"/>` +
+              text(
+                450,
+                212,
+                'Intersection = ' + (10 - v) * 10 + '; union = ' + (200 - (10 - v) * 10),
+                16,
+              );
+            break;
+          case 'corrective-rag': {
+            s =
+              box(60, 30, 180, 50, 'Retrieve') +
+              line(240, 55, 340, 55) +
+              box(340, 30, 200, 50, 'Score ' + v.toFixed(2), true);
+            let t = ['Alternative / abstain', 'Refine', 'Use evidence'];
+            for (let i = 0; i < 3; i++) {
+              let x = 75 + i * 255;
+              s +=
+                line(440, 80, x + 120, 130) +
+                box(x, 130, 240, 55, t[i], i === (v >= 0.75 ? 2 : v >= 0.4 ? 1 : 0));
+            }
+            break;
+          }
+          case 'lora-rank': {
+            s =
+              box(50, 30, 240, 95, 'Frozen W 4096×4096') +
+              box(340, 30, 220, 95, `A ${v}×4096`, true) +
+              box(610, 30, 220, 95, `B 4096×${v}`, true) +
+              line(450, 125, 450, 165) +
+              line(720, 125, 450, 165) +
+              text(450, 195, 'Adapter trainable weights = ' + (8192 * v).toLocaleString());
+            break;
+          }
+          case 'deployment-reconciliation':
+          case 'argocd-drift': {
+            let n =
+              kind === 'argocd-drift'
+                ? idx < 3
+                  ? 3
+                  : v
+                : idx === 0
+                  ? 2
+                  : Math.max(0, Math.min(8, 2 + Math.sign(v - 2) * Math.min(idx, Math.abs(v - 2))));
+            s = text(450, 28, `Desired ${v} · observed ${n}`);
+            for (let i = 0; i < Math.max(v, n, 1); i++)
+              s += box(75 + (i % 8) * 94, 60, 82, 60, i < n ? 'Ready' : 'Missing', i < n);
+            break;
+          }
+          case 'rolling-update': {
+            let n = Math.ceil(idx / 2),
+              old = v - Math.floor(idx / 2);
+            let L = [...Array(old).fill('Old'), ...Array(n).fill('New')];
+            s =
+              arr(
+                L,
+                L.map((x, i) => (x === 'New' ? i : -1)),
+              ) + text(450, 145, 'Ready ' + (old + n) + '; desired ' + v);
+            break;
+          }
+          case 'pipeline-gates': {
+            let L = ['Tests', 'SAST/SCA', 'Build', 'Scan/sign', 'DAST', 'Approval'];
+            L.forEach((x, i) => {
+              let bx = 18 + i * 146;
+              s += box(bx, 65, 135, 55, x, i <= idx && (!v || i < v - 1));
+              if (i < 5) s += line(bx + 135, 92, bx + 146, 92);
+              if (v === i + 1 && idx >= i) s += text(bx + 67, 145, 'FAIL', 15, 'middle', '#a13f35');
+            });
+            break;
+          }
+          case 'vulnerability-gate':
+            s =
+              box(65, 65, 230, 60, 'Digest') +
+              line(295, 95, 335, 95) +
+              box(335, 65, 230, 60, `Critical: ${v}`, v === 0) +
+              line(565, 95, 605, 95) +
+              box(605, 65, 230, 60, v ? 'BLOCK' : 'ALLOW', v === 0);
+            break;
+          case 'error-budget':
+            s =
+              box(70, 45, 760, 35, '') +
+              `<rect x="70" y="45" width="${Math.min(v / 10, 1) * 760}" height="35" rx="7" fill="${v > 10 ? '#bc6652' : '#54b497'}"/>` +
+              text(450, 122, `${v} failures / 10 allowed · ${(v / 10).toFixed(1)}×`);
+            break;
+          default:
+            s = text(450, 95, a);
+        }
+        return s;
+      }
+
+      const calculate = (v) => {
+        let old = v,
+          n = 0,
+          s = [['Start', `Old ${old}; new ${n}; ready ${v}`]];
+        while (old) {
+          n++;
+          s.push(['Candidate becomes ready', `Old ${old}; new ${n}; ready ${old + n}`]);
+          old--;
+          s.push(['Remove one old Pod', `Old ${old}; new ${n}; ready ${old + n}`]);
+        }
+        return s;
+      };
+      const $ = (id) => document.getElementById(id);
+      let idx = 0,
+        frames = [];
+      const ns = 'http://www.w3.org/2000/svg';
+      function elem(tag, a, t) {
+        let e = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(a)) e.setAttribute(k, v);
+        if (t !== undefined) e.textContent = t;
+        return e;
+      }
+      function wrapText(t, max) {
+        let lines = [],
+          line = '';
+        for (let word of String(t).split(/\s+/)) {
+          if (line && line.length + word.length + 1 > max) {
+            lines.push(line);
+            line = '';
+          }
+          line += (line ? ' ' : '') + word;
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+      function redraw() {
+        const v = Number($('value').value);
+        $('out').value = v;
+        frames = calculate(v);
+        idx = Math.min(idx, frames.length - 1);
+        const [a, b] = frames[idx];
+        $('graphic').innerHTML = graphic('rolling-update', v, idx, frames);
+        $('counter').textContent = `Step ${idx + 1} of ${frames.length}`;
+        $('state').textContent = a;
+        $('detail').textContent = b;
+        $('vd').textContent = a + ' — ' + b;
+        $('prev').disabled = idx === 0;
+        $('next').disabled = idx === frames.length - 1;
+        const tr = $('trace');
+        tr.replaceChildren();
+        frames.forEach(([name, detail], i) => {
+          let li = document.createElement('li');
+          if (i === idx) li.className = 'active';
+          let h = document.createElement('b');
+          h.textContent = `${i + 1}. ${name}`;
+          let d = document.createElement('span');
+          d.textContent = detail;
+          li.append(h, d);
+          tr.append(li);
+        });
+        let g = $('draw');
+        g.replaceChildren();
+        g.append(
+          elem(
+            'text',
+            { x: 35, y: 42, fill: '#087c74', 'font-size': 16, 'font-weight': 700 },
+            `STATE ${idx + 1} / ${frames.length}`,
+          ),
+        );
+        wrapText(a, 61).forEach((t, i) =>
+          g.append(
+            elem(
+              'text',
+              { x: 35, y: 77 + i * 28, fill: '#193049', 'font-size': 23, 'font-weight': 700 },
+              t,
+            ),
+          ),
+        );
+        wrapText(b, 80).forEach((t, i) =>
+          g.append(elem('text', { x: 35, y: 142 + i * 24, fill: '#193049', 'font-size': 18 }, t)),
+        );
+        g.append(
+          elem('rect', { x: 35, y: 200, width: 830, height: 12, rx: 6, fill: '#c9dbe7' }),
+          elem('rect', {
+            x: 35,
+            y: 200,
+            width: (830 * (idx + 1)) / frames.length,
+            height: 12,
+            rx: 6,
+            fill: '#087c74',
+          }),
+        );
+      }
+      $('value').addEventListener('input', () => {
+        idx = 0;
+        redraw();
+      });
+      $('next').onclick = () => {
+        if (idx < frames.length - 1) idx++;
+        redraw();
+      };
+      $('prev').onclick = () => {
+        if (idx > 0) idx--;
+        redraw();
+      };
+      $('reset').onclick = () => {
+        $('value').value = 4;
+        idx = 0;
+        redraw();
+      };
+      redraw();
+    </script>
+  </body>
+</html>

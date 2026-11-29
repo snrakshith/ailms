@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Graph state"];
+n1 [label="Branch A writes results [a]"];
+n2 [label="Branch B writes results [b]"];
+n3 [label="Reducer combines [a,b]"];
+n4 [label="Join node"];
+n5 [label="Concurrent writes"];
+n6 [label="Require compatible reducer"];
+n0 -> n1;
+n0 -> n2;
+n1 -> n3;
+n2 -> n3;
+n3 -> n4;
+n5 -> n6;
+}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 719" width="1080" height="719" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Artifacts, caching and dependency locking</title><desc id="lesson-description">Lockfile + source → Reproducible build → Versioned artifact. Untrusted PR → Untrusted cache. Protected release job → Trusted cache namespace → Reproducible build. Untrusted cache → Never restore in privileged job. Worked example: A PR cache poisoned with a malicious binary must never be consumed by a privileged release job.. Caution: A branch-name tag is not immutable and cached dependencies are not release evidence.</desc><rect x="0" y="0" width="1080" height="719" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF03-L04  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Artifacts, caching and dependency locking</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="86.06" y="0" width="907.87" height="406.27"
+ viewBox="0.00 0.00 567.42 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M93.37,-129.78C104.4,-122.15 117.49,-113.08 129.1,-105.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="130.61,-106.76 134.66,-101.19 128.02,-103.02 130.61,-106.76"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M159.5,-64.78C159.5,-57.98 159.5,-50.04 159.5,-42.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="161.78,-42.69 159.5,-36.19 157.23,-42.69 161.78,-42.69"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M441.5,-191.97C441.5,-186.06 441.5,-179.33 441.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="443.78,-172.78 441.5,-166.28 439.23,-172.78 443.78,-172.78"/>
+</g>
+<!-- n4&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M441.5,-129.78C441.5,-124.01 441.5,-117.41 441.5,-111.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="443.78,-110.82 441.5,-104.32 439.23,-110.82 443.78,-110.82"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge4" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M254.5,-191.97C254.5,-186.06 254.5,-179.33 254.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="256.78,-172.78 254.5,-166.28 252.23,-172.78 256.78,-172.78"/>
+</g>
+<!-- n6&#45;&gt;n1 -->
+<g id="edge5" class="edge">
+<title>n6&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M228.54,-129.78C216.92,-122.08 203.11,-112.92 190.91,-104.83"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="192.1,-102.89 185.43,-101.19 189.59,-106.68 192.1,-102.89"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M125,-166C125,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-142 0,-142 0,-136 6,-130 12,-130 12,-130 125,-130 125,-130 131,-130 137,-136 137,-142 137,-142 137,-154 137,-154 137,-160 131,-166 125,-166"/>
+<text text-anchor="middle" x="68.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Lockfile + source</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M220.5,-101C220.5,-101 98.5,-101 98.5,-101 92.5,-101 86.5,-95 86.5,-89 86.5,-89 86.5,-77 86.5,-77 86.5,-71 92.5,-65 98.5,-65 98.5,-65 220.5,-65 220.5,-65 226.5,-65 232.5,-71 232.5,-77 232.5,-77 232.5,-89 232.5,-89 232.5,-95 226.5,-101 220.5,-101"/>
+<text text-anchor="middle" x="159.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Reproducible build</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M217.5,-36C217.5,-36 101.5,-36 101.5,-36 95.5,-36 89.5,-30 89.5,-24 89.5,-24 89.5,-12 89.5,-12 89.5,-6 95.5,0 101.5,0 101.5,0 217.5,0 217.5,0 223.5,0 229.5,-6 229.5,-12 229.5,-12 229.5,-24 229.5,-24 229.5,-30 223.5,-36 217.5,-36"/>
+<text text-anchor="middle" x="159.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Versioned artifact</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M484,-228C484,-228 399,-228 399,-228 393,-228 387,-222 387,-216 387,-216 387,-204 387,-204 387,-198 393,-192 399,-192 399,-192 484,-192 484,-192 490,-192 496,-198 496,-204 496,-204 496,-216 496,-216 496,-222 490,-228 484,-228"/>
+<text text-anchor="middle" x="441.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Untrusted PR</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M495.5,-166C495.5,-166 387.5,-166 387.5,-166 381.5,-166 375.5,-160 375.5,-154 375.5,-154 375.5,-142 375.5,-142 375.5,-136 381.5,-130 387.5,-130 387.5,-130 495.5,-130 495.5,-130 501.5,-130 507.5,-136 507.5,-142 507.5,-142 507.5,-154 507.5,-154 507.5,-160 501.5,-166 495.5,-166"/>
+<text text-anchor="middle" x="441.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Untrusted cache</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M324.5,-228C324.5,-228 184.5,-228 184.5,-228 178.5,-228 172.5,-222 172.5,-216 172.5,-216 172.5,-204 172.5,-204 172.5,-198 178.5,-192 184.5,-192 184.5,-192 324.5,-192 324.5,-192 330.5,-192 336.5,-198 336.5,-204 336.5,-204 336.5,-216 336.5,-216 336.5,-222 330.5,-228 324.5,-228"/>
+<text text-anchor="middle" x="254.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Protected release job</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M340.5,-166C340.5,-166 168.5,-166 168.5,-166 162.5,-166 156.5,-160 156.5,-154 156.5,-154 156.5,-142 156.5,-142 156.5,-136 162.5,-130 168.5,-130 168.5,-130 340.5,-130 340.5,-130 346.5,-130 352.5,-136 352.5,-142 352.5,-142 352.5,-154 352.5,-154 352.5,-160 346.5,-166 340.5,-166"/>
+<text text-anchor="middle" x="254.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Trusted cache namespace</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M529.5,-104C529.5,-104 353.5,-104 353.5,-104 347.5,-104 341.5,-98 341.5,-92 341.5,-92 341.5,-74 341.5,-74 341.5,-68 347.5,-62 353.5,-62 353.5,-62 529.5,-62 529.5,-62 535.5,-62 541.5,-68 541.5,-74 541.5,-74 541.5,-92 541.5,-92 541.5,-98 535.5,-104 529.5,-104"/>
+<text text-anchor="middle" x="441.5" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Never restore in privileged</text>
+<text text-anchor="middle" x="441.5" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">job</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A PR cache poisoned with a malicious binary must never be consumed by a privileged release job.</text><text x="68" y="630.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="654.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A branch-name tag is not immutable and cached dependencies are not release evidence.</text></svg>

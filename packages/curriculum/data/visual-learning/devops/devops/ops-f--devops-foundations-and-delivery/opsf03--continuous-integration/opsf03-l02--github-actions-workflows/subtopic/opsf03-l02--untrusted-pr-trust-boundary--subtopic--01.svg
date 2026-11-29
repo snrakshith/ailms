@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 564" width="1080" height="564" role="img" aria-labelledby="title description"><title id="title">Untrusted pr trust boundary</title><desc id="description">Fork PR → Unprivileged tests → Report result. Reviewed main commit → Protected release job → OIDC identity → Deploy approved digest. Fork PR → Never receives production credentials</desc><rect width="1080" height="564" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">OPSF03-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Untrusted pr trust boundary</text><svg x="40.00" y="118" width="1000.00" height="413.49"
+ viewBox="0.00 0.00 649.60 268.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 257.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M219.5,-247C219.5,-247 160.5,-247 160.5,-247 154.5,-247 148.5,-241 148.5,-235 148.5,-235 148.5,-223 148.5,-223 148.5,-217 154.5,-211 160.5,-211 160.5,-211 219.5,-211 219.5,-211 225.5,-211 231.5,-217 231.5,-223 231.5,-223 231.5,-235 231.5,-235 231.5,-241 225.5,-247 219.5,-247"/>
+<text text-anchor="middle" x="190" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Fork PR</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M152,-174C152,-174 12,-174 12,-174 6,-174 0,-168 0,-162 0,-162 0,-150 0,-150 0,-144 6,-138 12,-138 12,-138 152,-138 152,-138 158,-138 164,-144 164,-150 164,-150 164,-162 164,-162 164,-168 158,-174 152,-174"/>
+<text text-anchor="middle" x="82" y="-152.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Unprivileged tests</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M164.13,-210.99C149.15,-201.14 130.15,-188.66 114.2,-178.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="115.23,-175.91 108.03,-174.11 112.54,-180.01 115.23,-175.91"/>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M398,-182C398,-182 198,-182 198,-182 192,-182 186,-176 186,-170 186,-170 186,-142 186,-142 186,-136 192,-130 198,-130 198,-130 398,-130 398,-130 404,-130 410,-136 410,-142 410,-142 410,-170 410,-170 410,-176 404,-182 398,-182"/>
+<text text-anchor="middle" x="298" y="-161" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Never receives production</text>
+<text text-anchor="middle" x="298" y="-144" font-family="DejaVu Sans" font-size="15.00" fill="#193049">credentials</text>
+</g>
+<!-- n0&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n0&#45;&gt;n7</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M215.87,-210.99C227.23,-203.52 240.9,-194.54 253.8,-186.06"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="255.16,-188.1 259.66,-182.2 252.47,-184 255.16,-188.1"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M131.5,-101C131.5,-101 32.5,-101 32.5,-101 26.5,-101 20.5,-95 20.5,-89 20.5,-89 20.5,-77 20.5,-77 20.5,-71 26.5,-65 32.5,-65 32.5,-65 131.5,-65 131.5,-65 137.5,-65 143.5,-71 143.5,-77 143.5,-77 143.5,-89 143.5,-89 143.5,-95 137.5,-101 131.5,-101"/>
+<text text-anchor="middle" x="82" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Report result</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M82,-137.81C82,-128.92 82,-117.91 82,-108.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="84.45,-108.03 82,-101.03 79.55,-108.03 84.45,-108.03"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M613.5,-247C613.5,-247 436.5,-247 436.5,-247 430.5,-247 424.5,-241 424.5,-235 424.5,-235 424.5,-223 424.5,-223 424.5,-217 430.5,-211 436.5,-211 436.5,-211 613.5,-211 613.5,-211 619.5,-211 625.5,-217 625.5,-223 625.5,-223 625.5,-235 625.5,-235 625.5,-241 619.5,-247 613.5,-247"/>
+<text text-anchor="middle" x="525" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Reviewed main commit</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M605.5,-174C605.5,-174 444.5,-174 444.5,-174 438.5,-174 432.5,-168 432.5,-162 432.5,-162 432.5,-150 432.5,-150 432.5,-144 438.5,-138 444.5,-138 444.5,-138 605.5,-138 605.5,-138 611.5,-138 617.5,-144 617.5,-150 617.5,-150 617.5,-162 617.5,-162 617.5,-168 611.5,-174 605.5,-174"/>
+<text text-anchor="middle" x="525" y="-152.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Protected release job</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M525,-210.81C525,-201.92 525,-190.91 525,-181.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="527.45,-181.03 525,-174.03 522.55,-181.03 527.45,-181.03"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M577,-101C577,-101 473,-101 473,-101 467,-101 461,-95 461,-89 461,-89 461,-77 461,-77 461,-71 467,-65 473,-65 473,-65 577,-65 577,-65 583,-65 589,-71 589,-77 589,-77 589,-89 589,-89 589,-95 583,-101 577,-101"/>
+<text text-anchor="middle" x="525" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">OIDC identity</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M525,-137.81C525,-128.92 525,-117.91 525,-108.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="527.45,-108.03 525,-101.03 522.55,-108.03 527.45,-108.03"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M616,-36C616,-36 434,-36 434,-36 428,-36 422,-30 422,-24 422,-24 422,-12 422,-12 422,-6 428,0 434,0 434,0 616,0 616,0 622,0 628,-6 628,-12 628,-12 628,-24 628,-24 628,-30 622,-36 616,-36"/>
+<text text-anchor="middle" x="525" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Deploy approved digest</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M525,-64.78C525,-58.26 525,-50.69 525,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="527.45,-43.19 525,-36.19 522.55,-43.19 527.45,-43.19"/>
+</g>
+</g>
+</svg>
+</svg>

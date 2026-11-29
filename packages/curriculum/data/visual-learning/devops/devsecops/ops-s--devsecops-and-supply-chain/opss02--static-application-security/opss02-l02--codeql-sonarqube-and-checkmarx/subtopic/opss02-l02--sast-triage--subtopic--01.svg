@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 607" width="1080" height="607" role="img" aria-labelledby="title description"><title id="title">Sast triage</title><desc id="description">Scanner finding → Validate reachable code and data flow → Confirmed risk → Fix and regression test. Validate reachable code and data flow → False positive → Document bounded exception</desc><rect width="1080" height="607" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">OPSS02-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Sast triage</text><svg x="120.87" y="118" width="838.27" height="456.62"
+ viewBox="0.00 0.00 493.10 268.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 257.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M282,-247C282,-247 160,-247 160,-247 154,-247 148,-241 148,-235 148,-235 148,-223 148,-223 148,-217 154,-211 160,-211 160,-211 282,-211 282,-211 288,-211 294,-217 294,-223 294,-223 294,-235 294,-235 294,-241 288,-247 282,-247"/>
+<text text-anchor="middle" x="221" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Scanner finding</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M329,-182C329,-182 113,-182 113,-182 107,-182 101,-176 101,-170 101,-170 101,-142 101,-142 101,-136 107,-130 113,-130 113,-130 329,-130 329,-130 335,-130 341,-136 341,-142 341,-142 341,-170 341,-170 341,-176 335,-182 329,-182"/>
+<text text-anchor="middle" x="221" y="-161" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Validate reachable code and</text>
+<text text-anchor="middle" x="221" y="-144" font-family="DejaVu Sans" font-size="15.00" fill="#193049">data flow</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M221,-210.81C221,-204.35 221,-196.77 221,-189.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="223.45,-189.08 221,-182.09 218.55,-189.09 223.45,-189.08"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M200,-101C200,-101 88,-101 88,-101 82,-101 76,-95 76,-89 76,-89 76,-77 76,-77 76,-71 82,-65 88,-65 88,-65 200,-65 200,-65 206,-65 212,-71 212,-77 212,-77 212,-89 212,-89 212,-95 206,-101 200,-101"/>
+<text text-anchor="middle" x="144" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Confirmed risk</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M193.64,-129.77C185.35,-122.13 176.31,-113.79 168.24,-106.35"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="169.63,-104.3 162.83,-101.36 166.31,-107.91 169.63,-104.3"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M373,-101C373,-101 269,-101 269,-101 263,-101 257,-95 257,-89 257,-89 257,-77 257,-77 257,-71 263,-65 269,-65 269,-65 373,-65 373,-65 379,-65 385,-71 385,-77 385,-77 385,-89 385,-89 385,-95 379,-101 373,-101"/>
+<text text-anchor="middle" x="321" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">False positive</text>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M256.26,-129.97C267.64,-121.88 280.15,-113 291.11,-105.22"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="292.73,-107.07 297.02,-101.02 289.9,-103.08 292.73,-107.07"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M184,-36C184,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 184,0 184,0 190,0 196,-6 196,-12 196,-12 196,-24 196,-24 196,-30 190,-36 184,-36"/>
+<text text-anchor="middle" x="98" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Fix and regression test</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M131.43,-64.78C126.36,-57.84 120.43,-49.72 114.99,-42.26"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="116.66,-40.4 110.55,-36.19 112.7,-43.29 116.66,-40.4"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M459.5,-36C459.5,-36 230.5,-36 230.5,-36 224.5,-36 218.5,-30 218.5,-24 218.5,-24 218.5,-12 218.5,-12 218.5,-6 224.5,0 230.5,0 230.5,0 459.5,0 459.5,0 465.5,0 471.5,-6 471.5,-12 471.5,-12 471.5,-24 471.5,-24 471.5,-30 465.5,-36 459.5,-36"/>
+<text text-anchor="middle" x="345" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Document bounded exception</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M327.56,-64.78C330.1,-58.12 333.05,-50.37 335.8,-43.16"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="338.25,-43.61 338.45,-36.19 333.67,-41.86 338.25,-43.61"/>
+</g>
+</g>
+</svg>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 503" width="1080" height="503" role="img" aria-labelledby="title description"><title id="title">Retrieval correction</title><desc id="description">Retrieve passages → Assess retrieval quality → High: use selected passages. Assess retrieval quality → Low: alternate source or abstain. Assess retrieval quality → Mixed: refine and supplement. High: use selected passages → Grounded answer. Mixed: refine and supplement → Re-evaluate evidence. Low: alternate source or abstain → Re-evaluate evidence</desc><rect width="1080" height="503" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G04-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Retrieval correction</text><svg x="40.00" y="118" width="1000.00" height="352.22"
+ viewBox="0.00 0.00 762.60 268.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 257.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M433.5,-247C433.5,-247 295.5,-247 295.5,-247 289.5,-247 283.5,-241 283.5,-235 283.5,-235 283.5,-223 283.5,-223 283.5,-217 289.5,-211 295.5,-211 295.5,-211 433.5,-211 433.5,-211 439.5,-211 445.5,-217 445.5,-223 445.5,-223 445.5,-235 445.5,-235 445.5,-241 439.5,-247 433.5,-247"/>
+<text text-anchor="middle" x="364.5" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Retrieve passages</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M453,-182C453,-182 276,-182 276,-182 270,-182 264,-176 264,-170 264,-170 264,-158 264,-158 264,-152 270,-146 276,-146 276,-146 453,-146 453,-146 459,-146 465,-152 465,-158 465,-158 465,-170 465,-170 465,-176 459,-182 453,-182"/>
+<text text-anchor="middle" x="364.5" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Assess retrieval quality</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M364.5,-210.78C364.5,-204.26 364.5,-196.69 364.5,-189.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="366.95,-189.19 364.5,-182.19 362.05,-189.19 366.95,-189.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M227,-109C227,-109 12,-109 12,-109 6,-109 0,-103 0,-97 0,-97 0,-85 0,-85 0,-79 6,-73 12,-73 12,-73 227,-73 227,-73 233,-73 239,-79 239,-85 239,-85 239,-97 239,-97 239,-103 233,-109 227,-109"/>
+<text text-anchor="middle" x="119.5" y="-87.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">High: use selected passages</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M305.82,-145.99C269.57,-135.49 222.97,-121.99 185.45,-111.11"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="185.96,-108.71 178.55,-109.11 184.6,-113.42 185.96,-108.71"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M456,-117C456,-117 273,-117 273,-117 267,-117 261,-111 261,-105 261,-105 261,-77 261,-77 261,-71 267,-65 273,-65 273,-65 456,-65 456,-65 462,-65 468,-71 468,-77 468,-77 468,-105 468,-105 468,-111 462,-117 456,-117"/>
+<text text-anchor="middle" x="364.5" y="-96" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Low: alternate source or</text>
+<text text-anchor="middle" x="364.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#193049">abstain</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M364.5,-145.81C364.5,-139.35 364.5,-131.77 364.5,-124.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="366.95,-124.08 364.5,-117.09 362.05,-124.09 366.95,-124.08"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M729,-109C729,-109 502,-109 502,-109 496,-109 490,-103 490,-97 490,-97 490,-85 490,-85 490,-79 496,-73 502,-73 502,-73 729,-73 729,-73 735,-73 741,-79 741,-85 741,-85 741,-97 741,-97 741,-103 735,-109 729,-109"/>
+<text text-anchor="middle" x="615.5" y="-87.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Mixed: refine and supplement</text>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M424.62,-145.99C461.76,-135.49 509.49,-121.99 547.93,-111.11"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="548.93,-113.38 555,-109.11 547.6,-108.66 548.93,-113.38"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M187,-36C187,-36 52,-36 52,-36 46,-36 40,-30 40,-24 40,-24 40,-12 40,-12 40,-6 46,0 52,0 52,0 187,0 187,0 193,0 199,-6 199,-12 199,-12 199,-24 199,-24 199,-30 193,-36 187,-36"/>
+<text text-anchor="middle" x="119.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Grounded answer</text>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M119.5,-72.81C119.5,-63.92 119.5,-52.91 119.5,-43.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="121.95,-43.03 119.5,-36.03 117.05,-43.03 121.95,-43.03"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M572,-36C572,-36 407,-36 407,-36 401,-36 395,-30 395,-24 395,-24 395,-12 395,-12 395,-6 401,0 407,0 407,0 572,0 572,0 578,0 584,-6 584,-12 584,-12 584,-24 584,-24 584,-30 578,-36 572,-36"/>
+<text text-anchor="middle" x="489.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Re&#45;evaluate evidence</text>
+</g>
+<!-- n3&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M408.57,-64.97C423.2,-56.66 439.31,-47.51 453.28,-39.58"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="454.65,-41.61 459.53,-36.02 452.23,-37.35 454.65,-41.61"/>
+</g>
+<!-- n4&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M585.32,-72.99C567.53,-62.97 544.89,-50.21 526.09,-39.62"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="527.17,-37.42 519.87,-36.11 524.77,-41.68 527.17,-37.42"/>
+</g>
+</g>
+</svg>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1106" width="1080" height="1106" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Forward pass, backpropagation and loss functions</title><desc id="lesson-description">Input x → Layer 1 + activation → Layer 2 → Prediction ŷ → Loss L. Loss L → Backpropagate ∂L/∂ŷ → Chain rule through layers → Update parameters. Worked example: Compute gradients for a tiny scalar two-layer network and compare to autograd.. Caution: Detaching a tensor breaks its gradient path; incorrect logits/target shapes can silently mislead.</desc><rect x="0" y="0" width="1080" height="1106" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">D01-L03  /  Deep Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Forward pass, backpropagation and loss functions</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="366.46" y="0" width="347.07" height="793.47"
+ viewBox="0.00 0.00 216.92 495.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 482.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M95.5,-433.97C95.5,-428.06 95.5,-421.33 95.5,-414.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="97.78,-414.78 95.5,-408.28 93.23,-414.78 97.78,-414.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M95.5,-371.97C95.5,-366.06 95.5,-359.33 95.5,-352.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="97.78,-352.78 95.5,-346.28 93.23,-352.78 97.78,-352.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M95.5,-309.97C95.5,-304.06 95.5,-297.33 95.5,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="97.78,-290.78 95.5,-284.28 93.23,-290.78 97.78,-290.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M95.5,-247.97C95.5,-242.06 95.5,-235.33 95.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="97.78,-228.78 95.5,-222.28 93.23,-228.78 97.78,-228.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M95.5,-185.97C95.5,-180.06 95.5,-173.33 95.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="97.78,-166.78 95.5,-160.28 93.23,-166.78 97.78,-166.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M95.5,-123.97C95.5,-118.06 95.5,-111.33 95.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="97.78,-104.78 95.5,-98.28 93.23,-104.78 97.78,-104.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M95.5,-61.97C95.5,-56.06 95.5,-49.33 95.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="97.78,-42.78 95.5,-36.28 93.23,-42.78 97.78,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M117.5,-470C117.5,-470 73.5,-470 73.5,-470 67.5,-470 61.5,-464 61.5,-458 61.5,-458 61.5,-446 61.5,-446 61.5,-440 67.5,-434 73.5,-434 73.5,-434 117.5,-434 117.5,-434 123.5,-434 129.5,-440 129.5,-446 129.5,-446 129.5,-458 129.5,-458 129.5,-464 123.5,-470 117.5,-470"/>
+<text text-anchor="middle" x="95.5" y="-448.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Input x</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M162.5,-408C162.5,-408 28.5,-408 28.5,-408 22.5,-408 16.5,-402 16.5,-396 16.5,-396 16.5,-384 16.5,-384 16.5,-378 22.5,-372 28.5,-372 28.5,-372 162.5,-372 162.5,-372 168.5,-372 174.5,-378 174.5,-384 174.5,-384 174.5,-396 174.5,-396 174.5,-402 168.5,-408 162.5,-408"/>
+<text text-anchor="middle" x="95.5" y="-386.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Layer 1 + activation</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M119.5,-346C119.5,-346 71.5,-346 71.5,-346 65.5,-346 59.5,-340 59.5,-334 59.5,-334 59.5,-322 59.5,-322 59.5,-316 65.5,-310 71.5,-310 71.5,-310 119.5,-310 119.5,-310 125.5,-310 131.5,-316 131.5,-322 131.5,-322 131.5,-334 131.5,-334 131.5,-340 125.5,-346 119.5,-346"/>
+<text text-anchor="middle" x="95.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Layer 2</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M134,-284C134,-284 57,-284 57,-284 51,-284 45,-278 45,-272 45,-272 45,-260 45,-260 45,-254 51,-248 57,-248 57,-248 134,-248 134,-248 140,-248 146,-254 146,-260 146,-260 146,-272 146,-272 146,-278 140,-284 134,-284"/>
+<text text-anchor="middle" x="95.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prediction ŷ</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M115,-222C115,-222 76,-222 76,-222 70,-222 64,-216 64,-210 64,-210 64,-198 64,-198 64,-192 70,-186 76,-186 76,-186 115,-186 115,-186 121,-186 127,-192 127,-198 127,-198 127,-210 127,-210 127,-216 121,-222 115,-222"/>
+<text text-anchor="middle" x="95.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Loss L</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M164,-160C164,-160 27,-160 27,-160 21,-160 15,-154 15,-148 15,-148 15,-136 15,-136 15,-130 21,-124 27,-124 27,-124 164,-124 164,-124 170,-124 176,-130 176,-136 176,-136 176,-148 176,-148 176,-154 170,-160 164,-160"/>
+<text text-anchor="middle" x="95.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Backpropagate ∂L/∂ŷ</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M179,-98C179,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 179,-62 179,-62 185,-62 191,-68 191,-74 191,-74 191,-86 191,-86 191,-92 185,-98 179,-98"/>
+<text text-anchor="middle" x="95.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Chain rule through layers</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M159.5,-36C159.5,-36 31.5,-36 31.5,-36 25.5,-36 19.5,-30 19.5,-24 19.5,-24 19.5,-12 19.5,-12 19.5,-6 25.5,0 31.5,0 31.5,0 159.5,0 159.5,0 165.5,0 171.5,-6 171.5,-12 171.5,-12 171.5,-24 171.5,-24 171.5,-30 165.5,-36 159.5,-36"/>
+<text text-anchor="middle" x="95.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Update parameters</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="932.4720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="960.4720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="984.4720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compute gradients for a tiny scalar two-layer network and compare to autograd.</text><text x="68" y="1017.4720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="1041.4720000000002" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Detaching a tensor breaks its gradient path; incorrect logits/target shapes can silently mislead.</text></svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 801" width="1080" height="801" role="img" aria-labelledby="title description"><title id="title">Scan digest promotion</title><desc id="description">Build image → Resolve immutable digest → Scan that digest → Pass policy → Sign digest → Deploy same digest. Scan that digest → Fail policy → Remediate and rebuild</desc><rect width="1080" height="801" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">OPSS04-L01 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Scan digest promotion</text><svg x="213.09" y="118" width="653.82" height="650.42"
+ viewBox="0.00 0.00 384.60 382.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 371.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M221.5,-361C221.5,-361 128.5,-361 128.5,-361 122.5,-361 116.5,-355 116.5,-349 116.5,-349 116.5,-337 116.5,-337 116.5,-331 122.5,-325 128.5,-325 128.5,-325 221.5,-325 221.5,-325 227.5,-325 233.5,-331 233.5,-337 233.5,-337 233.5,-349 233.5,-349 233.5,-355 227.5,-361 221.5,-361"/>
+<text text-anchor="middle" x="175" y="-339.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Build image</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M273.5,-296C273.5,-296 76.5,-296 76.5,-296 70.5,-296 64.5,-290 64.5,-284 64.5,-284 64.5,-272 64.5,-272 64.5,-266 70.5,-260 76.5,-260 76.5,-260 273.5,-260 273.5,-260 279.5,-260 285.5,-266 285.5,-272 285.5,-272 285.5,-284 285.5,-284 285.5,-290 279.5,-296 273.5,-296"/>
+<text text-anchor="middle" x="175" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Resolve immutable digest</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M175,-324.78C175,-318.26 175,-310.69 175,-303.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="177.45,-303.19 175,-296.19 172.55,-303.19 177.45,-303.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M238,-231C238,-231 112,-231 112,-231 106,-231 100,-225 100,-219 100,-219 100,-207 100,-207 100,-201 106,-195 112,-195 112,-195 238,-195 238,-195 244,-195 250,-201 250,-207 250,-207 250,-219 250,-219 250,-225 244,-231 238,-231"/>
+<text text-anchor="middle" x="175" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Scan that digest</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M175,-259.78C175,-253.26 175,-245.69 175,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="177.45,-238.19 175,-231.19 172.55,-238.19 177.45,-238.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M154,-166C154,-166 70,-166 70,-166 64,-166 58,-160 58,-154 58,-154 58,-142 58,-142 58,-136 64,-130 70,-130 70,-130 154,-130 154,-130 160,-130 166,-136 166,-142 166,-142 166,-154 166,-154 166,-160 160,-166 154,-166"/>
+<text text-anchor="middle" x="112" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Pass policy</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M157.78,-194.78C150.56,-187.56 142.07,-179.07 134.37,-171.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="135.88,-169.41 129.19,-166.19 132.41,-172.88 135.88,-169.41"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M290,-166C290,-166 212,-166 212,-166 206,-166 200,-160 200,-154 200,-154 200,-142 200,-142 200,-136 206,-130 212,-130 212,-130 290,-130 290,-130 296,-130 302,-136 302,-142 302,-142 302,-154 302,-154 302,-160 296,-166 290,-166"/>
+<text text-anchor="middle" x="251" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Fail policy</text>
+</g>
+<!-- n2&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M195.77,-194.78C204.73,-187.35 215.32,-178.58 224.81,-170.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="226.43,-172.55 230.26,-166.19 223.31,-168.78 226.43,-172.55"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M130.5,-101C130.5,-101 43.5,-101 43.5,-101 37.5,-101 31.5,-95 31.5,-89 31.5,-89 31.5,-77 31.5,-77 31.5,-71 37.5,-65 43.5,-65 43.5,-65 130.5,-65 130.5,-65 136.5,-65 142.5,-71 142.5,-77 142.5,-77 142.5,-89 142.5,-89 142.5,-95 136.5,-101 130.5,-101"/>
+<text text-anchor="middle" x="87" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Sign digest</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M105.17,-129.78C102.47,-122.98 99.32,-115.04 96.41,-107.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="98.68,-106.8 93.82,-101.19 94.13,-108.6 98.68,-106.8"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M162,-36C162,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 162,0 162,0 168,0 174,-6 174,-12 174,-12 174,-24 174,-24 174,-30 168,-36 162,-36"/>
+<text text-anchor="middle" x="87" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Deploy same digest</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M87,-64.78C87,-58.26 87,-50.69 87,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="89.45,-43.19 87,-36.19 84.55,-43.19 89.45,-43.19"/>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M351,-101C351,-101 177,-101 177,-101 171,-101 165,-95 165,-89 165,-89 165,-77 165,-77 165,-71 171,-65 177,-65 177,-65 351,-65 351,-65 357,-65 363,-71 363,-77 363,-77 363,-89 363,-89 363,-95 357,-101 351,-101"/>
+<text text-anchor="middle" x="264" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Remediate and rebuild</text>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M254.55,-129.78C255.93,-123.12 257.53,-115.37 259.01,-108.16"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="261.44,-108.54 260.45,-101.19 256.64,-107.55 261.44,-108.54"/>
+</g>
+</g>
+</svg>
+</svg>

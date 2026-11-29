@@ -1,0 +1,902 @@
+[
+  {
+    "id": "OPSF01-L01-VI01",
+    "lesson_id": "OPSF01-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF01-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Processes, files and permissions without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: chmod 777 hides the root cause and broadens access. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF01-L01-VQ01",
+    "lesson_id": "OPSF01-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF01-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Processes, files and permissions. Trace the worked example in the lesson (A service cannot read a config with mode 600 owned by another account. Check identity and path permissions before changing modes.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF01-L02-VI01",
+    "lesson_id": "OPSF01-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF01-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Shell scripting and automation without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: set -e does not replace explicit checks and has exceptions in conditional contexts. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF01-L02-VQ01",
+    "lesson_id": "OPSF01-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF01-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Shell scripting and automation. Trace the worked example in the lesson (A build piped through tee can appear successful when the build failed; pipefail preserves the failed pipeline status.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF01-L03-VI01",
+    "lesson_id": "OPSF01-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF01-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Networking, DNS, HTTP and TLS without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not disable certificate verification to fix trust errors. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF01-L03-VQ01",
+    "lesson_id": "OPSF01-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF01-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Networking, DNS, HTTP and TLS. Trace the worked example in the lesson (A 502 from a proxy indicates it answered HTTP, unlike a DNS failure or TCP timeout.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF02-L01-VI01",
+    "lesson_id": "OPSF02-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF02-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Git branching, commits and recovery without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Avoid destructive reset on shared branches or unsaved working trees. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF02-L01-VQ01",
+    "lesson_id": "OPSF02-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF02-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Git branching, commits and recovery. Trace the worked example in the lesson (A faulty shared commit should usually be reverted, not force-pushed away.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF02-L02-VI01",
+    "lesson_id": "OPSF02-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF02-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for GitHub pull requests and governance without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not allow unreviewed workflows or broad write access to protected branches. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF02-L02-VQ01",
+    "lesson_id": "OPSF02-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF02-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for GitHub pull requests and governance. Trace the worked example in the lesson (A developer skips a pre-commit hook, but required CI still blocks a failing change.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF03-L01-VI01",
+    "lesson_id": "OPSF03-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF03-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for CI/CD fundamentals and release strategies without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Rebuilding per environment can change dependencies and invalidate earlier evidence. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF03-L01-VQ01",
+    "lesson_id": "OPSF03-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF03-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for CI/CD fundamentals and release strategies. Trace the worked example in the lesson (A candidate receives 5% of traffic; compare error rates and latency against baseline before promotion.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF03-L01-VS-PIPELINE-GATES",
+    "lesson_id": "OPSF03-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "asset_id": "OPSF03-L01--pipeline-gates--animation--01",
+    "type": "visual_prediction",
+    "question": "After examining the animated example for CI/CD gate simulator, predict the final state for first failed stage (0=none) = 6. Explain the intermediate update(s). Then check using the playground.",
+    "points": 3
+  },
+  {
+    "id": "OPSF03-L02-VI01",
+    "lesson_id": "OPSF03-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF03-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for GitHub Actions workflows without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Mutable action tags and privileged pull_request_target can expose secrets to untrusted code. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF03-L02-VQ01",
+    "lesson_id": "OPSF03-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF03-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for GitHub Actions workflows. Trace the worked example in the lesson (Run tests on pull_request with read-only token and no production secrets. Deployment runs from approved main commits.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF03-L03-VI01",
+    "lesson_id": "OPSF03-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF03-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Jenkins declarative pipeline without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Printing secrets or reusing a workspace across trust levels leaks data. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF03-L03-VQ01",
+    "lesson_id": "OPSF03-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF03-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Jenkins declarative pipeline. Trace the worked example in the lesson (A controller should orchestrate rather than execute arbitrary PR builds on itself.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF03-L04-VI01",
+    "lesson_id": "OPSF03-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF03-L04--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Artifacts, caching and dependency locking without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A branch-name tag is not immutable and cached dependencies are not release evidence. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF03-L04-VQ01",
+    "lesson_id": "OPSF03-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF03-L04--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Artifacts, caching and dependency locking. Trace the worked example in the lesson (A PR cache poisoned with a malicious binary must never be consumed by a privileged release job.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF04-L01-VI01",
+    "lesson_id": "OPSF04-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF04-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Docker images and containers without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A container is not a VM-level security boundary; never bake secrets into layers. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF04-L01-VQ01",
+    "lesson_id": "OPSF04-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF04-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Docker images and containers. Trace the worked example in the lesson (A Python service can run from an image with only application files and runtime dependencies.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF04-L02-VI01",
+    "lesson_id": "OPSF04-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF04-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Container networking, volumes and Compose without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: depends_on alone does not guarantee readiness; publishing all ports broadens exposure. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF04-L02-VQ01",
+    "lesson_id": "OPSF04-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF04-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Container networking, volumes and Compose. Trace the worked example in the lesson (An app inside a container reaches another service by its Compose service name, not localhost.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF05-L01-VI01",
+    "lesson_id": "OPSF05-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF05-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for AWS IAM, networking and compute without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: An unrestricted SSH rule and static access keys are avoidable risk. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF05-L01-VQ01",
+    "lesson_id": "OPSF05-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF05-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for AWS IAM, networking and compute. Trace the worked example in the lesson (An ALB in public subnets can forward to private EC2 or EKS workloads without public workload IPs.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF05-L02-VI01",
+    "lesson_id": "OPSF05-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF05-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Terraform configuration and lifecycle without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A plan can contain sensitive values; do not upload it publicly. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF05-L02-VQ01",
+    "lesson_id": "OPSF05-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF05-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Terraform configuration and lifecycle. Trace the worked example in the lesson (A local terraform_data resource can demonstrate plan and apply without cloud charges.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF05-L03-VI01",
+    "lesson_id": "OPSF05-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF05-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Terraform modules, state and environments without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not commit state, plans or credentials; sensitive output masks display but not state contents. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF05-L03-VQ01",
+    "lesson_id": "OPSF05-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF05-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Terraform modules, state and environments. Trace the worked example in the lesson (Moving a resource into a module without a moved block may propose replacement.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF05-L04-VI01",
+    "lesson_id": "OPSF05-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF05-L04--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Ansible configuration management without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Check mode is not a guarantee for every module; avoid ad hoc shell where a module exists. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF05-L04-VQ01",
+    "lesson_id": "OPSF05-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF05-L04--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Ansible configuration management. Trace the worked example in the lesson (The copy module ensures file content and mode, unlike repeatedly appending shell output.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF06-L01-VI01",
+    "lesson_id": "OPSF06-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF06-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Cluster architecture and workloads without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A Pod IP is ephemeral; route clients through Services. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF06-L01-VQ01",
+    "lesson_id": "OPSF06-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF06-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Cluster architecture and workloads. Trace the worked example in the lesson (Deleting a Deployment-managed Pod causes a controller to create a replacement.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF06-L01-VS-DEPLOYMENT-RECONCILIATION",
+    "lesson_id": "OPSF06-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "asset_id": "OPSF06-L01--deployment-reconciliation--animation--01",
+    "type": "visual_prediction",
+    "question": "After examining the animated example for Kubernetes deployment reconciliation, predict the final state for desired replicas = 8. Explain the intermediate update(s). Then check using the playground.",
+    "points": 3
+  },
+  {
+    "id": "OPSF06-L02-VI01",
+    "lesson_id": "OPSF06-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF06-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Services, ingress and DNS without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: An Ingress resource without a controller does not route traffic. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF06-L02-VQ01",
+    "lesson_id": "OPSF06-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF06-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Services, ingress and DNS. Trace the worked example in the lesson (A service with no matching selector has no ready endpoints even if pods are healthy.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF06-L03-VI01",
+    "lesson_id": "OPSF06-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF06-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for ConfigMap, Secret, storage and resources without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Secrets in Git are exposed even when base64 encoded. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF06-L03-VQ01",
+    "lesson_id": "OPSF06-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF06-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for ConfigMap, Secret, storage and resources. Trace the worked example in the lesson (A Pod pending due to excessive requests differs from an OOMKilled process exceeding its memory limit.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF06-L04-VI01",
+    "lesson_id": "OPSF06-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF06-L04--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Health probes, scaling and rolling releases without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Using the same dependency-sensitive liveness and readiness can create restart storms. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF06-L04-VQ01",
+    "lesson_id": "OPSF06-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF06-L04--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Health probes, scaling and rolling releases. Trace the worked example in the lesson (A database outage may cause readiness to fail without requiring every app process to restart.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF06-L04-VS-ROLLING-UPDATE",
+    "lesson_id": "OPSF06-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "asset_id": "OPSF06-L04--rolling-update--animation--01",
+    "type": "visual_prediction",
+    "question": "After examining the animated example for Kubernetes rolling update, predict the final state for replicas = 8. Explain the intermediate update(s). Then check using the playground.",
+    "points": 3
+  },
+  {
+    "id": "OPSF06-L05-VI01",
+    "lesson_id": "OPSF06-L05",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF06-L05--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Debugging, RBAC and network policy without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not grant cluster-admin to fix a narrow permission error. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF06-L05-VQ01",
+    "lesson_id": "OPSF06-L05",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF06-L05--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Debugging, RBAC and network policy. Trace the worked example in the lesson (A 403 means authentication succeeded but authorization denied; inspect role bindings before changing permissions.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF07-L01-VI01",
+    "lesson_id": "OPSF07-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF07-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Helm chart structure and release management without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: helm template renders locally but does not prove cluster acceptance. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF07-L01-VQ01",
+    "lesson_id": "OPSF07-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF07-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Helm chart structure and release management. Trace the worked example in the lesson (A wrong selector in a template can make an upgrade impossible or break routing.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF07-L02-VI01",
+    "lesson_id": "OPSF07-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF07-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Argo CD reconciliation and GitOps without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: CI should not simultaneously apply manifests that GitOps owns. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF07-L02-VQ01",
+    "lesson_id": "OPSF07-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF07-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Argo CD reconciliation and GitOps. Trace the worked example in the lesson (Manual edits create drift; a reviewed Git revert restores desired state without fighting the controller.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF07-L02-VS-ARGOCD-DRIFT",
+    "lesson_id": "OPSF07-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "asset_id": "OPSF07-L02--argocd-drift--animation--01",
+    "type": "visual_prediction",
+    "question": "After examining the animated example for GitOps desired/live drift, predict the final state for desired replicas = 8. Explain the intermediate update(s). Then check using the playground.",
+    "points": 3
+  },
+  {
+    "id": "OPSF08-L01-VI01",
+    "lesson_id": "OPSF08-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF08-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Prometheus metrics and PromQL without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Averages obscure tail latency; dividing by zero needs explicit no-traffic handling. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF08-L01-VQ01",
+    "lesson_id": "OPSF08-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF08-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Prometheus metrics and PromQL. Trace the worked example in the lesson (Calculate 5xx fraction as sum(rate(errors[5m])) / sum(rate(requests[5m])) on consistent counters.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF08-L02-VI01",
+    "lesson_id": "OPSF08-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF08-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Grafana dashboards and alerting without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Dashboards are not alert policies; alert on user impact rather than every CPU spike. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF08-L02-VQ01",
+    "lesson_id": "OPSF08-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF08-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Grafana dashboards and alerting. Trace the worked example in the lesson (A 5-minute sustained error-rate alert is less noisy than one transient failure.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF08-L03-VI01",
+    "lesson_id": "OPSF08-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF08-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for ELK and structured logging without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not log authorization headers or unbounded payloads; index retention matters. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF08-L03-VQ01",
+    "lesson_id": "OPSF08-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF08-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for ELK and structured logging. Trace the worked example in the lesson (A 500 error can be connected to a trace ID across services.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF08-L04-VI01",
+    "lesson_id": "OPSF08-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF08-L04--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for OpenTelemetry and Datadog without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Never put secrets in span attributes; avoid baggage with sensitive data. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF08-L04-VQ01",
+    "lesson_id": "OPSF08-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF08-L04--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for OpenTelemetry and Datadog. Trace the worked example in the lesson (An inbound span and database child span expose where latency accumulates.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF08-L05-VI01",
+    "lesson_id": "OPSF08-L05",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSF08-L05--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for SLOs, incidents, Jira and PagerDuty without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A severity label without an owner and response procedure is not incident management. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSF08-L05-VQ01",
+    "lesson_id": "OPSF08-L05",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSF08-L05--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for SLOs, incidents, Jira and PagerDuty. Trace the worked example in the lesson (99.9% monthly success allows 0.1% unsuccessful requests; budget exhaustion can pause risky releases.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSF08-L05-VS-ERROR-BUDGET",
+    "lesson_id": "OPSF08-L05",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "asset_id": "OPSF08-L05--error-budget--animation--01",
+    "type": "visual_prediction",
+    "question": "After examining the animated example for SLO error-budget burn rate, predict the final state for failed requests = 100. Explain the intermediate update(s). Then check using the playground.",
+    "points": 3
+  },
+  {
+    "id": "OPSP01-L01-VI01",
+    "lesson_id": "OPSP01-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSP01-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Disaster recovery, backup and rollback without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Snapshots without tested restoration give false confidence. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSP01-L01-VQ01",
+    "lesson_id": "OPSP01-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSP01-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Disaster recovery, backup and rollback. Trace the worked example in the lesson (A deployment rolls back but destructive schema change remains; the migration plan must support old and new versions.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSP01-L02-VI01",
+    "lesson_id": "OPSP01-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSP01-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Progressive delivery and quality gates without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not promote solely because no alerts fired; unknown evidence fails closed. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSP01-L02-VQ01",
+    "lesson_id": "OPSP01-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSP01-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Progressive delivery and quality gates. Trace the worked example in the lesson (A candidate with 1 error in 2 requests is too small a sample for confident promotion.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSP01-L03-VI01",
+    "lesson_id": "OPSP01-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSP01-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Platform engineering and golden paths without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Overly rigid templates encourage bypasses; version and support migration paths. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSP01-L03-VQ01",
+    "lesson_id": "OPSP01-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSP01-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Platform engineering and golden paths. Trace the worked example in the lesson (A service scaffold provides health probes, resource defaults, CI tests and security gates with team-specific configuration.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSP01-L04-VI01",
+    "lesson_id": "OPSP01-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSP01-L04--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for End-to-end DevSecOps capstone without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A monolithic privileged job defeats separation of duties and makes rollback ambiguous. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSP01-L04-VQ01",
+    "lesson_id": "OPSP01-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSP01-L04--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for End-to-end DevSecOps capstone. Trace the worked example in the lesson (A patched version passes scans, gets signed, is deployed to staging and promoted only after health and DAST checks.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS01-L01-VI01",
+    "lesson_id": "OPSS01-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS01-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Threat modeling and secure pipeline design without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Passing scans cannot establish absence of vulnerabilities. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS01-L01-VQ01",
+    "lesson_id": "OPSS01-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS01-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Threat modeling and secure pipeline design. Trace the worked example in the lesson (A fork PR can run hostile code; it must not receive deployment credentials.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS01-L02-VI01",
+    "lesson_id": "OPSS01-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS01-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Hooks, Husky, linting and local feedback without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not store secrets in hook configs or assume hooks are mandatory security gates. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS01-L02-VQ01",
+    "lesson_id": "OPSS01-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS01-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Hooks, Husky, linting and local feedback. Trace the worked example in the lesson (A staged file with formatting errors is fixed before commit; CI independently enforces the same standard.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS02-L01-VI01",
+    "lesson_id": "OPSS02-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS02-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Semgrep and rule-based SAST without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Scanning only changed files misses contextual findings; do periodic full scans. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS02-L01-VQ01",
+    "lesson_id": "OPSS02-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS02-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Semgrep and rule-based SAST. Trace the worked example in the lesson (A rule detects unsafe string concatenation in query construction; parameter binding is the fix.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS02-L02-VI01",
+    "lesson_id": "OPSS02-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS02-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for CodeQL, SonarQube and Checkmarx without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A green quality gate does not replace review or threat modeling. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS02-L02-VQ01",
+    "lesson_id": "OPSS02-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS02-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for CodeQL, SonarQube and Checkmarx. Trace the worked example in the lesson (A tainted request parameter reaches an unsafe sink; triage by reachability and validate the fix.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS03-L01-VI01",
+    "lesson_id": "OPSS03-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS03-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for SCA: Snyk, Dependabot and OWASP Dependency-Check without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: CVSS alone ignores reachability, exposure and available fix; avoid permanent blanket ignores. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS03-L01-VQ01",
+    "lesson_id": "OPSS03-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS03-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for SCA: Snyk, Dependabot and OWASP Dependency-Check. Trace the worked example in the lesson (A vulnerable transitive library can require updating the parent dependency or constrained override.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS03-L02-VI01",
+    "lesson_id": "OPSS03-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS03-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Gitleaks and TruffleHog secrets detection without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Deleting a secret from the latest commit does not revoke it or remove older copies. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS03-L02-VQ01",
+    "lesson_id": "OPSS03-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS03-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Gitleaks and TruffleHog secrets detection. Trace the worked example in the lesson (A fake fixture matches a training rule, demonstrating detection without real credentials.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS03-L03-VI01",
+    "lesson_id": "OPSS03-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS03-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Vault and AWS Secrets Manager without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not log secret values or store them in Terraform state/CI artifacts. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS03-L03-VQ01",
+    "lesson_id": "OPSS03-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS03-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Vault and AWS Secrets Manager. Trace the worked example in the lesson (A compromised static password is replaced by a short-lived credential or rotated version with controlled rollout.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS04-L01-VI01",
+    "lesson_id": "OPSS04-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS04-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Trivy and Grype image scanning without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Scanner exit defaults can be zero on findings; explicitly configure gate and handle tool errors. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS04-L01-VQ01",
+    "lesson_id": "OPSS04-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS04-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Trivy and Grype image scanning. Trace the worked example in the lesson (An image tagged latest may resolve differently between scan and deployment; digest binds evidence to artifact.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS04-L01-VS-VULNERABILITY-GATE",
+    "lesson_id": "OPSS04-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "asset_id": "OPSS04-L01--vulnerability-gate--animation--01",
+    "type": "visual_prediction",
+    "question": "After examining the animated example for Image scan release gate, predict the final state for critical findings = 5. Explain the intermediate update(s). Then check using the playground.",
+    "points": 3
+  },
+  {
+    "id": "OPSS04-L02-VI01",
+    "lesson_id": "OPSS04-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS04-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Checkov and Trivy infrastructure scanning without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Scanning source alone can miss dynamic values; evaluate plan/rendered manifests as appropriate and protect sensitive plans. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS04-L02-VQ01",
+    "lesson_id": "OPSS04-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS04-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Checkov and Trivy infrastructure scanning. Trace the worked example in the lesson (A storage resource marked public or a privileged container is identified before deployment.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS05-L01-VI01",
+    "lesson_id": "OPSS05-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS05-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for OWASP ZAP and Burp Suite DAST without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not point scanners at production or public third-party hosts without authorization. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS05-L01-VQ01",
+    "lesson_id": "OPSS05-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS05-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for OWASP ZAP and Burp Suite DAST. Trace the worked example in the lesson (Missing security headers can be found via passive analysis; authenticated checks need test users and scoped sessions.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS05-L02-VI01",
+    "lesson_id": "OPSS05-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS05-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for OPA and Rego policy as code without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A missing field can yield undefined instead of true/false; define defaults and test shape errors. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS05-L02-VQ01",
+    "lesson_id": "OPSS05-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS05-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for OPA and Rego policy as code. Trace the worked example in the lesson (A deployment manifest requesting privileged=true violates an organization rule.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS05-L03-VI01",
+    "lesson_id": "OPSS05-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS05-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Kyverno Kubernetes admission policies without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A broad cluster-wide enforce rollout can break system workloads; scope and test before enforcement. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS05-L03-VQ01",
+    "lesson_id": "OPSS05-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS05-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Kyverno Kubernetes admission policies. Trace the worked example in the lesson (A policy rejects Pods without runAsNonRoot in a controlled namespace.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS06-L01-VI01",
+    "lesson_id": "OPSS06-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS06-L01--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Falco runtime detection without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Runtime detection does not automatically prevent behavior; false positives need context. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS06-L01-VQ01",
+    "lesson_id": "OPSS06-L01",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS06-L01--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Falco runtime detection. Trace the worked example in the lesson (A shell started inside an application container may be unusual and warrants triage.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS06-L02-VI01",
+    "lesson_id": "OPSS06-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS06-L02--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Syft SBOM and dependency inventory without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: SBOM completeness depends on package recognition; do not claim it proves absence of dependencies. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS06-L02-VQ01",
+    "lesson_id": "OPSS06-L02",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS06-L02--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Syft SBOM and dependency inventory. Trace the worked example in the lesson (A newly disclosed CVE can be mapped to a stored SBOM without rebuilding the image.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS06-L03-VI01",
+    "lesson_id": "OPSS06-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS06-L03--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Cosign signing, verification and provenance without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: Do not verify with broad identity regex or mutable tags; signature alone does not assert vulnerability-free. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS06-L03-VQ01",
+    "lesson_id": "OPSS06-L03",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS06-L03--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Cosign signing, verification and provenance. Trace the worked example in the lesson (An image signed by an unrelated identity is not acceptable even if signature cryptographically valid.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  },
+  {
+    "id": "OPSS06-L04-VI01",
+    "lesson_id": "OPSS06-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "visual_interview",
+    "asset_id": "OPSS06-L04--core-mechanism--overview--01",
+    "question": "At a whiteboard, redraw the mechanism for Secure scanners, CI identities and exceptions without copying its labels. Now explain how the diagram or expected result changes if this failure occurs: A pinned malicious version is still malicious; review provenance and advisories, rotate when compromised. Describe a verification step.",
+    "points": 5
+  },
+  {
+    "id": "OPSS06-L04-VQ01",
+    "lesson_id": "OPSS06-L04",
+    "curriculum_id": "DevOps_DevSecOps_LMS_Curriculum_v1",
+    "type": "diagram_short_answer",
+    "asset_id": "OPSS06-L04--core-mechanism--overview--01",
+    "question": "Use the core mechanism diagram for Secure scanners, CI identities and exceptions. Trace the worked example in the lesson (A compromised scanner can exfiltrate CI secrets; run untrusted scanning without deployment credentials and isolate permissions.). Identify the input, a key transition and the resulting state or output. Explain one condition that must hold for the result to be valid.",
+    "points": 4
+  }
+]

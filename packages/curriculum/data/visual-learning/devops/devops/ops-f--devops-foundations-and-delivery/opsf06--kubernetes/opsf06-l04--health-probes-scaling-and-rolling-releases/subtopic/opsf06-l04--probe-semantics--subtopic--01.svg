@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 537" width="1080" height="537" role="img" aria-labelledby="title description"><title id="title">Probe semantics</title><desc id="description">Container starts → Startup probe succeeds → Readiness probe → Ready: route traffic. Startup probe succeeds → Liveness probe → Failure threshold reached: restart. Readiness probe → Not ready: remove endpoint</desc><rect width="1080" height="537" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">OPSF06-L04 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Probe semantics</text><svg x="40.00" y="118" width="1000.00" height="386.70"
+ viewBox="0.00 0.00 694.60 268.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 257.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M454,-247C454,-247 331,-247 331,-247 325,-247 319,-241 319,-235 319,-235 319,-223 319,-223 319,-217 325,-211 331,-211 331,-211 454,-211 454,-211 460,-211 466,-217 466,-223 466,-223 466,-235 466,-235 466,-241 460,-247 454,-247"/>
+<text text-anchor="middle" x="392.5" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Container starts</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M482.5,-182C482.5,-182 302.5,-182 302.5,-182 296.5,-182 290.5,-176 290.5,-170 290.5,-170 290.5,-158 290.5,-158 290.5,-152 296.5,-146 302.5,-146 302.5,-146 482.5,-146 482.5,-146 488.5,-146 494.5,-152 494.5,-158 494.5,-158 494.5,-170 494.5,-170 494.5,-176 488.5,-182 482.5,-182"/>
+<text text-anchor="middle" x="392.5" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Startup probe succeeds</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M392.5,-210.78C392.5,-204.26 392.5,-196.69 392.5,-189.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="394.95,-189.19 392.5,-182.19 390.05,-189.19 394.95,-189.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M372.5,-117C372.5,-117 246.5,-117 246.5,-117 240.5,-117 234.5,-111 234.5,-105 234.5,-105 234.5,-93 234.5,-93 234.5,-87 240.5,-81 246.5,-81 246.5,-81 372.5,-81 372.5,-81 378.5,-81 384.5,-87 384.5,-93 384.5,-93 384.5,-105 384.5,-105 384.5,-111 378.5,-117 372.5,-117"/>
+<text text-anchor="middle" x="309.5" y="-95.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Readiness probe</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M369.82,-145.78C359.94,-138.28 348.25,-129.41 337.81,-121.49"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="339.21,-119.47 332.15,-117.19 336.25,-123.38 339.21,-119.47"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M576,-117C576,-117 461,-117 461,-117 455,-117 449,-111 449,-105 449,-105 449,-93 449,-93 449,-87 455,-81 461,-81 461,-81 576,-81 576,-81 582,-81 588,-87 588,-93 588,-93 588,-105 588,-105 588,-111 582,-117 576,-117"/>
+<text text-anchor="middle" x="518.5" y="-95.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Liveness probe</text>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M426.6,-145.95C442.43,-138.04 461.36,-128.57 477.92,-120.29"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="479.21,-122.38 484.38,-117.06 477.02,-118 479.21,-122.38"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M157,-44C157,-44 12,-44 12,-44 6,-44 0,-38 0,-32 0,-32 0,-20 0,-20 0,-14 6,-8 12,-8 12,-8 157,-8 157,-8 163,-8 169,-14 169,-20 169,-20 169,-32 169,-32 169,-38 163,-44 157,-44"/>
+<text text-anchor="middle" x="84.5" y="-22.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Ready: route traffic</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M255.61,-80.99C222.45,-70.53 179.88,-57.1 145.5,-46.25"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="146.15,-43.88 138.73,-44.11 144.67,-48.56 146.15,-43.88"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M416,-44C416,-44 203,-44 203,-44 197,-44 191,-38 191,-32 191,-32 191,-20 191,-20 191,-14 197,-8 203,-8 203,-8 416,-8 416,-8 422,-8 428,-14 428,-20 428,-20 428,-32 428,-32 428,-38 422,-44 416,-44"/>
+<text text-anchor="middle" x="309.5" y="-22.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Not ready: remove endpoint</text>
+</g>
+<!-- n2&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M309.5,-80.81C309.5,-71.92 309.5,-60.91 309.5,-51.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="311.95,-51.03 309.5,-44.03 307.05,-51.03 311.95,-51.03"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M661,-52C661,-52 462,-52 462,-52 456,-52 450,-46 450,-40 450,-40 450,-12 450,-12 450,-6 456,0 462,0 462,0 661,0 661,0 667,0 673,-6 673,-12 673,-12 673,-40 673,-40 673,-46 667,-52 661,-52"/>
+<text text-anchor="middle" x="561.5" y="-31" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Failure threshold reached:</text>
+<text text-anchor="middle" x="561.5" y="-14" font-family="DejaVu Sans" font-size="15.00" fill="#193049">restart</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M528.91,-80.81C532.99,-74.08 537.8,-66.14 542.45,-58.45"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="544.78,-59.34 546.31,-52.09 540.59,-56.8 544.78,-59.34"/>
+</g>
+</g>
+</svg>
+</svg>

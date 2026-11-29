@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { curatedLessonVisualAssets } from './visual-assets.js';
 
 export type CourseQuestion = {
   id: string;
@@ -62,6 +63,12 @@ export type CourseAsset = {
   trackId?: string;
   moduleId?: string;
   lessonId?: string;
+  altText?: string;
+  caption?: string;
+  primaryVisual?: boolean;
+  visualType?:
+    'overview' | 'scenario' | 'subtopic' | 'trace' | 'animation' | 'playground' | 'mindmap';
+  mermaidSource?: string;
   source: string;
 };
 export type CourseFlashcard = {
@@ -465,6 +472,12 @@ export const course: CurriculumCourse = {
     codeExamples: codeExamples.filter((example) => example.moduleId === lesson.module_id),
   })),
 };
-export const devopsCourse = loadExternalCourse('devops');
-export const dsaCourse = loadExternalCourse('dsa');
-export const courses = [course, devopsCourse, dsaCourse] as const;
+const withLessonVisuals = (subject: CurriculumCourse, curriculumKey: string): CurriculumCourse => ({
+  ...subject,
+  assets: [...subject.assets, ...curatedLessonVisualAssets(subject, curriculumKey)],
+});
+
+export const aiCourse = withLessonVisuals(course, 'ai');
+export const devopsCourse = withLessonVisuals(loadExternalCourse('devops'), 'devops');
+export const dsaCourse = withLessonVisuals(loadExternalCourse('dsa'), 'dsa');
+export const courses = [aiCourse, devopsCourse, dsaCourse] as const;

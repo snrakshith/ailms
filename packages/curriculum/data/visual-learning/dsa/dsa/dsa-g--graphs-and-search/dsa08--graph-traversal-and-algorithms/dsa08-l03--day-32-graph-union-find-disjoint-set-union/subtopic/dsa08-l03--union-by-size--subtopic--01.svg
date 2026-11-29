@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 718" width="1080" height="718" role="img" aria-labelledby="title description"><title id="title">Union by size</title><desc id="description">Parent roots A and C → find(A), find(C) → Different roots → Attach smaller tree under larger → Path compression on later find. find(A), find(C) → Same root: no merge</desc><rect width="1080" height="718" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA08-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Union by size</text><svg x="180.37" y="118" width="719.27" height="567.12"
+ viewBox="0.00 0.00 423.10 333.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 322.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M296.5,-312C296.5,-312 140.5,-312 140.5,-312 134.5,-312 128.5,-306 128.5,-300 128.5,-300 128.5,-288 128.5,-288 128.5,-282 134.5,-276 140.5,-276 140.5,-276 296.5,-276 296.5,-276 302.5,-276 308.5,-282 308.5,-288 308.5,-288 308.5,-300 308.5,-300 308.5,-306 302.5,-312 296.5,-312"/>
+<text text-anchor="middle" x="218.5" y="-290.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Parent roots A and C</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M276,-247C276,-247 161,-247 161,-247 155,-247 149,-241 149,-235 149,-235 149,-223 149,-223 149,-217 155,-211 161,-211 161,-211 276,-211 276,-211 282,-211 288,-217 288,-223 288,-223 288,-235 288,-235 288,-241 282,-247 276,-247"/>
+<text text-anchor="middle" x="218.5" y="-225.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">find(A), find(C)</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M218.5,-275.78C218.5,-269.26 218.5,-261.69 218.5,-254.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="220.95,-254.19 218.5,-247.19 216.05,-254.19 220.95,-254.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M183,-182C183,-182 72,-182 72,-182 66,-182 60,-176 60,-170 60,-170 60,-158 60,-158 60,-152 66,-146 72,-146 72,-146 183,-146 183,-146 189,-146 195,-152 195,-158 195,-158 195,-170 195,-170 195,-176 189,-182 183,-182"/>
+<text text-anchor="middle" x="127.5" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Different roots</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M193.63,-210.78C182.7,-203.22 169.75,-194.25 158.22,-186.27"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="159.49,-184.16 152.34,-182.19 156.7,-188.19 159.49,-184.16"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M389.5,-182C389.5,-182 229.5,-182 229.5,-182 223.5,-182 217.5,-176 217.5,-170 217.5,-170 217.5,-158 217.5,-158 217.5,-152 223.5,-146 229.5,-146 229.5,-146 389.5,-146 389.5,-146 395.5,-146 401.5,-152 401.5,-158 401.5,-158 401.5,-170 401.5,-170 401.5,-176 395.5,-182 389.5,-182"/>
+<text text-anchor="middle" x="309.5" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Same root: no merge</text>
+</g>
+<!-- n1&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M243.37,-210.78C254.3,-203.22 267.25,-194.25 278.78,-186.27"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="280.3,-188.19 284.66,-182.19 277.51,-184.16 280.3,-188.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M224.5,-117C224.5,-117 30.5,-117 30.5,-117 24.5,-117 18.5,-111 18.5,-105 18.5,-105 18.5,-77 18.5,-77 18.5,-71 24.5,-65 30.5,-65 30.5,-65 224.5,-65 224.5,-65 230.5,-65 236.5,-71 236.5,-77 236.5,-77 236.5,-105 236.5,-105 236.5,-111 230.5,-117 224.5,-117"/>
+<text text-anchor="middle" x="127.5" y="-96" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Attach smaller tree under</text>
+<text text-anchor="middle" x="127.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#193049">larger</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M127.5,-145.81C127.5,-139.35 127.5,-131.77 127.5,-124.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="129.95,-124.08 127.5,-117.09 125.05,-124.09 129.95,-124.08"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M243,-36C243,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 243,0 243,0 249,0 255,-6 255,-12 255,-12 255,-24 255,-24 255,-30 249,-36 243,-36"/>
+<text text-anchor="middle" x="127.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Path compression on later find</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M127.5,-64.77C127.5,-57.86 127.5,-50.38 127.5,-43.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="129.95,-43.36 127.5,-36.36 125.05,-43.36 129.95,-43.36"/>
+</g>
+</g>
+</svg>
+</svg>

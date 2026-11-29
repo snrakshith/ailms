@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 851" width="1080" height="851" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Trivy and Grype image scanning</title><desc id="lesson-description">Built image digest sha256:A → Trivy / Grype scan → Vulnerability report for sha256:A → Policy gate → Deploy same sha256:A. Mutable latest tag → May point to different digest. Worked example: An image tagged latest may resolve differently between scan and deployment; digest binds evidence to artifact.. Caution: Scanner exit defaults can be zero on findings; explicitly configure gate and handle tool errors.</desc><rect x="0" y="0" width="1080" height="851" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSS04-L01  /  DevSecOps &amp; supply chain</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Trivy and Grype image scanning</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="212.06" y="0" width="655.87" height="515.07"
+ viewBox="0.00 0.00 409.92 321.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 308.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M104.5,-259.78C104.5,-252.98 104.5,-245.04 104.5,-237.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="106.78,-237.69 104.5,-231.19 102.23,-237.69 106.78,-237.69"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M104.5,-194.66C104.5,-187.99 104.5,-180.22 104.5,-172.86"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="106.78,-172.77 104.5,-166.27 102.23,-172.77 106.78,-172.77"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M104.5,-123.72C104.5,-117.7 104.5,-111.04 104.5,-104.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="106.78,-104.78 104.5,-98.28 102.23,-104.78 106.78,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M104.5,-61.97C104.5,-56.06 104.5,-49.33 104.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="106.78,-42.78 104.5,-36.28 102.23,-42.78 106.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M300.5,-259.78C300.5,-254.01 300.5,-247.41 300.5,-241.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="302.78,-240.82 300.5,-234.32 298.23,-240.82 302.78,-240.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M197,-296C197,-296 12,-296 12,-296 6,-296 0,-290 0,-284 0,-284 0,-272 0,-272 0,-266 6,-260 12,-260 12,-260 197,-260 197,-260 203,-260 209,-266 209,-272 209,-272 209,-284 209,-284 209,-290 203,-296 197,-296"/>
+<text text-anchor="middle" x="104.5" y="-274.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Built image digest sha256:A</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M162.5,-231C162.5,-231 46.5,-231 46.5,-231 40.5,-231 34.5,-225 34.5,-219 34.5,-219 34.5,-207 34.5,-207 34.5,-201 40.5,-195 46.5,-195 46.5,-195 162.5,-195 162.5,-195 168.5,-195 174.5,-201 174.5,-207 174.5,-207 174.5,-219 174.5,-219 174.5,-225 168.5,-231 162.5,-231"/>
+<text text-anchor="middle" x="104.5" y="-209.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Trivy / Grype scan</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M179,-166C179,-166 30,-166 30,-166 24,-166 18,-160 18,-154 18,-154 18,-136 18,-136 18,-130 24,-124 30,-124 30,-124 179,-124 179,-124 185,-124 191,-130 191,-136 191,-136 191,-154 191,-154 191,-160 185,-166 179,-166"/>
+<text text-anchor="middle" x="104.5" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Vulnerability report for</text>
+<text text-anchor="middle" x="104.5" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">sha256:A</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M140,-98C140,-98 69,-98 69,-98 63,-98 57,-92 57,-86 57,-86 57,-74 57,-74 57,-68 63,-62 69,-62 69,-62 140,-62 140,-62 146,-62 152,-68 152,-74 152,-74 152,-86 152,-86 152,-92 146,-98 140,-98"/>
+<text text-anchor="middle" x="104.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Policy gate</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M180,-36C180,-36 29,-36 29,-36 23,-36 17,-30 17,-24 17,-24 17,-12 17,-12 17,-6 23,0 29,0 29,0 180,0 180,0 186,0 192,-6 192,-12 192,-12 192,-24 192,-24 192,-30 186,-36 180,-36"/>
+<text text-anchor="middle" x="104.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Deploy same sha256:A</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M360.5,-296C360.5,-296 240.5,-296 240.5,-296 234.5,-296 228.5,-290 228.5,-284 228.5,-284 228.5,-272 228.5,-272 228.5,-266 234.5,-260 240.5,-260 240.5,-260 360.5,-260 360.5,-260 366.5,-260 372.5,-266 372.5,-272 372.5,-272 372.5,-284 372.5,-284 372.5,-290 366.5,-296 360.5,-296"/>
+<text text-anchor="middle" x="300.5" y="-274.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Mutable latest tag</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M372,-234C372,-234 229,-234 229,-234 223,-234 217,-228 217,-222 217,-222 217,-204 217,-204 217,-198 223,-192 229,-192 229,-192 372,-192 372,-192 378,-192 384,-198 384,-204 384,-204 384,-222 384,-222 384,-228 378,-234 372,-234"/>
+<text text-anchor="middle" x="300.5" y="-216.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">May point to different</text>
+<text text-anchor="middle" x="300.5" y="-202.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">digest</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="654.072" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="682.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="706.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">An image tagged latest may resolve differently between scan and deployment; digest binds evidence to</text><text x="68" y="729.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">artifact.</text><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Scanner exit defaults can be zero on findings; explicitly configure gate and handle tool errors.</text></svg>

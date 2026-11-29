@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 469" width="1080" height="469" role="img" aria-labelledby="title description"><title id="title">Choose skip subsets</title><desc id="description">[] at index 0 → Choose 1: [1]. [] at index 0 → Skip 1: []. Choose 1: [1] → Choose 2: [1,2]. Choose 1: [1] → Skip 2: [1]. Skip 1: [] → Choose 2: [2]. Skip 1: [] → Skip 2: []</desc><rect width="1080" height="469" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA09-L01 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Choose skip subsets</text><svg x="66.46" y="118" width="947.07" height="318.92"
+ viewBox="0.00 0.00 557.10 187.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 176.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M332,-166C332,-166 237,-166 237,-166 231,-166 225,-160 225,-154 225,-154 225,-142 225,-142 225,-136 231,-130 237,-130 237,-130 332,-130 332,-130 338,-130 344,-136 344,-142 344,-142 344,-154 344,-154 344,-160 338,-166 332,-166"/>
+<text text-anchor="middle" x="284.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">[] at index 0</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M267,-101C267,-101 164,-101 164,-101 158,-101 152,-95 152,-89 152,-89 152,-77 152,-77 152,-71 158,-65 164,-65 164,-65 267,-65 267,-65 273,-65 279,-71 279,-77 279,-77 279,-89 279,-89 279,-95 273,-101 267,-101"/>
+<text text-anchor="middle" x="215.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Choose 1: [1]</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M265.65,-129.78C257.58,-122.42 248.07,-113.74 239.52,-105.93"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="241.15,-104.1 234.33,-101.19 237.85,-107.72 241.15,-104.1"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M389.5,-101C389.5,-101 317.5,-101 317.5,-101 311.5,-101 305.5,-95 305.5,-89 305.5,-89 305.5,-77 305.5,-77 305.5,-71 311.5,-65 317.5,-65 317.5,-65 389.5,-65 389.5,-65 395.5,-65 401.5,-71 401.5,-77 401.5,-77 401.5,-89 401.5,-89 401.5,-95 395.5,-101 389.5,-101"/>
+<text text-anchor="middle" x="353.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Skip 1: []</text>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M303.35,-129.78C311.42,-122.42 320.93,-113.74 329.48,-105.93"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="331.15,-107.72 334.67,-101.19 327.85,-104.1 331.15,-107.72"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M129,-36C129,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 129,0 129,0 135,0 141,-6 141,-12 141,-12 141,-24 141,-24 141,-30 135,-36 129,-36"/>
+<text text-anchor="middle" x="70.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Choose 2: [1,2]</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M176.26,-64.95C157.8,-56.93 135.68,-47.32 116.44,-38.96"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="117.17,-36.6 109.77,-36.06 115.21,-41.1 117.17,-36.6"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M256,-36C256,-36 175,-36 175,-36 169,-36 163,-30 163,-24 163,-24 163,-12 163,-12 163,-6 169,0 175,0 175,0 256,0 256,0 262,0 268,-6 268,-12 268,-12 268,-24 268,-24 268,-30 262,-36 256,-36"/>
+<text text-anchor="middle" x="215.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Skip 2: [1]</text>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M215.5,-64.78C215.5,-58.26 215.5,-50.69 215.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="217.95,-43.19 215.5,-36.19 213.05,-43.19 217.95,-43.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M405,-36C405,-36 302,-36 302,-36 296,-36 290,-30 290,-24 290,-24 290,-12 290,-12 290,-6 296,0 302,0 302,0 405,0 405,0 411,0 417,-6 417,-12 417,-12 417,-24 417,-24 417,-30 411,-36 405,-36"/>
+<text text-anchor="middle" x="353.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Choose 2: [2]</text>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M353.5,-64.78C353.5,-58.26 353.5,-50.69 353.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="355.95,-43.19 353.5,-36.19 351.05,-43.19 355.95,-43.19"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M523.5,-36C523.5,-36 451.5,-36 451.5,-36 445.5,-36 439.5,-30 439.5,-24 439.5,-24 439.5,-12 439.5,-12 439.5,-6 445.5,0 451.5,0 451.5,0 523.5,0 523.5,0 529.5,0 535.5,-6 535.5,-12 535.5,-12 535.5,-24 535.5,-24 535.5,-30 529.5,-36 523.5,-36"/>
+<text text-anchor="middle" x="487.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Skip 2: []</text>
+</g>
+<!-- n2&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M389.76,-64.95C406.74,-56.97 427.09,-47.4 444.81,-39.07"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="445.92,-41.26 451.21,-36.06 443.83,-36.82 445.92,-41.26"/>
+</g>
+</g>
+</svg>
+</svg>

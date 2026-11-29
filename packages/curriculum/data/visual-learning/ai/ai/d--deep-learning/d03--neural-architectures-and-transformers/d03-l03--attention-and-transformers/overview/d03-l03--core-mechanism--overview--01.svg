@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 908" width="1080" height="908" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Attention and transformers</title><desc id="lesson-description">Token embeddings → Q, K, V projections → QKᵀ / √d → Apply attention mask → Softmax weights → Weighted sum of V. Worked example: Compute attention weights for three tokens and compare masked versus unmasked output.. Caution: Mask polarity errors and quadratic attention memory for long sequences.</desc><rect x="0" y="0" width="1080" height="908" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">D03-L03  /  Deep Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Attention and transformers</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="388.06" y="0" width="303.87" height="595.07"
+ viewBox="0.00 0.00 189.92 371.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 358.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M82,-309.97C82,-304.06 82,-297.33 82,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="84.28,-290.78 82,-284.28 79.73,-290.78 84.28,-290.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M82,-247.97C82,-242.06 82,-235.33 82,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="84.28,-228.78 82,-222.28 79.73,-228.78 84.28,-228.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M82,-185.97C82,-180.06 82,-173.33 82,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="84.28,-166.78 82,-160.28 79.73,-166.78 84.28,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M82,-123.97C82,-118.06 82,-111.33 82,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="84.28,-104.78 82,-98.28 79.73,-104.78 84.28,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M82,-61.97C82,-56.06 82,-49.33 82,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="84.28,-42.78 82,-36.28 79.73,-42.78 84.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M143,-346C143,-346 21,-346 21,-346 15,-346 9,-340 9,-334 9,-334 9,-322 9,-322 9,-316 15,-310 21,-310 21,-310 143,-310 143,-310 149,-310 155,-316 155,-322 155,-322 155,-334 155,-334 155,-340 149,-346 143,-346"/>
+<text text-anchor="middle" x="82" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Token embeddings</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M143,-284C143,-284 21,-284 21,-284 15,-284 9,-278 9,-272 9,-272 9,-260 9,-260 9,-254 15,-248 21,-248 21,-248 143,-248 143,-248 149,-248 155,-254 155,-260 155,-260 155,-272 155,-272 155,-278 149,-284 143,-284"/>
+<text text-anchor="middle" x="82" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Q, K, V projections</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M108.5,-222C108.5,-222 55.5,-222 55.5,-222 49.5,-222 43.5,-216 43.5,-210 43.5,-210 43.5,-198 43.5,-198 43.5,-192 49.5,-186 55.5,-186 55.5,-186 108.5,-186 108.5,-186 114.5,-186 120.5,-192 120.5,-198 120.5,-198 120.5,-210 120.5,-210 120.5,-216 114.5,-222 108.5,-222"/>
+<text text-anchor="middle" x="82" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">QKᵀ / √d</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M152,-160C152,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 152,-124 152,-124 158,-124 164,-130 164,-136 164,-136 164,-148 164,-148 164,-154 158,-160 152,-160"/>
+<text text-anchor="middle" x="82" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Apply attention mask</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M136.5,-98C136.5,-98 27.5,-98 27.5,-98 21.5,-98 15.5,-92 15.5,-86 15.5,-86 15.5,-74 15.5,-74 15.5,-68 21.5,-62 27.5,-62 27.5,-62 136.5,-62 136.5,-62 142.5,-62 148.5,-68 148.5,-74 148.5,-74 148.5,-86 148.5,-86 148.5,-92 142.5,-98 136.5,-98"/>
+<text text-anchor="middle" x="82" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Softmax weights</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M144,-36C144,-36 20,-36 20,-36 14,-36 8,-30 8,-24 8,-24 8,-12 8,-12 8,-6 14,0 20,0 20,0 144,0 144,0 150,0 156,-6 156,-12 156,-12 156,-24 156,-24 156,-30 150,-36 144,-36"/>
+<text text-anchor="middle" x="82" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Weighted sum of V</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="734.072" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="762.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="786.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compute attention weights for three tokens and compare masked versus unmasked output.</text><text x="68" y="819.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="843.072" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Mask polarity errors and quadratic attention memory for long sequences.</text></svg>

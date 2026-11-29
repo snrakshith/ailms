@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Ansible configuration management</title><desc id="lesson-description">Inventory + playbook → Ansible module → Target file: content and mode → Run again → Already desired: no change. Run again → Ansible module. Worked example: The copy module ensures file content and mode, unlike repeatedly appending shell output.. Caution: Check mode is not a guarantee for every module; avoid ad hoc shell where a module exists.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF05-L04  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Ansible configuration management</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Feedback &amp; control flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="318.86" y="0" width="442.27" height="505.47"
+ viewBox="0.00 0.00 276.42 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M148,-253.97C148,-248.06 148,-241.33 148,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="150.28,-234.78 148,-228.28 145.73,-234.78 150.28,-234.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M131.88,-191.78C126.01,-185.51 119.24,-178.29 112.83,-171.45"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="114.14,-169.51 108.03,-166.32 110.82,-172.62 114.14,-169.51"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M107.99,-123.72C114.11,-117.18 120.93,-109.91 127.17,-103.24"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="129.03,-104.58 131.82,-98.28 125.71,-101.47 129.03,-104.58"/>
+</g>
+<!-- n3&#45;&gt;n1 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M163.86,-98.49C174.66,-110.39 187,-124 187,-124 187,-124 187,-166 187,-166 187,-166 177.89,-176.05 168.47,-186.43"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="166.54,-185.17 163.86,-191.51 169.91,-188.22 166.54,-185.17"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M148,-61.97C148,-56.06 148,-49.33 148,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="150.28,-42.78 148,-36.28 145.73,-42.78 150.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M218.5,-290C218.5,-290 77.5,-290 77.5,-290 71.5,-290 65.5,-284 65.5,-278 65.5,-278 65.5,-266 65.5,-266 65.5,-260 71.5,-254 77.5,-254 77.5,-254 218.5,-254 218.5,-254 224.5,-254 230.5,-260 230.5,-266 230.5,-266 230.5,-278 230.5,-278 230.5,-284 224.5,-290 218.5,-290"/>
+<text text-anchor="middle" x="148" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Inventory + playbook</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M198.5,-228C198.5,-228 97.5,-228 97.5,-228 91.5,-228 85.5,-222 85.5,-216 85.5,-216 85.5,-204 85.5,-204 85.5,-198 91.5,-192 97.5,-192 97.5,-192 198.5,-192 198.5,-192 204.5,-192 210.5,-198 210.5,-204 210.5,-204 210.5,-216 210.5,-216 210.5,-222 204.5,-228 198.5,-228"/>
+<text text-anchor="middle" x="148" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Ansible module</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M166,-166C166,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 166,-124 166,-124 172,-124 178,-130 178,-136 178,-136 178,-154 178,-154 178,-160 172,-166 166,-166"/>
+<text text-anchor="middle" x="89" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Target file: content and</text>
+<text text-anchor="middle" x="89" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">mode</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M180.5,-98C180.5,-98 115.5,-98 115.5,-98 109.5,-98 103.5,-92 103.5,-86 103.5,-86 103.5,-74 103.5,-74 103.5,-68 109.5,-62 115.5,-62 115.5,-62 180.5,-62 180.5,-62 186.5,-62 192.5,-68 192.5,-74 192.5,-74 192.5,-86 192.5,-86 192.5,-92 186.5,-98 180.5,-98"/>
+<text text-anchor="middle" x="148" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Run again</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M238.5,-36C238.5,-36 57.5,-36 57.5,-36 51.5,-36 45.5,-30 45.5,-24 45.5,-24 45.5,-12 45.5,-12 45.5,-6 51.5,0 57.5,0 57.5,0 238.5,0 238.5,0 244.5,0 250.5,-6 250.5,-12 250.5,-12 250.5,-24 250.5,-24 250.5,-30 244.5,-36 238.5,-36"/>
+<text text-anchor="middle" x="148" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Already desired: no change</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">The copy module ensures file content and mode, unlike repeatedly appending shell output.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Check mode is not a guarantee for every module; avoid ad hoc shell where a module exists.</text></svg>

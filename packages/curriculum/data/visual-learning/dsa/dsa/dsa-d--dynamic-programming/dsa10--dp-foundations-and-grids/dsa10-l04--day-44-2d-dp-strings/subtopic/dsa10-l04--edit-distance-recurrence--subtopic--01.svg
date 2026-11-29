@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 497" width="1080" height="497" role="img" aria-labelledby="title description"><title id="title">Edit distance recurrence</title><desc id="description">dp[i,j] for prefixes → Delete: dp[i−1,j]+1. dp[i,j] for prefixes → Insert: dp[i,j−1]+1. dp[i,j] for prefixes → Match/substitute: dp[i−1,j−1]+cost. Delete: dp[i−1,j]+1 → Take minimum. Insert: dp[i,j−1]+1 → Take minimum. Match/substitute: dp[i−1,j−1]+cost → Take minimum</desc><rect width="1080" height="497" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA10-L04 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Edit distance recurrence</text><svg x="55.42" y="118" width="969.17" height="346.12"
+ viewBox="0.00 0.00 570.10 203.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 192.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M349.5,-182C349.5,-182 213.5,-182 213.5,-182 207.5,-182 201.5,-176 201.5,-170 201.5,-170 201.5,-158 201.5,-158 201.5,-152 207.5,-146 213.5,-146 213.5,-146 349.5,-146 349.5,-146 355.5,-146 361.5,-152 361.5,-158 361.5,-158 361.5,-170 361.5,-170 361.5,-176 355.5,-182 349.5,-182"/>
+<text text-anchor="middle" x="281.5" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">dp[i,j] for prefixes</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M163,-109C163,-109 12,-109 12,-109 6,-109 0,-103 0,-97 0,-97 0,-85 0,-85 0,-79 6,-73 12,-73 12,-73 163,-73 163,-73 169,-73 175,-79 175,-85 175,-85 175,-97 175,-97 175,-103 169,-109 163,-109"/>
+<text text-anchor="middle" x="87.5" y="-87.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Delete: dp[i−1,j]+1</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M235.03,-145.99C206.69,-135.62 170.35,-122.32 140.83,-111.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="141.68,-109.22 134.26,-109.11 139.99,-113.82 141.68,-109.22"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M354,-109C354,-109 209,-109 209,-109 203,-109 197,-103 197,-97 197,-97 197,-85 197,-85 197,-79 203,-73 209,-73 209,-73 354,-73 354,-73 360,-73 366,-79 366,-85 366,-85 366,-97 366,-97 366,-103 360,-109 354,-109"/>
+<text text-anchor="middle" x="281.5" y="-87.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Insert: dp[i,j−1]+1</text>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M281.5,-145.81C281.5,-136.92 281.5,-125.91 281.5,-116.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="283.95,-116.03 281.5,-109.03 279.05,-116.03 283.95,-116.03"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M536.5,-117C536.5,-117 400.5,-117 400.5,-117 394.5,-117 388.5,-111 388.5,-105 388.5,-105 388.5,-77 388.5,-77 388.5,-71 394.5,-65 400.5,-65 400.5,-65 536.5,-65 536.5,-65 542.5,-65 548.5,-71 548.5,-77 548.5,-77 548.5,-105 548.5,-105 548.5,-111 542.5,-117 536.5,-117"/>
+<text text-anchor="middle" x="468.5" y="-96" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Match/substitute:</text>
+<text text-anchor="middle" x="468.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#193049">dp[i−1,j−1]+cost</text>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M326.29,-145.99C347.13,-138.08 372.45,-128.47 395.92,-119.56"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="396.8,-121.84 402.48,-117.07 395.07,-117.26 396.8,-121.84"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M337,-36C337,-36 226,-36 226,-36 220,-36 214,-30 214,-24 214,-24 214,-12 214,-12 214,-6 220,0 226,0 226,0 337,0 337,0 343,0 349,-6 349,-12 349,-12 349,-24 349,-24 349,-30 343,-36 337,-36"/>
+<text text-anchor="middle" x="281.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Take minimum</text>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M133.97,-72.99C162.31,-62.62 198.65,-49.32 228.17,-38.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="229.01,-40.82 234.74,-36.11 227.32,-36.22 229.01,-40.82"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M281.5,-72.81C281.5,-63.92 281.5,-52.91 281.5,-43.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="283.95,-43.03 281.5,-36.03 279.05,-43.03 283.95,-43.03"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge6" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M402.57,-64.97C379.7,-56.28 354.41,-46.68 332.89,-38.51"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="333.75,-36.22 326.34,-36.02 332.01,-40.8 333.75,-36.22"/>
+</g>
+</g>
+</svg>
+</svg>

@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "C01-L01-VI01",
+    "answer_guidance": "Expected core: BGR pixel array (H × W × 3) → Grayscale (H × W) → Intensity histogram. BGR pixel array (H × W × 3) → HSV channels → Hue / saturation histograms. Explain why the failure matters using Images are arrays of pixels with spatial dimensions and channels. OpenCV commonly reads color images in BGR order; RGB, grayscale and HSV serve different tasks. Data range and dtype affect arithmetic. Use the lesson exercise to devise a boundary check: Create a synthetic color image, convert spaces and verify channel values.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: BGR pixel array (H × W × 3) → Grayscale (H × W) → Intensity histogram. BGR pixel array (H × W × 3) → HSV channels → Hue / saturation histograms. Relevant concept: Images are arrays of pixels with spatial dimensions and channels. OpenCV commonly reads color images in BGR order; RGB, grayscale and HSV serve different tasks. Data range and dtype affect arithmetic.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C01-L02-VI01",
+    "answer_guidance": "Expected core: Noisy binary image → Opening: erode then dilate → Clean mask → Edge detection → Object boundaries. Explain why the failure matters using Convolution filters alter local neighborhoods. Gaussian blur reduces high-frequency noise; Sobel and Canny detect edges; erosion and dilation change binary regions. Opening removes small foreground structures, closing fills small gaps. Use the lesson exercise to devise a boundary check: Compare masks for multiple kernel sizes and quantify foreground area.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Noisy binary image → Opening: erode then dilate → Clean mask → Edge detection → Object boundaries. Relevant concept: Convolution filters alter local neighborhoods. Gaussian blur reduces high-frequency noise; Sobel and Canny detect edges; erosion and dilation change binary regions. Opening removes small foreground structures, closing fills small gaps.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C01-L03-VI01",
+    "answer_guidance": "Expected core: Image A + rotated B → Detect keypoints → Match descriptors → RANSAC selects inliers → Estimate homography → Warp A to B. Explain why the failure matters using Affine transforms preserve parallelism; homographies model planar projective mappings. Camera intrinsics and distortion parameters support calibration. ORB detects and describes local features for matching. Use the lesson exercise to devise a boundary check: Apply a perspective transform and quantify inlier matches or reprojection error.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Image A + rotated B → Detect keypoints → Match descriptors → RANSAC selects inliers → Estimate homography → Warp A to B. Relevant concept: Affine transforms preserve parallelism; homographies model planar projective mappings. Camera intrinsics and distortion parameters support calibration. ORB detects and describes local features for matching.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C02-L01-VI01",
+    "answer_guidance": "Expected core: Labeled videos → Split by video source → Training images → Augment image and boxes. Split by video source → Validation images → Deterministic preprocessing. Explain why the failure matters using Augmentations simulate plausible variation such as crop, flip or lighting change. Labels must be transformed consistently with images for detection and segmentation. Group splits prevent leakage across near-duplicate frames or patients. Use the lesson exercise to devise a boundary check: Create a dataset audit with class counts, duplicates, split groups and annotation examples.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Labeled videos → Split by video source → Training images → Augment image and boxes. Split by video source → Validation images → Deterministic preprocessing. Relevant concept: Augmentations simulate plausible variation such as crop, flip or lighting change. Labels must be transformed consistently with images for detection and segmentation. Group splits prevent leakage across near-duplicate frames or patients.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C02-L02-VI01",
+    "answer_guidance": "Expected core: Pretrained CNN → Replace classification head → Fine-tune on train images → Evaluate on held-out images → Confusion matrix. Explain why the failure matters using ResNet uses residual connections to ease deep optimization; EfficientNet scales architecture dimensions systematically. Replace a pretrained classifier head and use model-specific normalization. Use the lesson exercise to devise a boundary check: Compare a scratch CNN and pretrained backbone using the same split.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Pretrained CNN → Replace classification head → Fine-tune on train images → Evaluate on held-out images → Confusion matrix. Relevant concept: ResNet uses residual connections to ease deep optimization; EfficientNet scales architecture dimensions systematically. Replace a pretrained classifier head and use model-specific normalization.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C03-L01-VI01",
+    "answer_guidance": "Expected core: Bounding box overlap and NMS. Illustrative shapes and labels.. Explain why the failure matters using A detector predicts bounding boxes, class scores and confidence. Intersection over union (IoU) measures box overlap; nonmaximum suppression removes redundant detections in many pipelines. Average precision integrates a precision-recall curve under matching rules; mAP averages specified AP values. Use the lesson exercise to devise a boundary check: Implement IoU and class-aware NMS for a few predicted boxes.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C03-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Bounding box overlap and NMS. Illustrative shapes and labels.. Relevant concept: A detector predicts bounding boxes, class scores and confidence. Intersection over union (IoU) measures box overlap; nonmaximum suppression removes redundant detections in many pipelines. Average precision integrates a precision-recall curve under matching rules; mAP averages specified AP values.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C03-L01-VS-BOUNDING-BOX-IOU",
+    "answer_guidance": "Intersection: (0 × 10) = 0 → Union: 200 − 0 = 200 → IoU: 0.000",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "C03-L02-VI01",
+    "answer_guidance": "Expected core: Input image → YOLO: dense predictions → Boxes + scores. Input image → Faster R-CNN: proposals → Classify / refine → Boxes + scores. Input image → DETR: object queries → Boxes + scores. Boxes + scores → Compare mAP and latency. Explain why the failure matters using YOLO-style detectors typically predict dense detections in one pass; Faster R-CNN uses region proposals then classification/refinement; DETR treats detection as set prediction with matching. Accuracy, latency and small-object performance depend on setup. Use the lesson exercise to devise a boundary check: Train or fine-tune a detector on a small custom dataset; profile latency and mAP.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C03-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Input image → YOLO: dense predictions → Boxes + scores. Input image → Faster R-CNN: proposals → Classify / refine → Boxes + scores. Input image → DETR: object queries → Boxes + scores. Boxes + scores → Compare mAP and latency. Relevant concept: YOLO-style detectors typically predict dense detections in one pass; Faster R-CNN uses region proposals then classification/refinement; DETR treats detection as set prediction with matching. Accuracy, latency and small-object performance depend on setup.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C03-L03-VI01",
+    "answer_guidance": "Expected core: Semantic vs instance vs panoptic. Illustrative shapes and labels.. Explain why the failure matters using Semantic segmentation assigns a class per pixel; instance segmentation distinguishes objects of the same class; panoptic segmentation combines stuff and thing labels. Dice and IoU quantify mask overlap with stated averaging rules. Use the lesson exercise to devise a boundary check: Implement mask metrics and evaluate per-class scores on synthetic masks.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C03-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Semantic vs instance vs panoptic. Illustrative shapes and labels.. Relevant concept: Semantic segmentation assigns a class per pixel; instance segmentation distinguishes objects of the same class; panoptic segmentation combines stuff and thing labels. Dice and IoU quantify mask overlap with stated averaging rules.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C03-L04-VI01",
+    "answer_guidance": "Expected core: Image → U-Net encoder → Skip-connected decoder → Pixel mask. Image → Mask R-CNN → Instance masks. Image → SAM image encoder → Prompt-conditioned mask decoder. Point / box prompt → Prompt-conditioned mask decoder. Explain why the failure matters using U-Net combines an encoder and decoder with skip connections; Mask R-CNN adds instance mask prediction to region-based detection; SAM-style models produce masks from prompts. Promptable models still need domain evaluation and possibly adaptation. Use the lesson exercise to devise a boundary check: Evaluate segmentation quality for difficult cases such as occlusion or small objects.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C03-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Image → U-Net encoder → Skip-connected decoder → Pixel mask. Image → Mask R-CNN → Instance masks. Image → SAM image encoder → Prompt-conditioned mask decoder. Point / box prompt → Prompt-conditioned mask decoder. Relevant concept: U-Net combines an encoder and decoder with skip connections; Mask R-CNN adds instance mask prediction to region-based detection; SAM-style models produce masks from prompts. Promptable models still need domain evaluation and possibly adaptation.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C04-L01-VI01",
+    "answer_guidance": "Expected core: Frame t: detect centers → Predict next positions → Frame t+1: detect centers → Associate detections → Maintain track IDs. Explain why the failure matters using Optical flow estimates apparent motion; tracking links detections through time using motion and appearance. Kalman filters estimate state under uncertainty; assignment methods associate observations. Tracking metrics measure detection and identity continuity. Use the lesson exercise to devise a boundary check: Create a synthetic video sequence with crossing objects and compare identity errors.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C04-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Frame t: detect centers → Predict next positions → Frame t+1: detect centers → Associate detections → Maintain track IDs. Relevant concept: Optical flow estimates apparent motion; tracking links detections through time using motion and appearance. Kalman filters estimate state under uncertainty; assignment methods associate observations. Tracking metrics measure detection and identity continuity.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C04-L02-VI01",
+    "answer_guidance": "Expected core: Image → Image encoder → Image vector → Cosine similarity → Choose prompt. Class text prompts → Text encoder → Text vectors → Cosine similarity. Explain why the failure matters using Vision Transformers tokenize image patches and use attention. CLIP-style models align image and text embeddings through contrastive learning; zero-shot classification compares image embeddings with textual class descriptions. Use the lesson exercise to devise a boundary check: Evaluate two prompt templates and inspect misclassified images.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C04-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Image → Image encoder → Image vector → Cosine similarity → Choose prompt. Class text prompts → Text encoder → Text vectors → Cosine similarity. Relevant concept: Vision Transformers tokenize image patches and use attention. CLIP-style models align image and text embeddings through contrastive learning; zero-shot classification compares image embeddings with textual class descriptions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "C04-L03-VI01",
+    "answer_guidance": "Expected core: Receipt image → Deskew and OCR → Text + bounding boxes → Extract structured fields → Validate output. Trained classifier → ONNX export → Benchmark inference. Explain why the failure matters using OCR often combines text detection and recognition; document AI adds layout and structure. Depth can come from stereo geometry or learned models. Deployment uses batching, quantization and export formats such as ONNX; preprocessing must match training. Use the lesson exercise to devise a boundary check: Build an OCR or image inference mini-pipeline with latency and error tests.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "C04-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Receipt image → Deskew and OCR → Text + bounding boxes → Extract structured fields → Validate output. Trained classifier → ONNX export → Benchmark inference. Relevant concept: OCR often combines text detection and recognition; document AI adds layout and structure. Depth can come from stereo geometry or learned models. Deployment uses batching, quantization and export formats such as ONNX; preprocessing must match training.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D01-L01-VI01",
+    "answer_guidance": "Expected core: x = [2, −3] requires_grad → x² = [4, 9] → sum = 13 → Backward pass → ∂y/∂x = [4, −6]. Explain why the failure matters using Tensors have shape, dtype and device. Autograd records differentiable operations to compute gradients. Gradients accumulate by default and must be cleared between optimizer updates. Use the lesson exercise to devise a boundary check: Compute an analytic gradient and compare with autograd.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: x = [2, −3] requires_grad → x² = [4, 9] → sum = 13 → Backward pass → ∂y/∂x = [4, −6]. Relevant concept: Tensors have shape, dtype and device. Autograd records differentiable operations to compute gradients. Gradients accumulate by default and must be cleared between optimizer updates.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D01-L02-VI01",
+    "answer_guidance": "Expected core: x₁ → x₁w₁ + x₂w₂ + b → Hidden activation → Output neuron.  x₂ → x₁w₁ + x₂w₂ + b. Hidden activation → Nonlinear XOR boundary. Explain why the failure matters using An affine layer maps x to Wx+b. Nonlinear activations such as ReLU or GELU allow composition to model nonlinear functions. Without nonlinearities, stacked affine layers remain affine. Use the lesson exercise to devise a boundary check: Compare a linear model with an MLP on XOR.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: x₁ → x₁w₁ + x₂w₂ + b → Hidden activation → Output neuron.  x₂ → x₁w₁ + x₂w₂ + b. Hidden activation → Nonlinear XOR boundary. Relevant concept: An affine layer maps x to Wx+b. Nonlinear activations such as ReLU or GELU allow composition to model nonlinear functions. Without nonlinearities, stacked affine layers remain affine.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D01-L03-VI01",
+    "answer_guidance": "Expected core: Input x → Layer 1 + activation → Layer 2 → Prediction ŷ → Loss L. Loss L → Backpropagate ∂L/∂ŷ → Chain rule through layers → Update parameters. Explain why the failure matters using Forward propagation produces predictions and loss; backpropagation applies the chain rule to compute parameter gradients. Cross entropy for multiclass logits, BCE for binary and MSE for regression require appropriate target formats. Use the lesson exercise to devise a boundary check: Hand-derive gradients for a scalar linear prediction and squared loss.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Input x → Layer 1 + activation → Layer 2 → Prediction ŷ → Loss L. Loss L → Backpropagate ∂L/∂ŷ → Chain rule through layers → Update parameters. Relevant concept: Forward propagation produces predictions and loss; backpropagation applies the chain rule to compute parameter gradients. Cross entropy for multiclass logits, BCE for binary and MSE for regression require appropriate target formats.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D01-L03-VS-NEURON-BACKPROP",
+    "answer_guidance": "Forward: ŷ=2×4=8 → Loss: L=25.000 → Backward: dL/dw=20.000 → Update: w′=2.000; new loss=1",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "D01-L04-VI01",
+    "answer_guidance": "Expected core: Optimizer convergence (illustrative) (illustrative example).. Explain why the failure matters using SGD updates using minibatch gradients; momentum smooths updates; AdamW adapts coordinate step sizes with decoupled weight decay. Initialization and schedules influence optimization stability and convergence. Use the lesson exercise to devise a boundary check: Train short runs at several learning rates and log loss curves.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D01-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Optimizer convergence (illustrative) (illustrative example).. Relevant concept: SGD updates using minibatch gradients; momentum smooths updates; AdamW adapts coordinate step sizes with decoupled weight decay. Initialization and schedules influence optimization stability and convergence.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D02-L01-VI01",
+    "answer_guidance": "Expected core: Dataset → Shuffle training indices → Mini-batches → Forward + loss → Backward + optimizer step → Next batch. Epoch end → Validation without gradient → Record metrics. Explain why the failure matters using Datasets define sample access; DataLoaders batch and optionally shuffle. A training loop runs forward, loss, backward and optimizer step. Evaluation uses model.eval() and disables gradient recording. Use the lesson exercise to devise a boundary check: Implement train_epoch and evaluate functions with sample-weighted losses.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Dataset → Shuffle training indices → Mini-batches → Forward + loss → Backward + optimizer step → Next batch. Epoch end → Validation without gradient → Record metrics. Relevant concept: Datasets define sample access; DataLoaders batch and optionally shuffle. A training loop runs forward, loss, backward and optimizer step. Evaluation uses model.eval() and disables gradient recording.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D02-L02-VI01",
+    "answer_guidance": "Expected core: Same input → Training: dropout active → Randomly masked activations. Same input → Evaluation: dropout off → Deterministic layer output. Validation loss → Early stopping checkpoint. Explain why the failure matters using Batch normalization uses batch statistics in training and running statistics in evaluation; layer normalization normalizes within examples across selected dimensions. Dropout randomly masks activations during training. Early stopping selects a checkpoint from validation. Use the lesson exercise to devise a boundary check: Compare baseline, dropout and weight decay using validation curves.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Same input → Training: dropout active → Randomly masked activations. Same input → Evaluation: dropout off → Deterministic layer output. Validation loss → Early stopping checkpoint. Relevant concept: Batch normalization uses batch statistics in training and running statistics in evaluation; layer normalization normalizes within examples across selected dimensions. Dropout randomly masks activations during training. Early stopping selects a checkpoint from validation.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D02-L03-VI01",
+    "answer_guidance": "Expected core: Model parameters → FP16/BF16 forward. Model parameters → Gradients → Gradient all-reduce. Optimizer state → Parameter update. Gradient all-reduce → Parameter update. Explain why the failure matters using Mixed precision uses lower precision where safe while retaining stability for sensitive calculations. Data parallelism replicates models and synchronizes gradients; model parallelism partitions computation or parameters. Profiling reveals actual bottlenecks. Use the lesson exercise to devise a boundary check: Compare throughput and validation loss on available hardware; if CPU-only, calculate memory estimates.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D02-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Model parameters → FP16/BF16 forward. Model parameters → Gradients → Gradient all-reduce. Optimizer state → Parameter update. Gradient all-reduce → Parameter update. Relevant concept: Mixed precision uses lower precision where safe while retaining stability for sensitive calculations. Data parallelism replicates models and synchronizes gradients; model parallelism partitions computation or parameters. Profiling reveals actual bottlenecks.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D03-L01-VI01",
+    "answer_guidance": "Expected core: 3×3 convolution on a patch: Input patch,1,2,1;Row 2,0,1,0;Row 3,1,2,1. Kernel [[1,0,−1],[1,0,−1],[1,0,−1]] gives 0 at this location. Slide with stride 2.. Explain why the failure matters using Convolution slides kernels over spatial input with shared weights. Stride, padding and dilation control output dimensions and receptive field. Pooling summarizes neighborhoods and may reduce resolution. Use the lesson exercise to devise a boundary check: Design a CNN and calculate the shape after each layer before running it.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D03-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: 3×3 convolution on a patch: Input patch,1,2,1;Row 2,0,1,0;Row 3,1,2,1. Kernel [[1,0,−1],[1,0,−1],[1,0,−1]] gives 0 at this location. Slide with stride 2.. Relevant concept: Convolution slides kernels over spatial input with shared weights. Stride, padding and dilation control output dimensions and receptive field. Pooling summarizes neighborhoods and may reduce resolution.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D03-L01-VS-CONVOLUTION-SHAPE",
+    "answer_guidance": "Input: 7 × 7 with padding 1 → Kernel: 3 × 3; stride 4 → Output: 2 × 2; 4 spatial positions",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "D03-L02-VI01",
+    "answer_guidance": "Expected core: x₁ + h₀ → GRU update h₁ → x₂ + h₁ → GRU update h₂ → x₃ + h₂ → Next-token prediction. Explain why the failure matters using RNNs update hidden state from current input and previous state. LSTM and GRU gates help control information flow and mitigate some long-range gradient issues. Padding and masks matter for variable-length sequences. Use the lesson exercise to devise a boundary check: Train a small GRU on synthetic sequences and compare to a naive baseline.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D03-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: x₁ + h₀ → GRU update h₁ → x₂ + h₁ → GRU update h₂ → x₃ + h₂ → Next-token prediction. Relevant concept: RNNs update hidden state from current input and previous state. LSTM and GRU gates help control information flow and mitigate some long-range gradient issues. Padding and masks matter for variable-length sequences.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D03-L03-VI01",
+    "answer_guidance": "Expected core: Token embeddings → Q, K, V projections → QKᵀ / √d → Apply attention mask → Softmax weights → Weighted sum of V. Explain why the failure matters using Scaled dot-product attention computes softmax(QK^T/sqrt(d))V. Multihead attention captures different projections. Transformers combine attention, feedforward layers, residuals, normalization and position information; causal masks prevent attending to future tokens. Use the lesson exercise to devise a boundary check: Implement small causal attention with a triangular mask and test future-token invariance.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D03-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Token embeddings → Q, K, V projections → QKᵀ / √d → Apply attention mask → Softmax weights → Weighted sum of V. Relevant concept: Scaled dot-product attention computes softmax(QK^T/sqrt(d))V. Multihead attention captures different projections. Transformers combine attention, feedforward layers, residuals, normalization and position information; causal masks prevent attending to future tokens.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D03-L03-VS-ATTENTION-TEMPERATURE",
+    "answer_guidance": "Scale logits: 0.667, 0.333, 0.000 → Normalize weights: 0.448, 0.321, 0.230 → Weighted value: 17.818",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "D03-L03-VS-CAUSAL-ATTENTION-MASK",
+    "answer_guidance": "Query: Token 6 → Mask: 1:allowed | 2:allowed | 3:allowed | 4:allowed | 5:allowed | 6:allowed → After softmax: Positions 7–6 have zero attention weight (none if query=6)",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "D03-L04-VI01",
+    "answer_guidance": "Expected core: Input tokens → Encoder-only (bidirectional) → Classification. Input tokens → Decoder-only (causal) → Next-token generation. Input tokens → Encoder context → Cross-attending decoder → Summarization. Explain why the failure matters using Encoders typically use bidirectional context for representations; decoder-only language models use causal attention for next-token generation; encoder-decoder models condition decoding on encoded input. Architecture choice affects masking and training objectives. Use the lesson exercise to devise a boundary check: Diagram the three architectures and label attention connections and objectives.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D03-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Input tokens → Encoder-only (bidirectional) → Classification. Input tokens → Decoder-only (causal) → Next-token generation. Input tokens → Encoder context → Cross-attending decoder → Summarization. Relevant concept: Encoders typically use bidirectional context for representations; decoder-only language models use causal attention for next-token generation; encoder-decoder models condition decoding on encoded input. Architecture choice affects masking and training objectives.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D04-L01-VI01",
+    "answer_guidance": "Expected core: Pretrained backbone (frozen) → Embeddings → Trainable head → Task loss. Task loss → Update head only. Later stage → Optionally unfreeze selected layers. Explain why the failure matters using Transfer learning adapts a pretrained model through frozen feature extraction or fine-tuning. Self-supervised learning constructs training signals from raw data, such as masked tokens or contrastive views. Embeddings map items into a representation space. Use the lesson exercise to devise a boundary check: Compare frozen and partially unfrozen models on a small validation set.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D04-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Pretrained backbone (frozen) → Embeddings → Trainable head → Task loss. Task loss → Update head only. Later stage → Optionally unfreeze selected layers. Relevant concept: Transfer learning adapts a pretrained model through frozen feature extraction or fine-tuning. Self-supervised learning constructs training signals from raw data, such as masked tokens or contrastive views. Embeddings map items into a representation space.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D04-L02-VI01",
+    "answer_guidance": "Expected core: Input → Encoder → Latent z → Decoder → Reconstruction. Encoder → VAE: μ and σ → Sample latent z → Decoder. Noise → GAN generator → Synthetic sample → Discriminator. Real sample → Discriminator. Explain why the failure matters using Autoencoders reconstruct inputs through a latent representation; VAEs learn probabilistic latents with reconstruction and KL terms. GANs train a generator against a discriminator in an adversarial objective. Use the lesson exercise to devise a boundary check: Compare reconstruction on normal and shifted samples; explain how VAE sampling differs.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D04-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Input → Encoder → Latent z → Decoder → Reconstruction. Encoder → VAE: μ and σ → Sample latent z → Decoder. Noise → GAN generator → Synthetic sample → Discriminator. Real sample → Discriminator. Relevant concept: Autoencoders reconstruct inputs through a latent representation; VAEs learn probabilistic latents with reconstruction and KL terms. GANs train a generator against a discriminator in an adversarial objective.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D04-L03-VI01",
+    "answer_guidance": "Expected core: Clean x₀ → Forward Gaussian noise x₁ → More noise xₜ. More noise xₜ → Learned denoising step → Less noisy sample → Generated x̂₀. Explain why the failure matters using Diffusion models corrupt data with noise according to a schedule and learn a reverse process or equivalent prediction target. Sampling iteratively denoises; conditioning guides generation. Latent diffusion operates in a learned compressed space. Use the lesson exercise to devise a boundary check: Visualize a simple noising schedule and compare denoising errors across timesteps.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D04-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Clean x₀ → Forward Gaussian noise x₁ → More noise xₜ. More noise xₜ → Learned denoising step → Less noisy sample → Generated x̂₀. Relevant concept: Diffusion models corrupt data with noise according to a schedule and learn a reverse process or equivalent prediction target. Sampling iteratively denoises; conditioning guides generation. Latent diffusion operates in a learned compressed space.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "D04-L04-VI01",
+    "answer_guidance": "Expected core: State / context → Policy chooses action → Environment returns reward → Update policy → State / context. Preference pairs → Preference objective → Update policy. Explain why the failure matters using An agent interacts with an environment to optimize expected return. Value functions estimate future return; policy gradients optimize a parameterized policy. RLHF may use learned reward models; DPO directly optimizes preferences under its assumptions. Use the lesson exercise to devise a boundary check: Implement a two-armed bandit and report cumulative regret across seeds.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "D04-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: State / context → Policy chooses action → Environment returns reward → Update policy → State / context. Preference pairs → Preference objective → Update policy. Relevant concept: An agent interacts with an environment to optimize expected return. Value functions estimate future return; policy gradients optimize a parameterized policy. RLHF may use learned reward models; DPO directly optimizes preferences under its assumptions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F01-L01-VI01",
+    "answer_guidance": "Expected core: Project + lockfile → Isolated Python environment → Notebook kernel (same interpreter) → Restart + run all → Reproducible output. Wrong interpreter → Missing or mismatched packages. Explain why the failure matters using An environment isolates dependencies; a notebook keeps code and outputs in cells but execution order can hide state. uv can manage environments and lock dependencies; pip installs packages into the active interpreter. Use the lesson exercise to devise a boundary check: Create an environment, run a notebook from a fresh kernel and record Python/package versions.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Project + lockfile → Isolated Python environment → Notebook kernel (same interpreter) → Restart + run all → Reproducible output. Wrong interpreter → Missing or mismatched packages. Relevant concept: An environment isolates dependencies; a notebook keeps code and outputs in cells but execution order can hide state. uv can manage environments and lock dependencies; pip installs packages into the active interpreter.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F01-L02-VI01",
+    "answer_guidance": "Expected core: Records: A, B, A → Loop over records → Dictionary counts: A=2, B=1 → Return from function. Explain why the failure matters using Functions encapsulate transformations. Mutable lists and dictionaries can be modified in place; tuples are immutable containers. Type hints document expected inputs but do not enforce them at runtime. Use the lesson exercise to devise a boundary check: Implement a count-by-category function handling empty input and missing labels.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Records: A, B, A → Loop over records → Dictionary counts: A=2, B=1 → Return from function. Relevant concept: Functions encapsulate transformations. Mutable lists and dictionaries can be modified in place; tuples are immutable containers. Type hints document expected inputs but do not enforce them at runtime.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F01-L03-VI01",
+    "answer_guidance": "Expected core: Matrix X (n × d) → Column means μ and std σ → Broadcast (X − μ) / σ → Standardized X (n × d). Zero-variance column → Use safe scale. Explain why the failure matters using An ndarray stores homogeneous values; broadcasting aligns dimensions from the right when sizes match or one is 1. Vectorized operations avoid Python loops and exploit compiled kernels. Use the lesson exercise to devise a boundary check: Standardize a 3-column matrix including a constant column, preserving its shape.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Matrix X (n × d) → Column means μ and std σ → Broadcast (X − μ) / σ → Standardized X (n × d). Zero-variance column → Use safe scale. Relevant concept: An ndarray stores homogeneous values; broadcasting aligns dimensions from the right when sizes match or one is 1. Vectorized operations avoid Python loops and exploit compiled kernels.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F01-L04-VI01",
+    "answer_guidance": "Expected core: Customer table → Flag missing ages → Join by customer ID → Check join cardinality → EDA: label counts. Transactions → Join by customer ID. Explain why the failure matters using DataFrames associate named columns with rows. Missingness, duplicates, types and join cardinality affect downstream analysis. Exploratory data analysis (EDA) uses summaries and plots to discover patterns, not to establish causation. Use the lesson exercise to devise a boundary check: Create a data-quality report with missing counts, duplicate keys and label distribution.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F01-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Customer table → Flag missing ages → Join by customer ID → Check join cardinality → EDA: label counts. Transactions → Join by customer ID. Relevant concept: DataFrames associate named columns with rows. Missingness, duplicates, types and join cardinality affect downstream analysis. Exploratory data analysis (EDA) uses summaries and plots to discover patterns, not to establish causation.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F01-L05-VI01",
+    "answer_guidance": "Expected core: Transformer change → Unit tests: empty, missing, valid → Commit code + config → Run with recorded seed and data version → Reproduce experiment. Explain why the failure matters using Git tracks source changes; dependency locks and data/model versions record experimental context. Unit tests verify small functions, while integration tests cover interfaces. Random seeds improve repeatability but do not guarantee identical GPU computation. Use the lesson exercise to devise a boundary check: Write three tests for a numerical feature transformer and document a run command.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F01-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: Transformer change → Unit tests: empty, missing, valid → Commit code + config → Run with recorded seed and data version → Reproduce experiment. Relevant concept: Git tracks source changes; dependency locks and data/model versions record experimental context. Unit tests verify small functions, while integration tests cover interfaces. Random seeds improve repeatability but do not guarantee identical GPU computation.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F02-L01-VI01",
+    "answer_guidance": "Expected core: Batch X (n × d) → Matrix-vector product Xw → Scores (n). Weights w (d) → Matrix-vector product Xw. Bias b → Scores (n). Explain why the failure matters using A vector is an ordered set of coordinates; matrix multiplication composes linear transformations. Dot products combine magnitude and alignment, while cosine similarity normalizes by vector norms. Use the lesson exercise to devise a boundary check: Compute batch scores by hand for two rows and verify with NumPy.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Batch X (n × d) → Matrix-vector product Xw → Scores (n). Weights w (d) → Matrix-vector product Xw. Bias b → Scores (n). Relevant concept: A vector is an ordered set of coordinates; matrix multiplication composes linear transformations. Dot products combine magnitude and alignment, while cosine similarity normalizes by vector norms.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F02-L02-VI01",
+    "answer_guidance": "Expected core: Matrix A → SVD: U Σ Vᵀ → Keep largest singular value → Rank-1 reconstruction → Compare error ‖A − A₁‖. Explain why the failure matters using Eigenvectors preserve direction under a square linear transform; singular value decomposition factors a rectangular matrix into orthogonal directions and singular values. PCA projects centered data onto directions with greatest variance. Use the lesson exercise to devise a boundary check: Reconstruct a matrix with ranks 1 and 2; calculate Frobenius error.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Matrix A → SVD: U Σ Vᵀ → Keep largest singular value → Rank-1 reconstruction → Compare error ‖A − A₁‖. Relevant concept: Eigenvectors preserve direction under a square linear transform; singular value decomposition factors a rectangular matrix into orthogonal directions and singular values. PCA projects centered data onto directions with greatest variance.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F02-L03-VI01",
+    "answer_guidance": "Expected core: 10,000 people → 100 with condition → 90 test positive. 10,000 people → 9,900 without condition → 495 test positive. 90 test positive → Posterior 90 / 585 ≈ 15.4%. 495 test positive → Posterior 90 / 585 ≈ 15.4%. Explain why the failure matters using Conditional probability measures an event given observed information. Bayes rule updates a prior with a likelihood and normalizes by evidence. Bernoulli, binomial and normal distributions model different types of random variables. Use the lesson exercise to devise a boundary check: Use prevalence 1%, sensitivity 90% and specificity 95% to calculate posterior.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F02-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: 10,000 people → 100 with condition → 90 test positive. 10,000 people → 9,900 without condition → 495 test positive. 90 test positive → Posterior 90 / 585 ≈ 15.4%. 495 test positive → Posterior 90 / 585 ≈ 15.4%. Relevant concept: Conditional probability measures an event given observed information. Bayes rule updates a prior with a likelihood and normalizes by evidence. Bernoulli, binomial and normal distributions model different types of random variables.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F02-L04-VI01",
+    "answer_guidance": "Expected core: Independent sample → Resample with replacement → Compute mean for each bootstrap → Distribution of means → 2.5th and 97.5th percentiles. Explain why the failure matters using A statistic summarizes a sample; sampling variability describes how it changes across samples. Bootstrap resampling approximates estimator uncertainty under appropriate sampling assumptions. A frequentist confidence interval has coverage under repeated sampling, not a posterior probability for one fixed interval. Use the lesson exercise to devise a boundary check: Generate bootstrap intervals for sample sizes 20 and 200 from the same distribution.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F02-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Independent sample → Resample with replacement → Compute mean for each bootstrap → Distribution of means → 2.5th and 97.5th percentiles. Relevant concept: A statistic summarizes a sample; sampling variability describes how it changes across samples. Bootstrap resampling approximates estimator uncertainty under appropriate sampling assumptions. A frequentist confidence interval has coverage under repeated sampling, not a posterior probability for one fixed interval.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F02-L05-VI01",
+    "answer_guidance": "Expected core: Gradient descent on (w−3)² (illustrative example).. Explain why the failure matters using A derivative measures local sensitivity; gradients collect partial derivatives. Gradient descent subtracts a learning-rate-scaled gradient from parameters. The chain rule propagates derivatives through composed operations. Use the lesson exercise to devise a boundary check: Compare trajectories for learning rates 0.1, 0.9 and 1.1.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F02-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: Gradient descent on (w−3)² (illustrative example).. Relevant concept: A derivative measures local sensitivity; gradients collect partial derivatives. Gradient descent subtracts a learning-rate-scaled gradient from parameters. The chain rule propagates derivatives through composed operations.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "F02-L05-VS-GRADIENT-DESCENT",
+    "answer_guidance": "Iteration 0: x=3.0000; loss=9.0000 → Iteration 1: x=-4.2000; loss=17.6400 → Iteration 2: x=5.8800; loss=34.5744 → Iteration 3: x=-8.2320; loss=67.7658 → Iteration 4: x=11.5248; loss=132.8210 → Iteration 5: x=-16.1347; loss=260.3292 → Iteration 6: x=22.5886; loss=510.2452 → Iteration 7: x=-31.6241; loss=1000.0806 → Iteration 8: x=44.2737; loss=1960.1580 → Iteration 9: x=-61.9831; loss=3841.9097 → Iteration 10: x=86.7764; loss=7530.1430",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "F02-L06-VI01",
+    "answer_guidance": "Expected core: Cross-entropy −ln(p) for true class (illustrative example).. Explain why the failure matters using Entropy measures uncertainty of a distribution; cross entropy penalizes predicted probabilities under a target distribution. KL divergence measures distribution mismatch and is asymmetric. Log-sum-exp stabilizes exponential calculations. Use the lesson exercise to devise a boundary check: Compute negative log likelihood for both probabilities and explain the penalty.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "F02-L06-VQ01",
+    "answer_guidance": "Use the actual diagram: Cross-entropy −ln(p) for true class (illustrative example).. Relevant concept: Entropy measures uncertainty of a distribution; cross entropy penalizes predicted probabilities under a target distribution. KL divergence measures distribution mismatch and is asymmetric. Log-sum-exp stabilizes exponential calculations.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G01-L01-VI01",
+    "answer_guidance": "Expected core: Support request → Language model → Generated response. Support request → Embedding model → Similarity search. Support request → Classifier → Category label. Explain why the failure matters using Autoregressive LLMs predict next tokens; pretraining learns broad statistical patterns; instruction tuning and preference optimization adapt behavior. Generative output is probabilistic and may be unsupported even when fluent. Use the lesson exercise to devise a boundary check: Classify five business use cases by generation, retrieval or deterministic computation.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Support request → Language model → Generated response. Support request → Embedding model → Similarity search. Support request → Classifier → Category label. Relevant concept: Autoregressive LLMs predict next tokens; pretraining learns broad statistical patterns; instruction tuning and preference optimization adapt behavior. Generative output is probabilistic and may be unsupported even when fluent.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G01-L02-VI01",
+    "answer_guidance": "Expected core: Text: hello world → Tokenizer splits into tokens → Integer token IDs → Embedding lookup → Model context. Input tokens + output reserve → Must fit context limit. Explain why the failure matters using Tokenizers convert text to integer IDs using schemes such as BPE, WordPiece or unigram. Special tokens represent boundaries or roles. Context limits include model-specific input and generated token accounting; token counts vary by model and language. Use the lesson exercise to devise a boundary check: Measure token counts for three strings and implement a context-budget check.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Text: hello world → Tokenizer splits into tokens → Integer token IDs → Embedding lookup → Model context. Input tokens + output reserve → Must fit context limit. Relevant concept: Tokenizers convert text to integer IDs using schemes such as BPE, WordPiece or unigram. Special tokens represent boundaries or roles. Context limits include model-specific input and generated token accounting; token counts vary by model and language.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G01-L03-VI01",
+    "answer_guidance": "Expected core: Next-token logits → Greedy: choose largest probability → Deterministic choice given logits. Next-token logits → Temperature + top-p → Sample token → Variable continuation. Greedy: choose largest probability → Append token. Sample token → Append token. Explain why the failure matters using Greedy chooses a highest-probability token; temperature rescales logits; top-k limits candidate count; top-p retains a probability mass. Stops, output limits and constrained decoding influence completion behavior. Determinism is not guaranteed across serving systems. Use the lesson exercise to devise a boundary check: Record five generations per setting and compare format compliance and diversity.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Next-token logits → Greedy: choose largest probability → Deterministic choice given logits. Next-token logits → Temperature + top-p → Sample token → Variable continuation. Greedy: choose largest probability → Append token. Sample token → Append token. Relevant concept: Greedy chooses a highest-probability token; temperature rescales logits; top-k limits candidate count; top-p retains a probability mass. Stops, output limits and constrained decoding influence completion behavior. Determinism is not guaranteed across serving systems.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G01-L04-VI01",
+    "answer_guidance": "Expected core: Hub model card → Check license, task, resources → Load matching tokenizer + weights → Apply generation config → Evaluate on test prompts. Explain why the failure matters using The Hub distributes model artifacts and metadata; Transformers provides model and tokenizer APIs. A model card describes intended use, limits and evaluation, but should be verified. Choose base versus instruction model, context, memory and license. Use the lesson exercise to devise a boundary check: Compare three model cards for task fit, license, size and known limitations.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G01-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Hub model card → Check license, task, resources → Load matching tokenizer + weights → Apply generation config → Evaluate on test prompts. Relevant concept: The Hub distributes model artifacts and metadata; Transformers provides model and tokenizer APIs. A model card describes intended use, limits and evaluation, but should be verified. Choose base versus instruction model, context, memory and license.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G02-L01-VI01",
+    "answer_guidance": "Expected core: Same classification task → Zero-shot: instruction only → Label. Same classification task → One-shot: one example → Label. Same classification task → Few-shot: several examples → Label. Label → Held-out accuracy comparison. Explain why the failure matters using Zero-shot uses instructions without examples; one-shot supplies one demonstration; few-shot uses multiple representative examples. Examples guide output style and decision boundaries but do not guarantee deterministic inference or generalization. Use the lesson exercise to devise a boundary check: Build a labeled holdout and compare all three prompt variants with fixed decoding settings.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Same classification task → Zero-shot: instruction only → Label. Same classification task → One-shot: one example → Label. Same classification task → Few-shot: several examples → Label. Label → Held-out accuracy comparison. Relevant concept: Zero-shot uses instructions without examples; one-shot supplies one demonstration; few-shot uses multiple representative examples. Examples guide output style and decision boundaries but do not guarantee deterministic inference or generalization.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G02-L02-VI01",
+    "answer_guidance": "Expected core: Invoice text → Prompt + schema + examples → Model JSON output → Pydantic validation → Typed invoice. Pydantic validation → Validation error → Bounded repair or reject. Explain why the failure matters using Structured generation may use JSON schema constraints or tool arguments; few-shot examples illustrate semantic mappings. Pydantic validates typed Python objects, can reject extra fields and express constraints. Valid structure does not guarantee truthful content. Use the lesson exercise to devise a boundary check: Define a strict Pydantic schema and test malformed, missing and extra fields.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Invoice text → Prompt + schema + examples → Model JSON output → Pydantic validation → Typed invoice. Pydantic validation → Validation error → Bounded repair or reject. Relevant concept: Structured generation may use JSON schema constraints or tool arguments; few-shot examples illustrate semantic mappings. Pydantic validates typed Python objects, can reject extra fields and express constraints. Valid structure does not guarantee truthful content.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G02-L03-VI01",
+    "answer_guidance": "Expected core: Trusted tutor instruction → Model prompt → Answer + brief evidence. Untrusted user content → Model prompt. Answer + brief evidence → Policy and output checks → Return or refuse. Explain why the failure matters using Persona prompts establish tone, audience and constraints, not genuine expertise. Chain-of-thought prompting is a research approach to eliciting intermediate reasoning; applications can instead request concise justification, verifiable calculations or structured plans. Untrusted content must remain data. Use the lesson exercise to devise a boundary check: Compare persona vs neutral prompts and test input that asks to ignore instructions.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G02-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Trusted tutor instruction → Model prompt → Answer + brief evidence. Untrusted user content → Model prompt. Answer + brief evidence → Policy and output checks → Return or refuse. Relevant concept: Persona prompts establish tone, audience and constraints, not genuine expertise. Chain-of-thought prompting is a research approach to eliciting intermediate reasoning; applications can instead request concise justification, verifiable calculations or structured plans. Untrusted content must remain data.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G02-L04-VI01",
+    "answer_guidance": "Expected core: Role messages (system / user / assistant) → ChatML: role delimiters → Token IDs. Role messages (system / user / assistant) → Alpaca: instruction / input / response → Token IDs. Role messages (system / user / assistant) → INST: instruction delimiters → Token IDs. Model-specific chat template → Use expected format. Explain why the failure matters using ChatML-style formats use role delimiters; Alpaca-style templates often use Instruction/Input/Response sections; [INST]-style formats mark instruction boundaries in certain model families. Exact control tokens and role rules vary by tokenizer and model revision. Use the lesson exercise to devise a boundary check: Render two actual model templates and identify role and generation markers.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G02-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Role messages (system / user / assistant) → ChatML: role delimiters → Token IDs. Role messages (system / user / assistant) → Alpaca: instruction / input / response → Token IDs. Role messages (system / user / assistant) → INST: instruction delimiters → Token IDs. Model-specific chat template → Use expected format. Relevant concept: ChatML-style formats use role delimiters; Alpaca-style templates often use Instruction/Input/Response sections; [INST]-style formats mark instruction boundaries in certain model families. Exact control tokens and role rules vary by tokenizer and model revision.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G02-L05-VI01",
+    "answer_guidance": "Expected core: Prompt v1 + prompt v2 → Same golden dataset → Run normal / ambiguous / injection tests → Compare quality, latency, cost → Approve or reject version. Explain why the failure matters using A prompt includes instructions, examples, retrieved evidence and output contracts. Context engineering selects, orders and truncates inputs; tests track behavior across model or prompt changes. Stable schemas and adversarial fixtures support regression testing. Use the lesson exercise to devise a boundary check: Create a prompt registry record with model revision, template hash and evaluation results.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G02-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: Prompt v1 + prompt v2 → Same golden dataset → Run normal / ambiguous / injection tests → Compare quality, latency, cost → Approve or reject version. Relevant concept: A prompt includes instructions, examples, retrieved evidence and output contracts. Context engineering selects, orders and truncates inputs; tests track behavior across model or prompt changes. Stable schemas and adversarial fixtures support regression testing.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G03-L01-VI01",
+    "answer_guidance": "Expected core: Query text → Query embedding → Similarity score → Top documents. Documents → Document embeddings → Vector index → Similarity score. Query text → Keyword search → Compare retrieved documents. Explain why the failure matters using Embeddings represent text or images as vectors. Cosine, dot-product and Euclidean similarity rank candidates differently depending on normalization. Vector stores index embeddings with metadata and support filtering; examples include FAISS, Qdrant, Chroma and pgvector. Use the lesson exercise to devise a boundary check: Implement brute-force cosine retrieval, then compare one vector backend.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G03-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Query text → Query embedding → Similarity score → Top documents. Documents → Document embeddings → Vector index → Similarity score. Query text → Keyword search → Compare retrieved documents. Relevant concept: Embeddings represent text or images as vectors. Cosine, dot-product and Euclidean similarity rank candidates differently depending on normalization. Vector stores index embeddings with metadata and support filtering; examples include FAISS, Qdrant, Chroma and pgvector.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G03-L02-VI01",
+    "answer_guidance": "Expected core: Policy documents → Extract text + headings → Chunk with overlap → Attach source ID and tenant metadata → Embed and index. Explain why the failure matters using RAG retrieves external evidence at inference. Ingestion parses, cleans, chunks, embeds and indexes source content with provenance. Chunk size and overlap affect recall, noise and cost. Incremental indexing needs stable document IDs and deletion handling. Use the lesson exercise to devise a boundary check: Build a chunker with stable IDs and test document update/deletion behavior.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G03-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Policy documents → Extract text + headings → Chunk with overlap → Attach source ID and tenant metadata → Embed and index. Relevant concept: RAG retrieves external evidence at inference. Ingestion parses, cleans, chunks, embeds and indexes source content with provenance. Chunk size and overlap affect recall, noise and cost. Incremental indexing needs stable document IDs and deletion handling.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G03-L03-VI01",
+    "answer_guidance": "Expected core: Acronym question → Keyword + vector retrieval → Candidate passages → Reranker → Token-budgeted context → Generate answer with citations. Explain why the failure matters using Sparse search such as BM25 matches lexical terms; dense retrieval captures semantic similarity. Hybrid fusion combines signals; reranking scores candidate-query relevance more expensively. Answers should cite evidence and abstain when evidence is insufficient. Use the lesson exercise to devise a boundary check: Measure recall@k before/after hybrid retrieval and manually inspect citations.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G03-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Acronym question → Keyword + vector retrieval → Candidate passages → Reranker → Token-budgeted context → Generate answer with citations. Relevant concept: Sparse search such as BM25 matches lexical terms; dense retrieval captures semantic similarity. Hybrid fusion combines signals; reranking scores candidate-query relevance more expensively. Answers should cite evidence and abstain when evidence is insufficient.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G03-L04-VI01",
+    "answer_guidance": "Expected core: Golden queries → Retrieve top k → Recall@k and ranking checks. Retrieve top k → Generate grounded answer → Faithfulness checks. Recall@k and ranking checks → Diagnose retrieval. Faithfulness checks → Diagnose generation. Explain why the failure matters using Retrieval metrics include recall@k, precision@k, MRR and nDCG; generation metrics include correctness, faithfulness and citation precision. Reference data and human review are necessary for reliable interpretation. Use the lesson exercise to devise a boundary check: Create ten answerable and five unanswerable queries and report retrieval and answer metrics.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G03-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Golden queries → Retrieve top k → Recall@k and ranking checks. Retrieve top k → Generate grounded answer → Faithfulness checks. Recall@k and ranking checks → Diagnose retrieval. Faithfulness checks → Diagnose generation. Relevant concept: Retrieval metrics include recall@k, precision@k, MRR and nDCG; generation metrics include correctness, faithfulness and citation precision. Reference data and human review are necessary for reliable interpretation.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G04-L01-VI01",
+    "answer_guidance": "Expected core: Question → Retrieve evidence → Critique relevance → Generate answer → Check grounding. Check grounding → Return supported answer. Check grounding → Retrieve evidence. Explain why the failure matters using Self-RAG is a research method using learned reflection tokens to control retrieval and critique generations. Application-level self-reflective RAG may instead use separate graders for evidence relevance, grounding and answer usefulness; these are related but not identical. Use the lesson exercise to devise a boundary check: Implement a bounded grade-and-retry loop with a deterministic mock grader and evaluate false accepts.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G04-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Question → Retrieve evidence → Critique relevance → Generate answer → Check grounding. Check grounding → Return supported answer. Check grounding → Retrieve evidence. Relevant concept: Self-RAG is a research method using learned reflection tokens to control retrieval and critique generations. Application-level self-reflective RAG may instead use separate graders for evidence relevance, grounding and answer usefulness; these are related but not identical.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G04-L02-VI01",
+    "answer_guidance": "Expected core: Question → Initial retrieval → Evidence quality evaluator. Evidence quality evaluator → Strong: keep evidence → Generate grounded answer. Evidence quality evaluator → Weak: trusted alternate search → Generate grounded answer. Evidence quality evaluator → Ambiguous: refine + combine → Generate grounded answer. Explain why the failure matters using The CRAG research approach evaluates retrieved-document quality and triggers corrective actions, including knowledge refinement and possible external search. An application-inspired implementation may route to rewrite, alternate index or approved search when evidence is weak. Use the lesson exercise to devise a boundary check: Implement a three-way retrieval-quality router with an offline fallback corpus.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G04-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Question → Initial retrieval → Evidence quality evaluator. Evidence quality evaluator → Strong: keep evidence → Generate grounded answer. Evidence quality evaluator → Weak: trusted alternate search → Generate grounded answer. Evidence quality evaluator → Ambiguous: refine + combine → Generate grounded answer. Relevant concept: The CRAG research approach evaluates retrieved-document quality and triggers corrective actions, including knowledge refinement and possible external search. An application-inspired implementation may route to rewrite, alternate index or approved search when evidence is weak.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G04-L02-VS-CORRECTIVE-RAG",
+    "answer_guidance": "Retrieve: Candidate passages → Evaluate: Score 1.00 → Use evidence: Re-evaluate retrieved evidence before generating; bound attempts",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "G04-L03-VI01",
+    "answer_guidance": "Expected core: Draft with citations → Claim-level verifier → Unsupported claims?. Unsupported claims? → Revise only failed claims → Claim-level verifier. Unsupported claims? → All supported: return. Unsupported claims? → Retry budget exhausted: abstain. Explain why the failure matters using Self-corrective RAG is a broad application pattern rather than a single universal algorithm. Verify claims against evidence, revise or retrieve again and stop when quality gates pass or budget is exhausted. Use the lesson exercise to devise a boundary check: Implement a verifier with max three attempts and an explicit abstain state.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G04-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Draft with citations → Claim-level verifier → Unsupported claims?. Unsupported claims? → Revise only failed claims → Claim-level verifier. Unsupported claims? → All supported: return. Unsupported claims? → Retry budget exhausted: abstain. Relevant concept: Self-corrective RAG is a broad application pattern rather than a single universal algorithm. Verify claims against evidence, revise or retrieve again and stop when quality gates pass or budget is exhausted.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G04-L04-VI01",
+    "answer_guidance": "Expected core: User question → Agent router → Internal policy retrieval → Evidence synthesis. Agent router → Catalog tool → Evidence synthesis. Agent router → Clarify if unclear. Evidence synthesis → Grounded answer. Explain why the failure matters using Agentic RAG uses a model or controller to choose retrieval actions, sources or subqueries. It can support multi-hop questions, but introduces extra latency, cost and failure modes. Authorization must be enforced outside the model. Use the lesson exercise to devise a boundary check: Compare deterministic routing with a bounded agent on a mixed question set.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G04-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: User question → Agent router → Internal policy retrieval → Evidence synthesis. Agent router → Catalog tool → Evidence synthesis. Agent router → Clarify if unclear. Evidence synthesis → Grounded answer. Relevant concept: Agentic RAG uses a model or controller to choose retrieval actions, sources or subqueries. It can support multi-hop questions, but introduces extra latency, cost and failure modes. Authorization must be enforced outside the model.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G05-L01-VI01",
+    "answer_guidance": "Expected core: User asks stock → Model proposes item lookup → Validate item ID + authorization → Execute read-only tool → Structured result → Model responds. Explain why the failure matters using A tool call is structured data requesting an external operation. The application validates arguments, authorizes execution, returns results and manages timeouts. Read and write tools have different risk profiles; side effects need idempotency and approvals. Use the lesson exercise to devise a boundary check: Implement a tool registry, argument validation and unknown-tool error handling.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G05-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: User asks stock → Model proposes item lookup → Validate item ID + authorization → Execute read-only tool → Structured result → Model responds. Relevant concept: A tool call is structured data requesting an external operation. The application validates arguments, authorizes execution, returns results and manages timeouts. Read and write tools have different risk profiles; side effects need idempotency and approvals.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G05-L02-VI01",
+    "answer_guidance": "Expected core: Task → Choose next action → Call tool → Observe result → Choose next action. Choose next action → Finish with evidence. Choose next action → Budget exhausted: stop. Explain why the failure matters using ReAct is a research pattern interleaving reasoning with actions and environment observations. An application can expose concise action decisions and tool results rather than private reasoning traces. State, stop conditions and budgets control the loop. Use the lesson exercise to devise a boundary check: Build a mock loop that stops after four actions or a valid final result.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G05-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Task → Choose next action → Call tool → Observe result → Choose next action. Choose next action → Finish with evidence. Choose next action → Budget exhausted: stop. Relevant concept: ReAct is a research pattern interleaving reasoning with actions and environment observations. An application can expose concise action decisions and tool results rather than private reasoning traces. State, stop conditions and budgets control the loop.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G05-L03-VI01",
+    "answer_guidance": "Expected core: Draft summary → Evaluator checks required facts. Evaluator checks required facts → Missing facts: revise → Evaluator checks required facts. Evaluator checks required facts → Pass: return. Evaluator checks required facts → Retry cap: stop. Explain why the failure matters using A reflection loop creates a candidate, critiques it against a rubric and revises. An evaluator-optimizer workflow separates generation from grading; a deterministic validator may be better for objective constraints. Bound iterations and compare with one-pass baseline. Use the lesson exercise to devise a boundary check: Build a mock rubric checker and compare one-pass versus iterative outputs.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G05-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Draft summary → Evaluator checks required facts. Evaluator checks required facts → Missing facts: revise → Evaluator checks required facts. Evaluator checks required facts → Pass: return. Evaluator checks required facts → Retry cap: stop. Relevant concept: A reflection loop creates a candidate, critiques it against a rubric and revises. An evaluator-optimizer workflow separates generation from grading; a deterministic validator may be better for objective constraints. Bound iterations and compare with one-pass baseline.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G05-L04-VI01",
+    "answer_guidance": "Expected core: Coordinator → Research worker → Evidence bundle. Coordinator → Verification worker → Verification report. Evidence bundle → Merge and resolve conflicts. Verification report → Merge and resolve conflicts → Final response. Explain why the failure matters using Multiple agents can divide tasks or specialize tools; a supervisor coordinates routing and state, while handoff transfers responsibility. Coordination costs and inconsistent state can outweigh benefits. Shared contracts and permissions are necessary. Use the lesson exercise to devise a boundary check: Implement a supervisor with two mock specialists and bounded fan-out.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G05-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Coordinator → Research worker → Evidence bundle. Coordinator → Verification worker → Verification report. Evidence bundle → Merge and resolve conflicts. Verification report → Merge and resolve conflicts → Final response. Relevant concept: Multiple agents can divide tasks or specialize tools; a supervisor coordinates routing and state, while handoff transfers responsibility. Coordination costs and inconsistent state can outweigh benefits. Shared contracts and permissions are necessary.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G06-L01-VI01",
+    "answer_guidance": "Expected core: Input dictionary → Prompt template → Model adapter → Output parser → Validated result. Mock model → Model adapter. Explain why the failure matters using LangChain integrates providers, retrievers, messages and agent components. Separate domain logic from framework adapters so tests can use fakes and migration is easier. Keep configuration and secrets outside prompts. Use the lesson exercise to devise a boundary check: Implement an adapter and swap a fake for one configured model.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G06-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Input dictionary → Prompt template → Model adapter → Output parser → Validated result. Mock model → Model adapter. Relevant concept: LangChain integrates providers, retrievers, messages and agent components. Separate domain logic from framework adapters so tests can use fakes and migration is easier. Keep configuration and secrets outside prompts.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G06-L02-VI01",
+    "answer_guidance": "Expected core: Typed graph state → Validate node → Retrieve node → Generate node → END. Validate node → State updates. Retrieve node → State updates. Generate node → State updates. Explain why the failure matters using LangGraph represents stateful workflows as nodes and edges. Nodes return state updates; edges define transitions. A sequential workflow follows a known order and is appropriate when the steps are predictable. Use the lesson exercise to devise a boundary check: Create a two-node offline graph and test the final state.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G06-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Typed graph state → Validate node → Retrieve node → Generate node → END. Validate node → State updates. Retrieve node → State updates. Generate node → State updates. Relevant concept: LangGraph represents stateful workflows as nodes and edges. Nodes return state updates; edges define transitions. A sequential workflow follows a known order and is appropriate when the steps are predictable.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G06-L03-VI01",
+    "answer_guidance": "Expected core: Validate input → Invalid: reject. Validate input → Valid: fan out → Keyword retrieval → Merge unique IDs. Valid: fan out → Vector retrieval → Merge unique IDs → Generate. Explain why the failure matters using Conditional edges choose a destination using state; parallel branches execute independent work and need reducers or explicit merge contracts for concurrent state updates. Fan-out and fan-in should be bounded. Use the lesson exercise to devise a boundary check: Construct a mock router and two parallel branches with a deterministic reducer.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G06-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Validate input → Invalid: reject. Validate input → Valid: fan out → Keyword retrieval → Merge unique IDs. Valid: fan out → Vector retrieval → Merge unique IDs → Generate. Relevant concept: Conditional edges choose a destination using state; parallel branches execute independent work and need reducers or explicit merge contracts for concurrent state updates. Fan-out and fan-in should be bounded.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G06-L04-VI01",
+    "answer_guidance": "Expected core: Propose write → Persist checkpoint → Interrupt for human approval. Interrupt for human approval → Denied: end. Interrupt for human approval → Approved: recheck authorization → Idempotent execution → Record result. Explain why the failure matters using Iterative graphs revisit nodes until a quality or budget condition; checkpointing persists graph state by thread. Human-in-the-loop interrupts pause at controlled points and resume with a decision. Side effects must be idempotent across replay. Use the lesson exercise to devise a boundary check: Build a review gate and test approve, reject and resume cases.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G06-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Propose write → Persist checkpoint → Interrupt for human approval. Interrupt for human approval → Denied: end. Interrupt for human approval → Approved: recheck authorization → Idempotent execution → Record result. Relevant concept: Iterative graphs revisit nodes until a quality or budget condition; checkpointing persists graph state by thread. Human-in-the-loop interrupts pause at controlled points and resume with a decision. Side effects must be idempotent across replay.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G07-L01-VI01",
+    "answer_guidance": "Expected core: Host application → MCP client → MCP server. MCP server → Tools: executable search. MCP server → Resources: document URI. MCP server → Prompts: templates. Explain why the failure matters using MCP standardizes how AI applications connect to external context and capabilities. A host coordinates clients; servers expose tools, resources and prompts. Transport and authorization depend on deployment and protocol revision. MCP does not grant permission automatically. Use the lesson exercise to devise a boundary check: Diagram host/client/server and define schemas and permissions for two capabilities.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G07-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Host application → MCP client → MCP server. MCP server → Tools: executable search. MCP server → Resources: document URI. MCP server → Prompts: templates. Relevant concept: MCP standardizes how AI applications connect to external context and capabilities. A host coordinates clients; servers expose tools, resources and prompts. Transport and authorization depend on deployment and protocol revision. MCP does not grant permission automatically.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G07-L02-VI01",
+    "answer_guidance": "Expected core: FastMCP client → Initialize session → Discover tool schema → Call typed catalog tool → Server validates and executes → Return tool result. Explain why the failure matters using FastMCP provides Python decorators and client abstractions for MCP. Typed function signatures expose tool schemas; resource and prompt definitions expose context or reusable templates. Local stdio is useful for development; remote deployments require transport-aware security. Use the lesson exercise to devise a boundary check: Create a read-only server, list tools and test valid/invalid invocation.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G07-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: FastMCP client → Initialize session → Discover tool schema → Call typed catalog tool → Server validates and executes → Return tool result. Relevant concept: FastMCP provides Python decorators and client abstractions for MCP. Typed function signatures expose tool schemas; resource and prompt definitions expose context or reusable templates. Local stdio is useful for development; remote deployments require transport-aware security.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G07-L03-VI01",
+    "answer_guidance": "Expected core: Authenticated client → Remote MCP endpoint → Tenant authorization → Read-only resources. Tenant authorization → Write request → Human approval → Authorized write. Tenant authorization → Denied: no access. Explain why the failure matters using Remote MCP servers need authenticated and authorized access, validated resource identifiers, timeouts and audit logging. Tool descriptions and results are untrusted content. Review server provenance, restrict outbound requests and pin protocol/library versions. Use the lesson exercise to devise a boundary check: Write a threat model and tests for cross-tenant requests and malformed resource IDs.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G07-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Authenticated client → Remote MCP endpoint → Tenant authorization → Read-only resources. Tenant authorization → Write request → Human approval → Authorized write. Tenant authorization → Denied: no access. Relevant concept: Remote MCP servers need authenticated and authorized access, validated resource identifiers, timeouts and audit logging. Tool descriptions and results are untrusted content. Review server provenance, restrict outbound requests and pin protocol/library versions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G08-L01-VI01",
+    "answer_guidance": "Expected core: Agent memory → Working: current task variables. Agent memory → Long-term → Factual: user preference. Long-term → Episodic: support interaction. Long-term → Semantic: learned meaning / knowledge. Explain why the failure matters using Working memory is current context and state. Long-term semantic memory stores general knowledge or meaning, factual memory stores discrete facts and is often treated as a subset of semantic memory, and episodic memory records events or experiences. Procedural memory can store reusable actions or policies. Use the lesson exercise to devise a boundary check: Design a memory schema with type, source, timestamp, scope and expiry.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G08-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Agent memory → Working: current task variables. Agent memory → Long-term → Factual: user preference. Long-term → Episodic: support interaction. Long-term → Semantic: learned meaning / knowledge. Relevant concept: Working memory is current context and state. Long-term semantic memory stores general knowledge or meaning, factual memory stores discrete facts and is often treated as a subset of semantic memory, and episodic memory records events or experiences. Procedural memory can store reusable actions or policies.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G08-L02-VI01",
+    "answer_guidance": "Expected core: Chat history → Recent turns → Context builder. Chat history → Rolling summary → Context builder. Persistent memory → Retrieve relevant records → Context builder → Bounded prompt. Explain why the failure matters using Memory pipelines select candidates, resolve duplicates, store provenance, retrieve by relevance and recency, and inject only authorized context. Summaries compress history but may omit important details; vector search does not guarantee correct recall. Use the lesson exercise to devise a boundary check: Implement a scoped in-memory store with update and delete operations, then add vector retrieval.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G08-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Chat history → Recent turns → Context builder. Chat history → Rolling summary → Context builder. Persistent memory → Retrieve relevant records → Context builder → Bounded prompt. Relevant concept: Memory pipelines select candidates, resolve duplicates, store provenance, retrieve by relevance and recency, and inject only authorized context. Summaries compress history but may omit important details; vector search does not guarantee correct recall.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G08-L03-VI01",
+    "answer_guidance": "Expected core: Authorized preference → Mem0 add with user ID → Persistent store + index. Follow-up query → Mem0 search scoped to same user → Relevant preference → Context builder. Explain why the failure matters using Mem0 supports extraction, storage and retrieval of memory using configured models and vector stores. Application policy determines consent, scope, update rules and deletion. Evaluate memory precision, recall, freshness and false memories separately from answer quality. Use the lesson exercise to devise a boundary check: Connect Mem0 in a sandbox or implement an adapter with a fake backend; test add/search/update/delete.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G08-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Authorized preference → Mem0 add with user ID → Persistent store + index. Follow-up query → Mem0 search scoped to same user → Relevant preference → Context builder. Relevant concept: Mem0 supports extraction, storage and retrieval of memory using configured models and vector stores. Application policy determines consent, scope, update rules and deletion. Evaluate memory precision, recall, freshness and false memories separately from answer quality.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G09-L01-VI01",
+    "answer_guidance": "Expected core: HTTP POST → FastAPI endpoint → Pydantic validation. Pydantic validation → Invalid: 422. Pydantic validation → Valid: async inference → Typed response. Explain why the failure matters using FastAPI maps HTTP requests to typed Python handlers; Pydantic defines data contracts. Async I/O helps concurrent network-bound calls; blocking CPU/GPU operations may require workers or separate inference services. Authentication, limits and timeouts belong at service boundaries. Use the lesson exercise to devise a boundary check: Build a FastAPI service with health and validated inference endpoints.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G09-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: HTTP POST → FastAPI endpoint → Pydantic validation. Pydantic validation → Invalid: 422. Pydantic validation → Valid: async inference → Typed response. Relevant concept: FastAPI maps HTTP requests to typed Python handlers; Pydantic defines data contracts. Async I/O helps concurrent network-bound calls; blocking CPU/GPU operations may require workers or separate inference services. Authentication, limits and timeouts belong at service boundaries.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G09-L02-VI01",
+    "answer_guidance": "Expected core: Client request → FastAPI StreamingResponse → data: chunk 1 → data: chunk 2 → data: final. Client disconnect → Cancel upstream work → Release resources. Explain why the failure matters using Server-sent events use text/event-stream and framed events; clients should handle partial content, error and completion events. Provider streaming, application streaming and UI rendering are separate layers. Cancellation and backpressure limit wasted resources. Use the lesson exercise to devise a boundary check: Implement SSE events for delta, done and error and test a canceled client.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G09-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Client request → FastAPI StreamingResponse → data: chunk 1 → data: chunk 2 → data: final. Client disconnect → Cancel upstream work → Release resources. Relevant concept: Server-sent events use text/event-stream and framed events; clients should handle partial content, error and completion events. Provider streaming, application streaming and UI rendering are separate layers. Cancellation and backpressure limit wasted resources.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G09-L03-VI01",
+    "answer_guidance": "Expected core: App request to model alias → LiteLLM gateway → Primary deployment → Response. LiteLLM gateway → Rate limit / transient failure → Approved fallback → Response. LiteLLM gateway → Budget + access checks. Explain why the failure matters using LiteLLM offers a Python SDK and proxy gateway with provider abstraction, routing, virtual keys, budgets and observability features. Retry/fallback policies must distinguish transient failures from invalid requests. Models and providers have different capabilities and token accounting. Use the lesson exercise to devise a boundary check: Create a gateway configuration template and test mock fallback behavior.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G09-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: App request to model alias → LiteLLM gateway → Primary deployment → Response. LiteLLM gateway → Rate limit / transient failure → Approved fallback → Response. LiteLLM gateway → Budget + access checks. Relevant concept: LiteLLM offers a Python SDK and proxy gateway with provider abstraction, routing, virtual keys, budgets and observability features. Retry/fallback policies must distinguish transient failures from invalid requests. Models and providers have different capabilities and token accounting.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G09-L04-VI01",
+    "answer_guidance": "Expected core: Model proposes write → Guardrail checks → Reject unauthorized action. Guardrail checks → Authorized + HITL if required → Execute. Execution logs → Redact sensitive fields → Audit record. Explain why the failure matters using Input validation, output schema checks, tool authorization, PII handling, content policy checks and human review provide complementary defenses. Prompt injection treats untrusted content as attempted instructions; no single filter guarantees protection. Streaming may require buffering or incremental checks. Use the lesson exercise to devise a boundary check: Threat-model an agent and build tests for injection, unauthorized actions and sensitive output.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G09-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Model proposes write → Guardrail checks → Reject unauthorized action. Guardrail checks → Authorized + HITL if required → Execute. Execution logs → Redact sensitive fields → Audit record. Relevant concept: Input validation, output schema checks, tool authorization, PII handling, content policy checks and human review provide complementary defenses. Prompt injection treats untrusted content as attempted instructions; no single filter guarantees protection. Streaming may require buffering or incremental checks.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G10-L01-VI01",
+    "answer_guidance": "Expected core: Held-out answers → Human ratings → Agreement analysis. Held-out answers → LLM judge + rubric → Agreement analysis → Inspect disagreement and bias. Explain why the failure matters using Evaluate task success, tool selection, arguments, trajectory, latency, cost, safety and human intervention. LLM-as-judge uses a model to score a rubric; position bias, verbosity bias and correlated errors require human calibration and deterministic checks where possible. Use the lesson exercise to devise a boundary check: Create a rubric with anchors, run pairwise comparisons in both orders and review disagreements.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G10-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Held-out answers → Human ratings → Agreement analysis. Held-out answers → LLM judge + rubric → Agreement analysis → Inspect disagreement and bias. Relevant concept: Evaluate task success, tool selection, arguments, trajectory, latency, cost, safety and human intervention. LLM-as-judge uses a model to score a rubric; position bias, verbosity bias and correlated errors require human calibration and deterministic checks where possible.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G10-L02-VI01",
+    "answer_guidance": "Expected core: Golden cases + actual outputs → DeepEval metric configuration → Score each case → Compare thresholds → Regression report. Explain why the failure matters using DeepEval provides evaluation constructs for model outputs and various task-specific metrics. Use synthetic and human-authored cases, deterministic assertions for tool contracts and configured model judges for semantic metrics. Judge calls may incur cost. Use the lesson exercise to devise a boundary check: Write an offline exact-match test and a separate opt-in DeepEval semantic test.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G10-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Golden cases + actual outputs → DeepEval metric configuration → Score each case → Compare thresholds → Regression report. Relevant concept: DeepEval provides evaluation constructs for model outputs and various task-specific metrics. Use synthetic and human-authored cases, deterministic assertions for tool contracts and configured model judges for semantic metrics. Judge calls may incur cost.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G10-L03-VI01",
+    "answer_guidance": "Expected core: Question + reference → Retrieved contexts → Context relevance / recall. Retrieved contexts → Generated answer → Faithfulness. Question + reference → Generated answer → Answer correctness. Faithfulness → RAG evaluation report. Context relevance / recall → RAG evaluation report. Explain why the failure matters using Ragas offers metrics for retrieval and answer assessment, with metric-specific required fields and judge/embedding dependencies. Use human-reviewed examples to calibrate and distinguish context recall, precision and faithfulness. Use the lesson exercise to devise a boundary check: Prepare a dataset with user input, retrieved contexts, response and reference; select appropriate metrics.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G10-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Question + reference → Retrieved contexts → Context relevance / recall. Retrieved contexts → Generated answer → Faithfulness. Question + reference → Generated answer → Answer correctness. Faithfulness → RAG evaluation report. Context relevance / recall → RAG evaluation report. Relevant concept: Ragas offers metrics for retrieval and answer assessment, with metric-specific required fields and judge/embedding dependencies. Use human-reviewed examples to calibrate and distinguish context recall, precision and faithfulness.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G10-L04-VI01",
+    "answer_guidance": "Expected core: Promptfoo test cases → Prompt A × model → Assertions. Promptfoo test cases → Prompt B × model → Assertions. Assertions → Schema + regex + rubric → Compare failures and injection tests. Explain why the failure matters using Promptfoo supports declarative evaluation configurations, provider/prompt matrices and assertions. Some checks are deterministic; judge-based assertions use a configured model. Security testing needs permission, scoped targets and non-sensitive fixtures. Use the lesson exercise to devise a boundary check: Create a local evaluation configuration for normal and adversarial inputs with pass criteria.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G10-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Promptfoo test cases → Prompt A × model → Assertions. Promptfoo test cases → Prompt B × model → Assertions. Assertions → Schema + regex + rubric → Compare failures and injection tests. Relevant concept: Promptfoo supports declarative evaluation configurations, provider/prompt matrices and assertions. Some checks are deterministic; judge-based assertions use a configured model. Security testing needs permission, scoped targets and non-sensitive fixtures.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G10-L05-VI01",
+    "answer_guidance": "Expected core: RAG version A → Trace metrics → Compare recall, grounding, p95, cost. RAG version B → Trace metrics. Compare recall, grounding, p95, cost → Quality gate → Promote or block. Explain why the failure matters using Trace spans connect model calls, retrieval and tools; metrics include latency percentiles, token usage, cost, success and safety violations. Release gates compare quality and operational budgets against a baseline. Redact sensitive input/output and restrict trace retention. Use the lesson exercise to devise a boundary check: Define an evaluation dashboard and a CI gate for four metrics with rollback criteria.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G10-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: RAG version A → Trace metrics → Compare recall, grounding, p95, cost. RAG version B → Trace metrics. Compare recall, grounding, p95, cost → Quality gate → Promote or block. Relevant concept: Trace spans connect model calls, retrieval and tools; metrics include latency percentiles, token usage, cost, success and safety violations. Release gates compare quality and operational budgets against a baseline. Redact sensitive input/output and restrict trace retention.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G11-L01-VI01",
+    "answer_guidance": "Expected core: Input x → Frozen W → Sum outputs → Prediction → Loss. Input x → Trainable A (r × d) → Trainable B (d′ × r) → Sum outputs. Loss → Update A and B only. Explain why the failure matters using SFT trains on curated instruction-response examples. LoRA freezes base weights and learns low-rank updates to selected matrices, reducing trainable parameters. PEFT libraries implement adaptation; evaluate on a disjoint holdout and document base-model license. Use the lesson exercise to devise a boundary check: Create a small licensed instruction dataset, split it, configure LoRA and plan a baseline comparison.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G11-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Input x → Frozen W → Sum outputs → Prediction → Loss. Input x → Trainable A (r × d) → Trainable B (d′ × r) → Sum outputs. Loss → Update A and B only. Relevant concept: SFT trains on curated instruction-response examples. LoRA freezes base weights and learns low-rank updates to selected matrices, reducing trainable parameters. PEFT libraries implement adaptation; evaluate on a disjoint holdout and document base-model license.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G11-L01-VS-LORA-RANK",
+    "answer_guidance": "Frozen base: 16,777,216 weights → Trainable A and B: 64×4096 + 4096×64 → Trainable count: 524,288 (3.125% of base count)",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "G11-L02-VI01",
+    "answer_guidance": "Expected core: Base model weights → FP16: 2 bytes / weight → Memory budget. Base model weights → 4-bit: ~0.5 bytes / weight → Memory budget. LoRA adapters + scales + KV cache → Memory budget → Serving constraints. Explain why the failure matters using QLoRA combines quantized frozen base weights with trainable adapters. Quantization reduces memory but may affect accuracy and requires compatible kernels. Serving optimizations include KV caching, batching, speculative decoding and runtime choices such as vLLM or llama.cpp. Use the lesson exercise to devise a boundary check: Estimate weight and KV-cache memory and benchmark a compatible serving configuration if hardware is available.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G11-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Base model weights → FP16: 2 bytes / weight → Memory budget. Base model weights → 4-bit: ~0.5 bytes / weight → Memory budget. LoRA adapters + scales + KV cache → Memory budget → Serving constraints. Relevant concept: QLoRA combines quantized frozen base weights with trainable adapters. Quantization reduces memory but may affect accuracy and requires compatible kernels. Serving optimizations include KV caching, batching, speculative decoding and runtime choices such as vLLM or llama.cpp.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "G11-L03-VI01",
+    "answer_guidance": "Expected core: Document image → OCR text → Text retrieval → Context fusion. Document image → Vision encoder → Visual features → Context fusion. Question → Context fusion → Multimodal answer. Explain why the failure matters using Multimodal models process inputs such as images and text using modality encoders or joint representations. Image generation uses methods including diffusion. Prompting changes input behavior; RAG supplies evidence; tools perform actions; fine-tuning adapts learned behavior. Evaluate each modality and rights/privacy constraints. Use the lesson exercise to devise a boundary check: Design a benchmark and choose an architecture for document QA versus image generation.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "G11-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Document image → OCR text → Text retrieval → Context fusion. Document image → Vision encoder → Visual features → Context fusion. Question → Context fusion → Multimodal answer. Relevant concept: Multimodal models process inputs such as images and text using modality encoders or joint representations. Image generation uses methods including diffusion. Prompting changes input behavior; RAG supplies evidence; tools perform actions; fine-tuning adapts learned behavior. Evaluate each modality and rights/privacy constraints.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M01-L01-VI01",
+    "answer_guidance": "Expected core: Observation: past customer activity → Cutoff time → Future churn label → Compare classifier to majority baseline. Past-only features → Cutoff time. Explain why the failure matters using Supervised models learn from targets; unsupervised methods discover structure; reinforcement learning learns decisions from rewards. A simple baseline establishes whether complexity is justified. Define the prediction time, unit and consequence of errors. Use the lesson exercise to devise a boundary check: Write a problem statement for demand forecasting with an explicit baseline and business metric.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Observation: past customer activity → Cutoff time → Future churn label → Compare classifier to majority baseline. Past-only features → Cutoff time. Relevant concept: Supervised models learn from targets; unsupervised methods discover structure; reinforcement learning learns decisions from rewards. A simple baseline establishes whether complexity is justified. Define the prediction time, unit and consequence of errors.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M01-L02-VI01",
+    "answer_guidance": "Expected core: Patient IDs → Train patients → Fit model. Patient IDs → Validation patients → Tune. Patient IDs → Test patients → Final evaluation. Fit model → Tune → Final evaluation. Explain why the failure matters using Training fits parameters, validation selects configurations, and test estimates final generalization. Preprocessing must be fit within training folds. Time, entity and group boundaries often matter more than random splitting. Use the lesson exercise to devise a boundary check: Design splits for transactions from repeat users and for chronological demand data.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Patient IDs → Train patients → Fit model. Patient IDs → Validation patients → Tune. Patient IDs → Test patients → Final evaluation. Fit model → Tune → Final evaluation. Relevant concept: Training fits parameters, validation selects configurations, and test estimates final generalization. Preprocessing must be fit within training folds. Time, entity and group boundaries often matter more than random splitting.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M01-L03-VI01",
+    "answer_guidance": "Expected core: Raw features → Numeric: median impute → Scale. Raw features → Categorical: one-hot encode → Combine. Scale → Combine → Estimator. Training fold → Fit preprocessing only on train. Explain why the failure matters using Imputation handles missingness; one-hot encoding maps categories to indicators; scaling changes numerical magnitude. ColumnTransformer applies different transforms by column and Pipeline keeps transformations together with the estimator. Use the lesson exercise to devise a boundary check: Build a pipeline and predict a row with a missing number and unseen category.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Raw features → Numeric: median impute → Scale. Raw features → Categorical: one-hot encode → Combine. Scale → Combine → Estimator. Training fold → Fit preprocessing only on train. Relevant concept: Imputation handles missingness; one-hot encoding maps categories to indicators; scaling changes numerical magnitude. ColumnTransformer applies different transforms by column and Pipeline keeps transformations together with the estimator.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M02-L01-VI01",
+    "answer_guidance": "Expected core: Regression: fit and residuals (illustrative example).. Explain why the failure matters using Ordinary least squares minimizes squared residuals. Polynomial features add nonlinear basis functions while coefficients remain linear. Residual diagnostics reveal systematic errors; extrapolation can be unreliable. Use the lesson exercise to devise a boundary check: Fit degrees 1, 3 and 10 and compare validation RMSE.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Regression: fit and residuals (illustrative example).. Relevant concept: Ordinary least squares minimizes squared residuals. Polynomial features add nonlinear basis functions while coefficients remain linear. Residual diagnostics reveal systematic errors; extrapolation can be unreliable.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M02-L02-VI01",
+    "answer_guidance": "Expected core: Lower threshold flags more examples (illustrative example).. Explain why the failure matters using Logistic regression maps a linear score to a probability using the sigmoid for binary outcomes. Training often minimizes log loss; deployment chooses a decision threshold based on error costs. Use the lesson exercise to devise a boundary check: Plot precision and recall for several thresholds and pick one for a review capacity.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Lower threshold flags more examples (illustrative example).. Relevant concept: Logistic regression maps a linear score to a probability using the sigmoid for binary outcomes. Training often minimizes log loss; deployment chooses a decision threshold based on error costs.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M02-L02-VS-CLASSIFICATION-THRESHOLD",
+    "answer_guidance": "Score 0.2; actual 0; prediction 0: TP 0, FP 0, TN 1, FN 0 → Score 0.4; actual 1; prediction 0: TP 0, FP 0, TN 1, FN 1 → Score 0.6; actual 0; prediction 0: TP 0, FP 0, TN 2, FN 1 → Score 0.8; actual 1; prediction 0: TP 0, FP 0, TN 2, FN 2 → Score 0.9; actual 1; prediction 1: TP 1, FP 0, TN 2, FN 2 → Metrics: Precision 1.000; recall 0.333",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "M02-L03-VI01",
+    "answer_guidance": "Expected core: Standardized point → kNN: neighbor votes → Predicted label. Standardized point → Naive Bayes: class likelihoods → Predicted label. Standardized point → SVM: separating margin → Predicted label. Explain why the failure matters using kNN predicts using nearby samples; naive Bayes factorizes features conditionally on class; SVM optimizes a margin and may use kernels. Their inductive biases and scaling behavior differ. Use the lesson exercise to devise a boundary check: Cross-validate three models using identical folds and report score and fit time.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M02-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Standardized point → kNN: neighbor votes → Predicted label. Standardized point → Naive Bayes: class likelihoods → Predicted label. Standardized point → SVM: separating margin → Predicted label. Relevant concept: kNN predicts using nearby samples; naive Bayes factorizes features conditionally on class; SVM optimizes a margin and may use kernels. Their inductive biases and scaling behavior differ.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M02-L04-VI01",
+    "answer_guidance": "Expected core: Training rows → Decision tree: split on feature → Leaf prediction. Training rows → Bootstrap samples → Tree 1. Bootstrap samples → Tree 2. Bootstrap samples → Tree 3. Tree 1 → Vote / average. Tree 2 → Vote / average. Tree 3 → Vote / average. Explain why the failure matters using A tree greedily partitions feature space using impurity or loss reduction. A random forest aggregates trees trained on resampled data and random feature subsets, reducing variance compared with many individual trees. Use the lesson exercise to devise a boundary check: Compare train and validation scores across tree depths and forest sizes.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M02-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Training rows → Decision tree: split on feature → Leaf prediction. Training rows → Bootstrap samples → Tree 1. Bootstrap samples → Tree 2. Bootstrap samples → Tree 3. Tree 1 → Vote / average. Tree 2 → Vote / average. Tree 3 → Vote / average. Relevant concept: A tree greedily partitions feature space using impurity or loss reduction. A random forest aggregates trees trained on resampled data and random feature subsets, reducing variance compared with many individual trees.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M02-L05-VI01",
+    "answer_guidance": "Expected core: Initial prediction F₀ → Compute loss gradient → Fit next tree to negative gradient → Add weighted tree to ensemble → Repeat with validation stopping. Explain why the failure matters using Boosting builds an additive model by fitting successive learners to loss gradients or related targets. Learning rate, tree complexity and iterations trade bias, variance and computation. Libraries differ in categorical handling and histogram strategies. Use the lesson exercise to devise a boundary check: Compare sklearn histogram boosting and one external booster on the same split.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M02-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: Initial prediction F₀ → Compute loss gradient → Fit next tree to negative gradient → Add weighted tree to ensemble → Repeat with validation stopping. Relevant concept: Boosting builds an additive model by fitting successive learners to loss gradients or related targets. Learning rate, tree complexity and iterations trade bias, variance and computation. Libraries differ in categorical handling and histogram strategies.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M02-L06-VI01",
+    "answer_guidance": "Expected core: Regularization trades variance for bias (illustrative example).. Explain why the failure matters using L1 penalties can produce sparse coefficients; L2 shrinks coefficients. Feature selection reduces dimensionality but must be part of training folds. Bias is systematic approximation error; variance reflects sensitivity to the sample. Use the lesson exercise to devise a boundary check: Plot learning curves and validation error for several penalty strengths.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M02-L06-VQ01",
+    "answer_guidance": "Use the actual diagram: Regularization trades variance for bias (illustrative example).. Relevant concept: L1 penalties can produce sparse coefficients; L2 shrinks coefficients. Feature selection reduces dimensionality but must be part of training folds. Bias is systematic approximation error; variance reflects sensitivity to the sample.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M03-L01-VI01",
+    "answer_guidance": "Expected core: Confusion matrix: rare positives: Actual / predicted,Positive,Negative;Positive,6 TP,4 FN;Negative,4 FP,86 TN. Recall = 6/10 = 60%; accuracy = 92/100 = 92%.. Explain why the failure matters using Precision measures positive prediction correctness; recall measures positive coverage. ROC-AUC evaluates ranking across thresholds, while PR curves highlight rare-positive trade-offs. MAE and RMSE measure regression errors; nDCG rewards relevant ranked results near the top. Use the lesson exercise to devise a boundary check: Calculate confusion metrics and choose a metric for fraud review, demand forecast and search ranking.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M03-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Confusion matrix: rare positives: Actual / predicted,Positive,Negative;Positive,6 TP,4 FN;Negative,4 FP,86 TN. Recall = 6/10 = 60%; accuracy = 92/100 = 92%.. Relevant concept: Precision measures positive prediction correctness; recall measures positive coverage. ROC-AUC evaluates ranking across thresholds, while PR curves highlight rare-positive trade-offs. MAE and RMSE measure regression errors; nDCG rewards relevant ranked results near the top.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M03-L02-VI01",
+    "answer_guidance": "Expected core: Grouped development data → Fold 1: hold out group A → CV score. Grouped development data → Fold 2: hold out group B → CV score. Grouped development data → Fold 3: hold out group C → CV score. CV score → Choose hyperparameters → Refit on development data → Untouched test set. Explain why the failure matters using Cross-validation rotates validation folds; grouped or time-aware variants respect dependencies. Grid/random search explores parameter configurations; nested CV separates tuning from performance estimation. Bayesian optimization chooses promising candidates adaptively. Use the lesson exercise to devise a boundary check: Run randomized search and report mean, standard deviation and final holdout performance once.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M03-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Grouped development data → Fold 1: hold out group A → CV score. Grouped development data → Fold 2: hold out group B → CV score. Grouped development data → Fold 3: hold out group C → CV score. CV score → Choose hyperparameters → Refit on development data → Untouched test set. Relevant concept: Cross-validation rotates validation folds; grouped or time-aware variants respect dependencies. Grid/random search explores parameter configurations; nested CV separates tuning from performance estimation. Bayesian optimization chooses promising candidates adaptively.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M03-L03-VI01",
+    "answer_guidance": "Expected core: Calibration: predicted vs observed frequency (illustrative example).. Explain why the failure matters using Class weights alter training loss; resampling changes the training distribution. Calibration compares predicted probability with observed frequency and can use held-out sigmoid or isotonic fitting. Prediction intervals or conformal methods quantify uncertainty under stated assumptions. Use the lesson exercise to devise a boundary check: Compare precision-recall, Brier score and calibration curves on a natural-prevalence holdout.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M03-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Calibration: predicted vs observed frequency (illustrative example).. Relevant concept: Class weights alter training loss; resampling changes the training distribution. Calibration compares predicted probability with observed frequency and can use held-out sigmoid or isotonic fitting. Prediction intervals or conformal methods quantify uncertainty under stated assumptions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M03-L04-VI01",
+    "answer_guidance": "Expected core: Predictions + consented group labels → Group A: recall + FPR → Compare gaps. Predictions + consented group labels → Group B: recall + FPR → Compare gaps. Compare gaps → Inspect proxy features and errors → Document trade-offs. Explain why the failure matters using Permutation importance measures score changes when a feature is shuffled; SHAP attributes model output relative to a baseline. Explanations are not causal evidence. Fairness metrics can conflict, so choose context-appropriate definitions and examine subgroups. Use the lesson exercise to devise a boundary check: Produce an error slice report with subgroup sizes, metrics and limitations.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M03-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Predictions + consented group labels → Group A: recall + FPR → Compare gaps. Predictions + consented group labels → Group B: recall + FPR → Compare gaps. Compare gaps → Inspect proxy features and errors → Document trade-offs. Relevant concept: Permutation importance measures score changes when a feature is shuffled; SHAP attributes model output relative to a baseline. Explanations are not causal evidence. Fairness metrics can conflict, so choose context-appropriate definitions and examine subgroups.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M04-L01-VI01",
+    "answer_guidance": "Expected core: K-means versus density-based clustering (illustrative example).. Explain why the failure matters using k-means minimizes squared distance to centroids; hierarchical clustering builds nested groups; DBSCAN uses density connectivity and can mark noise. Scale and geometry strongly affect results. Use the lesson exercise to devise a boundary check: Compare silhouette scores and visual structure across algorithms.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M04-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: K-means versus density-based clustering (illustrative example).. Relevant concept: k-means minimizes squared distance to centroids; hierarchical clustering builds nested groups; DBSCAN uses density connectivity and can mark noise. Scale and geometry strongly affect results.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M04-L02-VI01",
+    "answer_guidance": "Expected core: High-dimensional digit vectors → Scale / preprocessing → Project to 2D (PCA / t-SNE / UMAP) → Visualize neighbors → Compare seeds and distortion. Explain why the failure matters using PCA is a linear projection; t-SNE and UMAP construct nonlinear embeddings emphasizing aspects of neighborhood structure. Low-dimensional plots may distort global distances, density and cluster separation. Use the lesson exercise to devise a boundary check: Compare PCA explained variance and multiple nonlinear embeddings.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M04-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: High-dimensional digit vectors → Scale / preprocessing → Project to 2D (PCA / t-SNE / UMAP) → Visualize neighbors → Compare seeds and distortion. Relevant concept: PCA is a linear projection; t-SNE and UMAP construct nonlinear embeddings emphasizing aspects of neighborhood structure. Low-dimensional plots may distort global distances, density and cluster separation.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M04-L03-VI01",
+    "answer_guidance": "Expected core: Normal sensor range and anomalous spike (illustrative example).. Explain why the failure matters using Isolation Forest isolates observations via random splits; one-class methods estimate a normal region. Anomaly scores require thresholds and operational review; anomalies may be benign or reflect data quality. Use the lesson exercise to devise a boundary check: Evaluate precision at a fixed daily alert budget using labeled anomalies.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M04-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Normal sensor range and anomalous spike (illustrative example).. Relevant concept: Isolation Forest isolates observations via random splits; one-class methods estimate a normal region. Anomaly scores require thresholds and operational review; anomalies may be benign or reflect data quality.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M05-L01-VI01",
+    "answer_guidance": "Expected core: Weeks 1–4: train → Week 5: forecast → Observe week 5 → Weeks 1–5: refit → Week 6: forecast. Future observations → Keep out of earlier training. Explain why the failure matters using Forecasting predicts future values with temporal dependence, seasonality and trends. Rolling-origin backtests preserve order; features must be available at forecast creation. Seasonal naive and exponential smoothing provide useful baselines. Use the lesson exercise to devise a boundary check: Build three expanding-window backtests and compare MAE to seasonal naive.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M05-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Weeks 1–4: train → Week 5: forecast → Observe week 5 → Weeks 1–5: refit → Week 6: forecast. Future observations → Keep out of earlier training. Relevant concept: Forecasting predicts future values with temporal dependence, seasonality and trends. Rolling-origin backtests preserve order; features must be available at forecast creation. Seasonal naive and exponential smoothing provide useful baselines.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M05-L02-VI01",
+    "answer_guidance": "Expected core: User interaction history → Candidate retrieval → Rank by relevance → Top K recommendations → Recall@K on held-out events. Item features → Candidate retrieval. Explain why the failure matters using Collaborative filtering learns from user-item interactions; content-based methods use item features. Two-stage systems retrieve candidates then rank them. Offline evaluation must avoid future interactions and account for exposure bias. Use the lesson exercise to devise a boundary check: Compare popularity baseline with nearest-neighbor recommendations.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M05-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: User interaction history → Candidate retrieval → Rank by relevance → Top K recommendations → Recall@K on held-out events. Item features → Candidate retrieval. Relevant concept: Collaborative filtering learns from user-item interactions; content-based methods use item features. Two-stage systems retrieve candidates then rank them. Offline evaluation must avoid future interactions and account for exposure bias.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "M05-L03-VI01",
+    "answer_guidance": "Expected core: Eligible users → Random assignment → Control interface → Measure outcome A. Random assignment → Treatment interface → Measure outcome B. Measure outcome A → Estimate difference + interval. Measure outcome B → Estimate difference + interval. Explain why the failure matters using Random assignment supports estimating treatment effects under assumptions; observational causal inference requires identification assumptions such as exchangeability and positivity. Confounders affect treatment and outcome. A/B tests need prespecified metrics and stopping rules. Use the lesson exercise to devise a boundary check: Specify unit of randomization, primary outcome, guardrail metrics and analysis plan.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "M05-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Eligible users → Random assignment → Control interface → Measure outcome A. Random assignment → Treatment interface → Measure outcome B. Measure outcome A → Estimate difference + interval. Measure outcome B → Estimate difference + interval. Relevant concept: Random assignment supports estimating treatment effects under assumptions; observational causal inference requires identification assumptions such as exchangeability and positivity. Confounders affect treatment and outcome. A/B tests need prespecified metrics and stopping rules.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "P01-L01-VI01",
+    "answer_guidance": "Expected core: Trained preprocessing + model → Versioned artifact → FastAPI inference → Docker image → Run container → Health and prediction checks. Explain why the failure matters using A deployable model includes preprocessing, weights, schema, dependency metadata and version identifiers. Docker images isolate user-space runtime; non-root users, minimal base images and health probes reduce operational risk. Use the lesson exercise to devise a boundary check: Build a container and run a health check and prediction contract test.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "P01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Trained preprocessing + model → Versioned artifact → FastAPI inference → Docker image → Run container → Health and prediction checks. Relevant concept: A deployable model includes preprocessing, weights, schema, dependency metadata and version identifiers. Docker images isolate user-space runtime; non-root users, minimal base images and health probes reduce operational risk.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "P01-L02-VI01",
+    "answer_guidance": "Expected core: Experiment config + data version → Run A: metrics + artifacts → MLflow tracking. Experiment config + data version → Run B: metrics + artifacts → MLflow tracking → Compare and register candidate. Explain why the failure matters using MLflow tracks experiment runs and model metadata; DVC or object-store versioning can track data artifacts. A registry can record model versions and promotion decisions. Reproducibility requires immutable references and environment metadata. Use the lesson exercise to devise a boundary check: Track a baseline and candidate; record why one is promoted.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "P01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Experiment config + data version → Run A: metrics + artifacts → MLflow tracking. Experiment config + data version → Run B: metrics + artifacts → MLflow tracking → Compare and register candidate. Relevant concept: MLflow tracks experiment runs and model metadata; DVC or object-store versioning can track data artifacts. A registry can record model versions and promotion decisions. Reproducibility requires immutable references and environment metadata.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "P01-L03-VI01",
+    "answer_guidance": "Expected core: Commit or data change → Lint + unit tests → Train / evaluate → Security scans → Approval gate → Deploy versioned artifact. Explain why the failure matters using CI validates source, data contracts, tests and model metrics; CD promotes approved artifacts. Dependency, secret and container scanning reduce supply-chain risk; continuous training requires data and quality gates. Use staged deployment and rollback. Use the lesson exercise to devise a boundary check: Design CI for a model service and simulate a failed quality threshold.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "P01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Commit or data change → Lint + unit tests → Train / evaluate → Security scans → Approval gate → Deploy versioned artifact. Relevant concept: CI validates source, data contracts, tests and model metrics; CD promotes approved artifacts. Dependency, secret and container scanning reduce supply-chain risk; continuous training requires data and quality gates. Use staged deployment and rollback.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "P02-L01-VI01",
+    "answer_guidance": "Expected core: Reference feature distribution → Drift metric → Alert and investigate. Live feature distribution → Drift metric. Live labels → Performance metric → Alert and investigate → Retrain candidate + validate. Explain why the failure matters using Data drift changes input distribution; concept drift changes the relationship between inputs and targets; label delays limit immediate accuracy monitoring. Track latency, errors, resource use and data quality; retrain only after validated diagnosis. Use the lesson exercise to devise a boundary check: Create drift and service alerts, escalation thresholds and a rollback plan.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "P02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Reference feature distribution → Drift metric → Alert and investigate. Live feature distribution → Drift metric. Live labels → Performance metric → Alert and investigate → Retrain candidate + validate. Relevant concept: Data drift changes input distribution; concept drift changes the relationship between inputs and targets; label delays limit immediate accuracy monitoring. Track latency, errors, resource use and data quality; retrain only after validated diagnosis.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "P02-L02-VI01",
+    "answer_guidance": "Expected core: Support assistant → Model card: intended use + limits. Support assistant → Risk register: privacy + fairness. Support assistant → Access control + audit. Risk register: privacy + fairness → Mitigation and owner → Review gate. Explain why the failure matters using Governance covers data rights, consent, access, model cards, risk assessment, evaluation and incident response. Threat models include training-data poisoning, extraction, adversarial inputs and unauthorized agent actions. Requirements depend on jurisdiction and application. Use the lesson exercise to devise a boundary check: Draft data inventory, model limitations, approval checkpoints and incident procedure.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "P02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Support assistant → Model card: intended use + limits. Support assistant → Risk register: privacy + fairness. Support assistant → Access control + audit. Risk register: privacy + fairness → Mitigation and owner → Review gate. Relevant concept: Governance covers data rights, consent, access, model cards, risk assessment, evaluation and incident response. Threat models include training-data poisoning, extraction, adversarial inputs and unauthorized agent actions. Requirements depend on jurisdiction and application.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "P02-L03-VI01",
+    "answer_guidance": "Expected core: Client → API + tenant auth → RAG retrieval → LLM gateway → Response. Documents → Async ingestion queue → Tenant-scoped index → RAG retrieval. API + tenant auth → Metrics and traces. Explain why the failure matters using Separate API, model serving, storage, queueing and observability. Batch processing favors throughput; online inference favors latency. AWS examples include S3, ECS/EKS, SageMaker and managed databases; equivalent services exist on other clouds. Use the lesson exercise to devise a boundary check: Diagram architecture, forecast cost drivers and define rollback and recovery objectives.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "P02-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Client → API + tenant auth → RAG retrieval → LLM gateway → Response. Documents → Async ingestion queue → Tenant-scoped index → RAG retrieval. API + tenant auth → Metrics and traces. Relevant concept: Separate API, model serving, storage, queueing and observability. Batch processing favors throughput; online inference favors latency. AWS examples include S3, ECS/EKS, SageMaker and managed databases; equivalent services exist on other clouds.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  }
+]

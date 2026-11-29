@@ -1,0 +1,502 @@
+[
+  {
+    "id": "OPSF01-L01-VI01",
+    "answer_guidance": "Expected core: Service process (UID app) → Open config. File owner: root, mode 600 → Permission check. Open config → Permission check → Denied for app UID. Denied for app UID → Fix owner/group or path access. Denied for app UID → Do not use chmod 777. Explain why the failure matters using Linux exposes process state through PID, parent PID, signals and open descriptors. Permissions apply to owner/group/other; directory execute grants traversal. Prefer graceful SIGTERM and inspect before stopping processes. Use the lesson exercise to devise a boundary check: Create a local temporary config, set owner-only permissions and verify them.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Service process (UID app) → Open config. File owner: root, mode 600 → Permission check. Open config → Permission check → Denied for app UID. Denied for app UID → Fix owner/group or path access. Denied for app UID → Do not use chmod 777. Relevant concept: Linux exposes process state through PID, parent PID, signals and open descriptors. Permissions apply to owner/group/other; directory execute grants traversal. Prefer graceful SIGTERM and inspect before stopping processes.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF01-L02-VI01",
+    "answer_guidance": "Expected core: build command exits 1 → Pipe to tee exits 0 → Without pipefail: status 0. Pipe to tee exits 0 → With pipefail: status 1 → CI fails correctly. Explain why the failure matters using Shell exit codes are part of a command contract. Quote expansions, validate inputs, use a deliberate working directory and handle temporary files with traps. pipefail prevents upstream failures being masked in Bash. Use the lesson exercise to devise a boundary check: Write a script that rejects missing input and emits a deterministic artifact.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: build command exits 1 → Pipe to tee exits 0 → Without pipefail: status 0. Pipe to tee exits 0 → With pipefail: status 1 → CI fails correctly. Relevant concept: Shell exit codes are part of a command contract. Quote expansions, validate inputs, use a deliberate working directory and handle temporary files with traps. pipefail prevents upstream failures being masked in Bash.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF01-L03-VI01",
+    "answer_guidance": "Expected core: DNS resolution → TCP connect → TLS handshake → HTTP request → Reverse proxy → Upstream application. DNS resolution → DNS error. TCP connect → Timeout. Reverse proxy → 502 if upstream fails. Explain why the failure matters using DNS resolves names, TCP establishes transport, TLS authenticates endpoints and encrypts traffic, HTTP carries requests. Separate name lookup, connectivity, TLS and app status when debugging. Use the lesson exercise to devise a boundary check: Trace a local HTTP endpoint and distinguish connection error from HTTP error.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: DNS resolution → TCP connect → TLS handshake → HTTP request → Reverse proxy → Upstream application. DNS resolution → DNS error. TCP connect → Timeout. Reverse proxy → 502 if upstream fails. Relevant concept: DNS resolves names, TCP establishes transport, TLS authenticates endpoints and encrypts traffic, HTTP carries requests. Separate name lookup, connectivity, TLS and app status when debugging.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF02-L01-VI01",
+    "answer_guidance": "Expected core: main: A → Commit B (faulty) → Commit C: revert B → Shared history preserved. Commit B (faulty) → Avoid rewriting shared history. Explain why the failure matters using Commits are immutable snapshots with parent links; branches are movable refs. Merge preserves branch history; rebase rewrites commits. Revert creates a compensating commit; reset moves refs and can discard work. Use the lesson exercise to devise a boundary check: Create a disposable Git repository, commit a change, inspect diff and revert it.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: main: A → Commit B (faulty) → Commit C: revert B → Shared history preserved. Commit B (faulty) → Avoid rewriting shared history. Relevant concept: Commits are immutable snapshots with parent links; branches are movable refs. Merge preserves branch history; rebase rewrites commits. Revert creates a compensating commit; reset moves refs and can discard work.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF02-L02-VI01",
+    "answer_guidance": "Expected core: Feature branch → Pull request → Required CI checks. Pull request → Reviewer approval. Required CI checks → Merge gate. Reviewer approval → Merge gate → Protected main. Required CI checks → Failure: block merge. Explain why the failure matters using A PR proposes a merge; required checks, CODEOWNERS review, protected branches and restricted bypass enforce server-side policy. Hooks are feedback, not a trust boundary. Use the lesson exercise to devise a boundary check: Configure a disposable repository ruleset with tests and independent review.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Feature branch → Pull request → Required CI checks. Pull request → Reviewer approval. Required CI checks → Merge gate. Reviewer approval → Merge gate → Protected main. Required CI checks → Failure: block merge. Relevant concept: A PR proposes a merge; required checks, CODEOWNERS review, protected branches and restricted bypass enforce server-side policy. Hooks are feedback, not a trust boundary.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF03-L01-VI01",
+    "answer_guidance": "Expected core: Build artifact once → Staging tests → Canary rollout. Canary rollout → 95% baseline traffic. Canary rollout → 5% candidate traffic. 95% baseline traffic → Compare health. 5% candidate traffic → Compare health → Promote or roll back. Explain why the failure matters using CI integrates changes with repeatable builds and tests. Delivery keeps artifacts deployable; deployment releases automatically when gates pass. Build once, promote the same immutable artifact. Canary and blue-green reduce release risk but require health criteria. Use the lesson exercise to devise a boundary check: Design a pipeline with build, test, scan, publish, deploy and rollback.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF03-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Build artifact once → Staging tests → Canary rollout. Canary rollout → 95% baseline traffic. Canary rollout → 5% candidate traffic. 95% baseline traffic → Compare health. 5% candidate traffic → Compare health → Promote or roll back. Relevant concept: CI integrates changes with repeatable builds and tests. Delivery keeps artifacts deployable; deployment releases automatically when gates pass. Build once, promote the same immutable artifact. Canary and blue-green reduce release risk but require health criteria.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF03-L01-VS-PIPELINE-GATES",
+    "answer_guidance": "Unit tests: PASS → SAST/SCA/secrets: PASS → Build: PASS → Image scan/sign: PASS → Staging DAST: PASS → Production approval: FAIL — block promotion",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "OPSF03-L02-VI01",
+    "answer_guidance": "Expected core: PR event → Read-only runner → Tests, no prod secrets. Approved main commit → Protected environment → Short-lived deployment identity → Deploy immutable artifact. Explain why the failure matters using Events trigger workflows containing jobs and steps. Jobs can depend on others through needs; workflow permissions define token scope. Separate untrusted PR jobs from deployment and avoid interpolating untrusted text into shell scripts. Use the lesson exercise to devise a boundary check: Create a CI workflow and show that a failing test stops downstream jobs.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF03-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: PR event → Read-only runner → Tests, no prod secrets. Approved main commit → Protected environment → Short-lived deployment identity → Deploy immutable artifact. Relevant concept: Events trigger workflows containing jobs and steps. Jobs can depend on others through needs; workflow permissions define token scope. Separate untrusted PR jobs from deployment and avoid interpolating untrusted text into shell scripts.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF03-L03-VI01",
+    "answer_guidance": "Expected core: Jenkins controller → Queue pipeline → Isolated build agent → Test + archive. Jenkins controller → Manage credentials and scheduling. Untrusted PR → Isolated build agent. Explain why the failure matters using Jenkins controller schedules agents; declarative stages specify ordered work. Isolate build agents, constrain credentials and install only reviewed pinned plugins. Store Jenkinsfile alongside code. Use the lesson exercise to devise a boundary check: Create a Jenkinsfile with test and archive stages on a disposable agent.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF03-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Jenkins controller → Queue pipeline → Isolated build agent → Test + archive. Jenkins controller → Manage credentials and scheduling. Untrusted PR → Isolated build agent. Relevant concept: Jenkins controller schedules agents; declarative stages specify ordered work. Isolate build agents, constrain credentials and install only reviewed pinned plugins. Store Jenkinsfile alongside code.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF03-L04-VI01",
+    "answer_guidance": "Expected core: Lockfile + source → Reproducible build → Versioned artifact. Untrusted PR → Untrusted cache. Protected release job → Trusted cache namespace → Reproducible build. Untrusted cache → Never restore in privileged job. Explain why the failure matters using An artifact is an immutable build output; a cache is an optimization and must not determine correctness. Lock dependencies and verify hashes for reproducibility. Separate caches across trust boundaries. Use the lesson exercise to devise a boundary check: Hash a build artifact and detect a changed copy.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF03-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Lockfile + source → Reproducible build → Versioned artifact. Untrusted PR → Untrusted cache. Protected release job → Trusted cache namespace → Reproducible build. Untrusted cache → Never restore in privileged job. Relevant concept: An artifact is an immutable build output; a cache is an optimization and must not determine correctness. Lock dependencies and verify hashes for reproducibility. Separate caches across trust boundaries.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF04-L01-VI01",
+    "answer_guidance": "Expected core: Dockerfile + source → Build stages → Minimal runtime image → Container instance. Runtime image → Image registry. Container instance → Read-only layers + writable layer. Explain why the failure matters using Images are layered filesystems and configuration; containers are running processes isolated by OS mechanisms. Multi-stage builds separate tooling from runtime; use nonroot users and small trusted base images. Use the lesson exercise to devise a boundary check: Build the supplied local service image and run it on loopback.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF04-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Dockerfile + source → Build stages → Minimal runtime image → Container instance. Runtime image → Image registry. Container instance → Read-only layers + writable layer. Relevant concept: Images are layered filesystems and configuration; containers are running processes isolated by OS mechanisms. Multi-stage builds separate tooling from runtime; use nonroot users and small trusted base images.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF04-L02-VI01",
+    "answer_guidance": "Expected core: Compose network → App container. Compose network → DB container. App container → db:5432 (service DNS) → DB container. DB container → Named volume. App container → localhost = app itself. Explain why the failure matters using Container network namespaces isolate interfaces; service discovery resolves names on shared networks. Volumes survive container replacement while writable layers do not. Compose models local multi-service dependencies. Use the lesson exercise to devise a boundary check: Run the learning API with Compose and inspect its logs and service health.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF04-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Compose network → App container. Compose network → DB container. App container → db:5432 (service DNS) → DB container. DB container → Named volume. App container → localhost = app itself. Relevant concept: Container network namespaces isolate interfaces; service discovery resolves names on shared networks. Volumes survive container replacement while writable layers do not. Compose models local multi-service dependencies.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF05-L01-VI01",
+    "answer_guidance": "Expected core: Internet → Public ALB (public subnets) → Private workload A. Public ALB (public subnets) → Private workload B. Private workload A → IAM role: scoped AWS access. Private workload B → IAM role: scoped AWS access. Security groups → Allow ALB-to-app only. Explain why the failure matters using A VPC spans subnets; route tables determine paths and security groups are stateful controls. IAM policies authorize actions; prefer workload roles and short-lived credentials. Public IP plus an internet route does not automatically imply permitted ingress. Use the lesson exercise to devise a boundary check: Design a two-AZ VPC with public load balancer, private app subnets and least-privilege role.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF05-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Internet → Public ALB (public subnets) → Private workload A. Public ALB (public subnets) → Private workload B. Private workload A → IAM role: scoped AWS access. Private workload B → IAM role: scoped AWS access. Security groups → Allow ALB-to-app only. Relevant concept: A VPC spans subnets; route tables determine paths and security groups are stateful controls. IAM policies authorize actions; prefer workload roles and short-lived credentials. Public IP plus an internet route does not automatically imply permitted ingress.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF05-L02-VI01",
+    "answer_guidance": "Expected core: HCL configuration → terraform init → terraform plan (diff) → Review plan → terraform apply → State updated. State updated → Next plan detects drift. Explain why the failure matters using Providers implement resource APIs; desired resource graph is derived from HCL references. init downloads providers, plan previews changes, apply executes. Validate and review plan before apply. OpenTofu is an alternative, with version compatibility checked separately. Use the lesson exercise to devise a boundary check: Initialize the local Terraform exercise and inspect a plan; optionally apply then destroy locally.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF05-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: HCL configuration → terraform init → terraform plan (diff) → Review plan → terraform apply → State updated. State updated → Next plan detects drift. Relevant concept: Providers implement resource APIs; desired resource graph is derived from HCL references. init downloads providers, plan previews changes, apply executes. Validate and review plan before apply. OpenTofu is an alternative, with version compatibility checked separately.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF05-L03-VI01",
+    "answer_guidance": "Expected core: Root module → Child module: network. Root module → Child module: app. Dev workspace / backend → Dev state. Prod workspace / backend → Prod state. Resource address change → moved block → Preserve resource identity. Explain why the failure matters using State maps resource addresses to remote IDs; protect and version remote state with locking where supported. Modules expose inputs and outputs. Separate state per environment and promote reviewed versions. Use the lesson exercise to devise a boundary check: Design a module contract with explicit variables, outputs and state boundaries.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF05-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Root module → Child module: network. Root module → Child module: app. Dev workspace / backend → Dev state. Prod workspace / backend → Prod state. Resource address change → moved block → Preserve resource identity. Relevant concept: State maps resource addresses to remote IDs; protect and version remote state with locking where supported. Modules expose inputs and outputs. Separate state per environment and promote reviewed versions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF05-L04-VI01",
+    "answer_guidance": "Expected core: Inventory + playbook → Ansible module → Target file: content and mode → Run again → Already desired: no change. Run again → Ansible module. Explain why the failure matters using Inventory identifies hosts; playbooks declare tasks using modules. Idempotent tasks converge to desired state with no extra changes on repeated runs. Use check mode as preview where supported. Use the lesson exercise to devise a boundary check: Create a config in a disposable local directory and run playbook twice.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF05-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Inventory + playbook → Ansible module → Target file: content and mode → Run again → Already desired: no change. Run again → Ansible module. Relevant concept: Inventory identifies hosts; playbooks declare tasks using modules. Idempotent tasks converge to desired state with no extra changes on repeated runs. Use check mode as preview where supported.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF06-L01-VI01",
+    "answer_guidance": "Expected core: API server → Desired Deployment → ReplicaSet → Pod A. ReplicaSet → Pod B. Scheduler → Assign Pod to node → Kubelet runs container. Pod B → Deleted → ReplicaSet creates replacement. Explain why the failure matters using API server validates resources, controllers reconcile desired state, scheduler selects nodes and kubelet manages pods. Deployments own ReplicaSets and replaceable Pods. StatefulSets provide stable identities, Jobs run finite work. Use the lesson exercise to devise a boundary check: Create a disposable kind cluster and deploy the example workload.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF06-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: API server → Desired Deployment → ReplicaSet → Pod A. ReplicaSet → Pod B. Scheduler → Assign Pod to node → Kubelet runs container. Pod B → Deleted → ReplicaSet creates replacement. Relevant concept: API server validates resources, controllers reconcile desired state, scheduler selects nodes and kubelet manages pods. Deployments own ReplicaSets and replaceable Pods. StatefulSets provide stable identities, Jobs run finite work.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF06-L01-VS-DEPLOYMENT-RECONCILIATION",
+    "answer_guidance": "Observed: 2 ready replicas → Create one Pod: Ready replicas=3; desired=8 → Create one Pod: Ready replicas=4; desired=8 → Create one Pod: Ready replicas=5; desired=8 → Create one Pod: Ready replicas=6; desired=8 → Create one Pod: Ready replicas=7; desired=8 → Create one Pod: Ready replicas=8; desired=8 → Converged: Desired and observed 8",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "OPSF06-L02-VI01",
+    "answer_guidance": "Expected core: Client → Ingress → Service (selector app=web) → Ready endpoint Pod A. Service (selector app=web) → Ready endpoint Pod B. DNS name → Service (selector app=web). Selector mismatch → No endpoints. Explain why the failure matters using ClusterIP exposes stable service discovery; selectors map Services to EndpointSlices. Ingress or Gateway API requires an implementation to route external traffic. Network policy requires a supporting CNI. Use the lesson exercise to devise a boundary check: Diagnose a mismatched service selector using labels and EndpointSlices.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF06-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Client → Ingress → Service (selector app=web) → Ready endpoint Pod A. Service (selector app=web) → Ready endpoint Pod B. DNS name → Service (selector app=web). Selector mismatch → No endpoints. Relevant concept: ClusterIP exposes stable service discovery; selectors map Services to EndpointSlices. Ingress or Gateway API requires an implementation to route external traffic. Network policy requires a supporting CNI.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF06-L03-VI01",
+    "answer_guidance": "Expected core: Pod spec → ConfigMap: nonsecret config. Pod spec → Secret: restricted access. Pod spec → PVC → Persistent volume. Pod spec → Resource requests → Scheduler capacity check. Pod spec → Memory limit → OOM kill if exceeded. Explain why the failure matters using ConfigMaps hold nonsecret settings; Secrets require encryption at rest, RBAC and careful delivery, as base64 is not encryption. Requests inform scheduling; limits constrain consumption. PersistentVolumeClaims request durable storage. Use the lesson exercise to devise a boundary check: Review a Pod manifest for resource requests, secret refs and storage choices.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF06-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Pod spec → ConfigMap: nonsecret config. Pod spec → Secret: restricted access. Pod spec → PVC → Persistent volume. Pod spec → Resource requests → Scheduler capacity check. Pod spec → Memory limit → OOM kill if exceeded. Relevant concept: ConfigMaps hold nonsecret settings; Secrets require encryption at rest, RBAC and careful delivery, as base64 is not encryption. Requests inform scheduling; limits constrain consumption. PersistentVolumeClaims request durable storage.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF06-L04-VI01",
+    "answer_guidance": "Expected core: Application → Readiness probe → Ready: receive traffic. Application → Liveness probe → Unhealthy: restart. Application → Startup probe → Gate other probes. Metrics → HPA → Desired replicas. Explain why the failure matters using Startup protects slow initialization; readiness controls eligibility for service traffic; liveness restarts unhealthy containers. HPA adjusts replicas based on metrics, assuming suitable requests/metrics. PDB limits voluntary disruptions. Use the lesson exercise to devise a boundary check: Add distinct health probes and inspect rolling update behavior.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF06-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Application → Readiness probe → Ready: receive traffic. Application → Liveness probe → Unhealthy: restart. Application → Startup probe → Gate other probes. Metrics → HPA → Desired replicas. Relevant concept: Startup protects slow initialization; readiness controls eligibility for service traffic; liveness restarts unhealthy containers. HPA adjusts replicas based on metrics, assuming suitable requests/metrics. PDB limits voluntary disruptions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF06-L04-VS-ROLLING-UPDATE",
+    "answer_guidance": "Start: Old 8; new 0; ready 8 → Candidate becomes ready: Old 8; new 1; ready 9 → Remove one old Pod: Old 7; new 1; ready 8 → Candidate becomes ready: Old 7; new 2; ready 9 → Remove one old Pod: Old 6; new 2; ready 8 → Candidate becomes ready: Old 6; new 3; ready 9 → Remove one old Pod: Old 5; new 3; ready 8 → Candidate becomes ready: Old 5; new 4; ready 9 → Remove one old Pod: Old 4; new 4; ready 8 → Candidate becomes ready: Old 4; new 5; ready 9 → Remove one old Pod: Old 3; new 5; ready 8 → Candidate becomes ready: Old 3; new 6; ready 9 → Remove one old Pod: Old 2; new 6; ready 8 → Candidate becomes ready: Old 2; new 7; ready 9 → Remove one old Pod: Old 1; new 7; ready 8 → Candidate becomes ready: Old 1; new 8; ready 9 → Remove one old Pod: Old 0; new 8; ready 8",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "OPSF06-L05-VI01",
+    "answer_guidance": "Expected core: Request → Authenticate identity → RBAC authorization. RBAC authorization → Allowed: API operation. RBAC authorization → 403: check RoleBinding. Pod traffic → NetworkPolicy → Allow matching connections only. Explain why the failure matters using Start with desired/current state, events, logs and endpoints. RBAC scopes API verbs/resources; default-deny network policy then explicit allowed flows reduces lateral movement when enforced by CNI. Use the lesson exercise to devise a boundary check: Diagnose a forbidden command and reason about allowed traffic in the lab namespace.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF06-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: Request → Authenticate identity → RBAC authorization. RBAC authorization → Allowed: API operation. RBAC authorization → 403: check RoleBinding. Pod traffic → NetworkPolicy → Allow matching connections only. Relevant concept: Start with desired/current state, events, logs and endpoints. RBAC scopes API verbs/resources; default-deny network policy then explicit allowed flows reduces lateral movement when enforced by CNI.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF07-L01-VI01",
+    "answer_guidance": "Expected core: Chart templates + default values → Environment overrides → helm template → Inspect selectors and manifests → helm upgrade --install → Release revision. Release revision → Rollback to previous revision. Explain why the failure matters using Chart.yaml describes metadata; values.yaml provides defaults; templates render manifests. Validate rendered output, not only templates. Helm releases track revisions; avoid secrets in values. Use the lesson exercise to devise a boundary check: Render and lint the starter Helm chart with a verified image digest.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF07-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Chart templates + default values → Environment overrides → helm template → Inspect selectors and manifests → helm upgrade --install → Release revision. Release revision → Rollback to previous revision. Relevant concept: Chart.yaml describes metadata; values.yaml provides defaults; templates render manifests. Validate rendered output, not only templates. Helm releases track revisions; avoid secrets in values.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF07-L02-VI01",
+    "answer_guidance": "Expected core: Git desired manifests → Argo CD compare → Cluster live state. Cluster live state → Drift detected → Reconcile to Git. Reconcile to Git → Cluster live state. Reviewed Git revert → Git desired manifests. Explain why the failure matters using Git defines desired state; Argo CD compares desired with live resources and synchronizes through Kubernetes API. Automated prune/self-heal have consequences; choose explicitly and use restricted projects. Use the lesson exercise to devise a boundary check: Draft an Argo Application with a restricted destination and manual sync.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF07-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Git desired manifests → Argo CD compare → Cluster live state. Cluster live state → Drift detected → Reconcile to Git. Reconcile to Git → Cluster live state. Reviewed Git revert → Git desired manifests. Relevant concept: Git defines desired state; Argo CD compares desired with live resources and synchronizes through Kubernetes API. Automated prune/self-heal have consequences; choose explicitly and use restricted projects.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF07-L02-VS-ARGOCD-DRIFT",
+    "answer_guidance": "Git desired: 8 replicas → Compare: OutOfSync → Sync approved state: Apply desired 8 → Observe: Live 8; Synced if healthy and matching",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "OPSF08-L01-VI01",
+    "answer_guidance": "Expected core: App /metrics → Prometheus scrape → Time series → rate(errors_total[5m]) / rate(requests_total[5m]) → Error fraction. Multiple replicas → Sum rates before division. Explain why the failure matters using Counters monotonically increase except resets; gauges represent current values; histograms bucket observations. Rates over counter windows support error ratios. Avoid high-cardinality labels such as request IDs. Use the lesson exercise to devise a boundary check: Compute request error ratio and design a latency histogram query.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF08-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: App /metrics → Prometheus scrape → Time series → rate(errors_total[5m]) / rate(requests_total[5m]) → Error fraction. Multiple replicas → Sum rates before division. Relevant concept: Counters monotonically increase except resets; gauges represent current values; histograms bucket observations. Rates over counter windows support error ratios. Avoid high-cardinality labels such as request IDs.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF08-L02-VI01",
+    "answer_guidance": "Expected core: Prometheus metrics → Grafana query + dashboard → Alert condition → For 5 minutes → Notify on-call. Alert condition → Transient spike: no sustained alert. Explain why the failure matters using Dashboards combine query panels with labels, time ranges and drilldowns. Alert rules evaluate signals for duration; route notifications with ownership and action links. Use the lesson exercise to devise a boundary check: Create a RED dashboard for rate, errors and duration with alert annotation.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF08-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Prometheus metrics → Grafana query + dashboard → Alert condition → For 5 minutes → Notify on-call. Alert condition → Transient spike: no sustained alert. Relevant concept: Dashboards combine query panels with labels, time ranges and drilldowns. Alert rules evaluate signals for duration; route notifications with ownership and action links.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF08-L03-VI01",
+    "answer_guidance": "Expected core: App JSON logs → Logstash / collector → Elasticsearch index → Kibana search. trace_id in log → Correlate service A and B errors. Explain why the failure matters using Elasticsearch indexes events, Logstash transforms/ships data and Kibana queries/visualizes it. Structured JSON logs should include timestamp, severity, service and trace ID; redact personal and secret data. Use the lesson exercise to devise a boundary check: Parse synthetic JSON logs and locate error requests by correlation ID.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF08-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: App JSON logs → Logstash / collector → Elasticsearch index → Kibana search. trace_id in log → Correlate service A and B errors. Relevant concept: Elasticsearch indexes events, Logstash transforms/ships data and Kibana queries/visualizes it. Structured JSON logs should include timestamp, severity, service and trace ID; redact personal and secret data.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF08-L04-VI01",
+    "answer_guidance": "Expected core: HTTP request span → Database child span. HTTP request span → Downstream HTTP span. Database child span → OTel Collector. Downstream HTTP span → OTel Collector. OTel Collector → Datadog / trace backend → Inspect latency by span. Explain why the failure matters using OpenTelemetry instrumentation emits vendor-neutral traces, metrics and logs via SDK/collector pipelines. Datadog provides a managed observability platform; exporters and agents route telemetry. Sampling and attributes control cost and privacy. Use the lesson exercise to devise a boundary check: Draw SDK → collector → backend and configure a local debug exporter.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF08-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: HTTP request span → Database child span. HTTP request span → Downstream HTTP span. Database child span → OTel Collector. Downstream HTTP span → OTel Collector. OTel Collector → Datadog / trace backend → Inspect latency by span. Relevant concept: OpenTelemetry instrumentation emits vendor-neutral traces, metrics and logs via SDK/collector pipelines. Datadog provides a managed observability platform; exporters and agents route telemetry. Sampling and attributes control cost and privacy.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF08-L05-VI01",
+    "answer_guidance": "Expected core: Monthly SLO and incident response: Total requests,100000;SLO,99.9%;Allowed failures,100;Observed failures,120;Budget,−20 requests. Pause risky releases; page on-call via PagerDuty and track remediation in Jira.. Explain why the failure matters using SLI measures service behavior, SLO targets it, error budget is allowed unreliability. PagerDuty routes on-call alerts; Jira tracks incident follow-up. Incident command coordinates mitigation, communication and blameless review. Use the lesson exercise to devise a boundary check: Run a tabletop exercise for an API error spike and calculate budget consumption.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSF08-L05-VQ01",
+    "answer_guidance": "Use the actual diagram: Monthly SLO and incident response: Total requests,100000;SLO,99.9%;Allowed failures,100;Observed failures,120;Budget,−20 requests. Pause risky releases; page on-call via PagerDuty and track remediation in Jira.. Relevant concept: SLI measures service behavior, SLO targets it, error budget is allowed unreliability. PagerDuty routes on-call alerts; Jira tracks incident follow-up. Incident command coordinates mitigation, communication and blameless review.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSF08-L05-VS-ERROR-BUDGET",
+    "answer_guidance": "Allowed failures: 10 → Observed failures: 100; success 99.00% → Burn rate: 10.00×; over allowance",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "OPSP01-L01-VI01",
+    "answer_guidance": "Expected core: Backup + restore test → Recovery readiness. Old app + compatible schema → Expand schema → Deploy new app → Contract schema later. Deploy new app → Rollback to old app before contract. Recovery readiness → Meet RTO / RPO. Explain why the failure matters using RPO bounds data loss; RTO bounds recovery time. Backups need restoration tests; rollback may not reverse database schema changes. Use backward-compatible expand/contract migrations. Use the lesson exercise to devise a boundary check: Write recovery steps for app and data failure, then tabletop a restore.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSP01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Backup + restore test → Recovery readiness. Old app + compatible schema → Expand schema → Deploy new app → Contract schema later. Deploy new app → Rollback to old app before contract. Recovery readiness → Meet RTO / RPO. Relevant concept: RPO bounds data loss; RTO bounds recovery time. Backups need restoration tests; rollback may not reverse database schema changes. Use backward-compatible expand/contract migrations.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSP01-L02-VI01",
+    "answer_guidance": "Expected core: Candidate 5% traffic → Collect enough requests → Compare SLO + baseline. Compare SLO + baseline → Healthy: increase traffic. Compare SLO + baseline → Unhealthy: roll back. Collect enough requests → Insufficient sample: hold. Explain why the failure matters using Canary decisions compare candidate error rate/latency against baseline with minimum sample size. Promotion requires approved metrics, signature and scan evidence; rollback has predefined triggers. Use the lesson exercise to devise a boundary check: Apply a release gate to synthetic metrics with both healthy and unhealthy candidates.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSP01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Candidate 5% traffic → Collect enough requests → Compare SLO + baseline. Compare SLO + baseline → Healthy: increase traffic. Compare SLO + baseline → Unhealthy: roll back. Collect enough requests → Insufficient sample: hold. Relevant concept: Canary decisions compare candidate error rate/latency against baseline with minimum sample size. Promotion requires approved metrics, signature and scan evidence; rollback has predefined triggers.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSP01-L03-VI01",
+    "answer_guidance": "Expected core: Developer service request → Golden path scaffold → App + health probes. Golden path scaffold → CI + security gates. Golden path scaffold → Infra + telemetry defaults. App + health probes → Team-owned config. CI + security gates → Team-owned config. Infra + telemetry defaults → Team-owned config. Explain why the failure matters using A golden path combines reusable templates, secure defaults, documentation and ownership. Self-service interfaces expose a supported contract; exceptions are governed rather than copying pipelines across teams. Use the lesson exercise to devise a boundary check: Design a reusable service template with clear owners and onboarding SOP.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSP01-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Developer service request → Golden path scaffold → App + health probes. Golden path scaffold → CI + security gates. Golden path scaffold → Infra + telemetry defaults. App + health probes → Team-owned config. CI + security gates → Team-owned config. Infra + telemetry defaults → Team-owned config. Relevant concept: A golden path combines reusable templates, secure defaults, documentation and ownership. Self-service interfaces expose a supported contract; exceptions are governed rather than copying pipelines across teams.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSP01-L04-VI01",
+    "answer_guidance": "Expected core: Patched commit → CI tests + security scans → Build image + SBOM → Sign digest → GitOps staging deploy → DAST + health gates → Approve and promote same digest → Observe and rollback if needed. Explain why the failure matters using Integrate code review, tests, build, SAST/SCA/secrets, SBOM and signing, GitOps deploy, DAST, metrics and incident response. Each gate must have evidence, identity, owner and failure handling. Use the lesson exercise to devise a boundary check: Deliver a secure delivery pipeline in a disposable environment, including failure demonstrations.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSP01-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Patched commit → CI tests + security scans → Build image + SBOM → Sign digest → GitOps staging deploy → DAST + health gates → Approve and promote same digest → Observe and rollback if needed. Relevant concept: Integrate code review, tests, build, SAST/SCA/secrets, SBOM and signing, GitOps deploy, DAST, metrics and incident response. Each gate must have evidence, identity, owner and failure handling.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS01-L01-VI01",
+    "answer_guidance": "Expected core: Fork PR (untrusted) → Isolated CI, read-only token → Scan + test evidence. Approved main (trusted) → Protected deploy job → Scoped short-lived credentials. Scan + test evidence → Required checks gate. Required checks gate → Approved main (trusted). Explain why the failure matters using Identify assets, actors, trust boundaries and threats before selecting scanners. SAST examines source, SCA known dependency issues, DAST running behavior; each is incomplete. Use least privilege, OIDC, isolated runners and auditable gates. Use the lesson exercise to devise a boundary check: Draw a data-flow threat model for source → CI → registry → cluster.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS01-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Fork PR (untrusted) → Isolated CI, read-only token → Scan + test evidence. Approved main (trusted) → Protected deploy job → Scoped short-lived credentials. Scan + test evidence → Required checks gate. Required checks gate → Approved main (trusted). Relevant concept: Identify assets, actors, trust boundaries and threats before selecting scanners. SAST examines source, SCA known dependency issues, DAST running behavior; each is incomplete. Use least privilege, OIDC, isolated runners and auditable gates.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS01-L02-VI01",
+    "answer_guidance": "Expected core: Staged source → Husky pre-commit → Lint + formatting → Commit → Independent CI checks. Lint + formatting → Failure: fix locally. Independent CI checks → Failure: block merge. Explain why the failure matters using Pre-commit checks shorten feedback; pre-push may run tests or scans. Husky manages Git hooks for Node projects; ESLint/Prettier improve quality. CI repeats required checks because local hooks are bypassable. Use the lesson exercise to devise a boundary check: Design a staged-file check and equivalent CI job.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS01-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Staged source → Husky pre-commit → Lint + formatting → Commit → Independent CI checks. Lint + formatting → Failure: fix locally. Independent CI checks → Failure: block merge. Relevant concept: Pre-commit checks shorten feedback; pre-push may run tests or scans. Husky manages Git hooks for Node projects; ESLint/Prettier improve quality. CI repeats required checks because local hooks are bypassable.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS02-L01-VI01",
+    "answer_guidance": "Expected core: Source code → Semgrep pattern rules → Finding: concatenated query → Replace with parameter binding. Replace with parameter binding → Run tests + rescan. Explain why the failure matters using Semgrep matches structural code patterns and can track dataflow depending on engine/rules. Select trusted rule packs, distinguish false positives and define blocking severity with exceptions. Use the lesson exercise to devise a boundary check: Run a local Semgrep rule against synthetic fixture and fix it.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS02-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Source code → Semgrep pattern rules → Finding: concatenated query → Replace with parameter binding. Replace with parameter binding → Run tests + rescan. Relevant concept: Semgrep matches structural code patterns and can track dataflow depending on engine/rules. Select trusted rule packs, distinguish false positives and define blocking severity with exceptions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS02-L02-VI01",
+    "answer_guidance": "Expected core: Source: request parameter → Data-flow analysis → Sink: unsafe query → CodeQL / Checkmarx finding → Review reachability → Fix + regression test. SonarQube → Quality and security gate. Explain why the failure matters using CodeQL builds queryable code databases and finds semantic flows; SonarQube combines quality/security analysis and quality gates; Checkmarx offers enterprise SAST and related capabilities. Language/build coverage and licensing differ. Use the lesson exercise to devise a boundary check: Compare results of two scanners on the same synthetic repository and record rule coverage.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS02-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Source: request parameter → Data-flow analysis → Sink: unsafe query → CodeQL / Checkmarx finding → Review reachability → Fix + regression test. SonarQube → Quality and security gate. Relevant concept: CodeQL builds queryable code databases and finds semantic flows; SonarQube combines quality/security analysis and quality gates; Checkmarx offers enterprise SAST and related capabilities. Language/build coverage and licensing differ.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS03-L01-VI01",
+    "answer_guidance": "Expected core: App manifest → Direct dependency A → Transitive dependency B. Lockfile / SBOM → SCA scanner (Snyk / Dependency-Check) → Vulnerable B. Vulnerable B → Dependabot update / parent upgrade → Test + rescan. Explain why the failure matters using SCA maps dependency versions to advisory data; direct and transitive dependencies matter. Dependabot alerts/updates automate maintenance; Snyk and Dependency-Check provide scans with differing ecosystem coverage. Use the lesson exercise to devise a boundary check: Triage a synthetic dependency report and propose upgrade plus regression tests.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS03-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: App manifest → Direct dependency A → Transitive dependency B. Lockfile / SBOM → SCA scanner (Snyk / Dependency-Check) → Vulnerable B. Vulnerable B → Dependabot update / parent upgrade → Test + rescan. Relevant concept: SCA maps dependency versions to advisory data; direct and transitive dependencies matter. Dependabot alerts/updates automate maintenance; Snyk and Dependency-Check provide scans with differing ecosystem coverage.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS03-L02-VI01",
+    "answer_guidance": "Expected core: Commit or repo history → Gitleaks / TruffleHog → Potential secret match → Verify safely. Verify safely → Real exposure: revoke / rotate. Verify safely → Training fixture: document false positive. Explain why the failure matters using Pattern and entropy scanning find likely credentials; verification can improve precision but may contact providers. Scan history and staged changes; rotate/revoke leaked keys first, then remediate history and prevent recurrence. Use the lesson exercise to devise a boundary check: Detect a deliberately fake token with a local custom rule and document incident response.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS03-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Commit or repo history → Gitleaks / TruffleHog → Potential secret match → Verify safely. Verify safely → Real exposure: revoke / rotate. Verify safely → Training fixture: document false positive. Relevant concept: Pattern and entropy scanning find likely credentials; verification can improve precision but may contact providers. Scan history and staged changes; rotate/revoke leaked keys first, then remediate history and prevent recurrence.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS03-L03-VI01",
+    "answer_guidance": "Expected core: Workload identity → Vault / AWS Secrets Manager → Scoped secret or lease → App uses secret. Vault / AWS Secrets Manager → Rotate / expire → App reloads safely. Audit log → Record access without secret value. Explain why the failure matters using A secret manager centralizes versioning, authorization, auditing and rotation. Vault can issue dynamic credentials with leases; AWS Secrets Manager manages versions and rotation integrations. Workloads authenticate with identities rather than embedded keys. Use the lesson exercise to devise a boundary check: Compare a static secret with a leased credential, including failure on expiry.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS03-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Workload identity → Vault / AWS Secrets Manager → Scoped secret or lease → App uses secret. Vault / AWS Secrets Manager → Rotate / expire → App reloads safely. Audit log → Record access without secret value. Relevant concept: A secret manager centralizes versioning, authorization, auditing and rotation. Vault can issue dynamic credentials with leases; AWS Secrets Manager manages versions and rotation integrations. Workloads authenticate with identities rather than embedded keys.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS04-L01-VI01",
+    "answer_guidance": "Expected core: Built image digest sha256:A → Trivy / Grype scan → Vulnerability report for sha256:A → Policy gate → Deploy same sha256:A. Mutable latest tag → May point to different digest. Explain why the failure matters using Scan the exact digest that will be deployed. Trivy supports vulnerabilities and several other target-dependent scanners; Grype identifies vulnerable packages from images/SBOMs. Database freshness and distribution advisory backports influence results. Use the lesson exercise to devise a boundary check: Scan a verified local image digest and review high/critical findings.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS04-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Built image digest sha256:A → Trivy / Grype scan → Vulnerability report for sha256:A → Policy gate → Deploy same sha256:A. Mutable latest tag → May point to different digest. Relevant concept: Scan the exact digest that will be deployed. Trivy supports vulnerabilities and several other target-dependent scanners; Grype identifies vulnerable packages from images/SBOMs. Database freshness and distribution advisory backports influence results.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS04-L01-VS-VULNERABILITY-GATE",
+    "answer_guidance": "Build: Resolve immutable digest → Scan: 5 critical findings → Block: Remediate or approve time-bound exception via separate process",
+    "rubric": "2 points for correct final state; 1 for explaining the updates."
+  },
+  {
+    "id": "OPSS04-L02-VI01",
+    "answer_guidance": "Expected core: Terraform / Kubernetes manifests → Checkov / Trivy config scan → Finding: public storage or privileged pod → Remediate HCL / YAML → Plan + rescan → Approve. Explain why the failure matters using IaC scanning detects risky configurations before provisioning. Checkov analyzes Terraform and other IaC; Trivy misconfiguration scanning includes functionality historically associated with tfsec. Findings need context and runtime verification. Use the lesson exercise to devise a boundary check: Scan the training IaC and manifests; remediate a policy violation and record evidence.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS04-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Terraform / Kubernetes manifests → Checkov / Trivy config scan → Finding: public storage or privileged pod → Remediate HCL / YAML → Plan + rescan → Approve. Relevant concept: IaC scanning detects risky configurations before provisioning. Checkov analyzes Terraform and other IaC; Trivy misconfiguration scanning includes functionality historically associated with tfsec. Findings need context and runtime verification.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS05-L01-VI01",
+    "answer_guidance": "Expected core: Authorized staging target → ZAP passive scan → Header findings. Authorized staging target → Scoped authenticated active scan → Runtime findings. Burp Suite → Manual authorized verification. Runtime findings → Fix + retest. Explain why the failure matters using DAST examines running application behavior with HTTP traffic. ZAP baseline is passive-oriented plus spidering; active scanning can change state. Burp Suite supports manual proxy-based testing and licensed scanning. Test only owned authorized labs. Use the lesson exercise to devise a boundary check: Run a baseline against your loopback lab app or approved disposable target.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS05-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Authorized staging target → ZAP passive scan → Header findings. Authorized staging target → Scoped authenticated active scan → Runtime findings. Burp Suite → Manual authorized verification. Runtime findings → Fix + retest. Relevant concept: DAST examines running application behavior with HTTP traffic. ZAP baseline is passive-oriented plus spidering; active scanning can change state. Burp Suite supports manual proxy-based testing and licensed scanning. Test only owned authorized labs.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS05-L02-VI01",
+    "answer_guidance": "Expected core: Manifest JSON → OPA Rego decision. OPA Rego decision → privileged=true: deny. OPA Rego decision → Compliant: allow. Policy unit tests → OPA Rego decision. Explain why the failure matters using OPA evaluates structured input against declarative policies; it is a decision engine, not an automatic enforcement point. Integrate policy evaluation in CI or admission and test explicit allow/deny cases. Use the lesson exercise to devise a boundary check: Write a deny policy for privileged containers and evaluate safe and unsafe manifests.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS05-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Manifest JSON → OPA Rego decision. OPA Rego decision → privileged=true: deny. OPA Rego decision → Compliant: allow. Policy unit tests → OPA Rego decision. Relevant concept: OPA evaluates structured input against declarative policies; it is a decision engine, not an automatic enforcement point. Integrate policy evaluation in CI or admission and test explicit allow/deny cases.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS05-L03-VI01",
+    "answer_guidance": "Expected core: Pod admission request → Kyverno validate rule. Kyverno validate rule → runAsNonRoot missing: reject. Kyverno validate rule → Compliant: admit. Policy exceptions → Scoped and time-limited. Explain why the failure matters using Kyverno validates, mutates, generates and verifies Kubernetes resources with Kubernetes-native policies. Start in Audit where appropriate, inspect reports then enforce with explicit exceptions. Use the lesson exercise to devise a boundary check: Apply the lab policy to a disposable namespace and observe safe/unsafe outcomes.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS05-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Pod admission request → Kyverno validate rule. Kyverno validate rule → runAsNonRoot missing: reject. Kyverno validate rule → Compliant: admit. Policy exceptions → Scoped and time-limited. Relevant concept: Kyverno validates, mutates, generates and verifies Kubernetes resources with Kubernetes-native policies. Start in Audit where appropriate, inspect reports then enforce with explicit exceptions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS06-L01-VI01",
+    "answer_guidance": "Expected core: Container syscall / runtime event → Falco rule evaluation → Unexpected shell alert → Route to on-call → Investigate context. Investigate context → Contain if confirmed. Explain why the failure matters using Falco evaluates event streams such as system calls against rules to detect suspicious runtime behavior. Deploy with documented sensor privileges and route alerts; tune rules to workload behavior. Use the lesson exercise to devise a boundary check: Analyze synthetic Falco events and map alerts to a response runbook.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS06-L01-VQ01",
+    "answer_guidance": "Use the actual diagram: Container syscall / runtime event → Falco rule evaluation → Unexpected shell alert → Route to on-call → Investigate context. Investigate context → Contain if confirmed. Relevant concept: Falco evaluates event streams such as system calls against rules to detect suspicious runtime behavior. Deploy with documented sensor privileges and route alerts; tune rules to workload behavior.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS06-L02-VI01",
+    "answer_guidance": "Expected core: Image digest → Syft inventory → SBOM: components + versions → Store with artifact. New CVE advisory → Match affected SBOM component → Remediation ticket. Explain why the failure matters using An SBOM is an inventory of components and metadata, not a vulnerability report. Syft generates SPDX or CycloneDX from images/filesystems. Store SBOM linked to immutable artifact digest. Use the lesson exercise to devise a boundary check: Generate a CycloneDX SBOM for a verified image and compare with a fixture inventory.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS06-L02-VQ01",
+    "answer_guidance": "Use the actual diagram: Image digest → Syft inventory → SBOM: components + versions → Store with artifact. New CVE advisory → Match affected SBOM component → Remediation ticket. Relevant concept: An SBOM is an inventory of components and metadata, not a vulnerability report. Syft generates SPDX or CycloneDX from images/filesystems. Store SBOM linked to immutable artifact digest.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS06-L03-VI01",
+    "answer_guidance": "Expected core: Immutable image digest → Cosign sign using trusted identity → Signature + provenance. Deploy gate → Verify digest and signature → Check issuer / subject policy. Signature + provenance → Verify digest and signature. Check issuer / subject policy → Allow verified artifact. Check issuer / subject policy → Wrong identity: reject. Explain why the failure matters using Signatures bind artifact identity to a signing identity; verify digest, certificate identity and issuer or trusted key. Provenance describes build inputs and builder. Sign only after approved build and scans; verify admission policy. Use the lesson exercise to devise a boundary check: Design signature verification for an image digest and explicit expected identity.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS06-L03-VQ01",
+    "answer_guidance": "Use the actual diagram: Immutable image digest → Cosign sign using trusted identity → Signature + provenance. Deploy gate → Verify digest and signature → Check issuer / subject policy. Signature + provenance → Verify digest and signature. Check issuer / subject policy → Allow verified artifact. Check issuer / subject policy → Wrong identity: reject. Relevant concept: Signatures bind artifact identity to a signing identity; verify digest, certificate identity and issuer or trusted key. Provenance describes build inputs and builder. Sign only after approved build and scans; verify admission policy.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  },
+  {
+    "id": "OPSS06-L04-VI01",
+    "answer_guidance": "Expected core: Scanner action → Pin full commit SHA + verify release → Isolated runner. Isolated runner → Read-only scan job → Findings. Protected release job → Short-lived OIDC identity → Deploy. Findings → Reviewed policy / expiring exception. Explain why the failure matters using Scanners, plugins and actions are dependencies in the trust chain. Pin actions to verified full SHAs, binaries/images to verified release hashes/digests; constrain token scope, separate PR/release trust, use OIDC and log evidence. Expire exceptions. Use the lesson exercise to devise a boundary check: Create a security gate policy with fail-closed scanner errors and time-bound risk exceptions.",
+    "rubric": "2 points for correct mechanism, 1 for failure explanation, 1 for mitigation or changed output, 1 for verification evidence. Instructor judgment required."
+  },
+  {
+    "id": "OPSS06-L04-VQ01",
+    "answer_guidance": "Use the actual diagram: Scanner action → Pin full commit SHA + verify release → Isolated runner. Isolated runner → Read-only scan job → Findings. Protected release job → Short-lived OIDC identity → Deploy. Findings → Reviewed policy / expiring exception. Relevant concept: Scanners, plugins and actions are dependencies in the trust chain. Pin actions to verified full SHAs, binaries/images to verified release hashes/digests; constrain token scope, separate PR/release trust, use OIDC and log evidence. Expire exceptions.",
+    "rubric": "1 point each: correct input, meaningful transition, correct output, valid condition. Accept equivalent explanations; do not require wording match."
+  }
+]

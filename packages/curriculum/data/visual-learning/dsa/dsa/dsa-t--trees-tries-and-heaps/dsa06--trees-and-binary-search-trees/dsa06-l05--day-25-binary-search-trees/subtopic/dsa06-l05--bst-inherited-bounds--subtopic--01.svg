@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-labelledby="title description"><title id="title">Bst inherited bounds</title><desc id="description">Root 5: (−∞,+∞) → Left 3: (−∞,5) → Right child 6: (3,5) → 6 violates upper bound. Root 5: (−∞,+∞) → Right 8: (5,+∞)</desc><rect width="1080" height="580" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA06-L05 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Bst inherited bounds</text><svg x="240.29" y="118" width="599.42" height="429.42"
+ viewBox="0.00 0.00 352.60 252.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 241.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M243.5,-231C243.5,-231 115.5,-231 115.5,-231 109.5,-231 103.5,-225 103.5,-219 103.5,-219 103.5,-207 103.5,-207 103.5,-201 109.5,-195 115.5,-195 115.5,-195 243.5,-195 243.5,-195 249.5,-195 255.5,-201 255.5,-207 255.5,-207 255.5,-219 255.5,-219 255.5,-225 249.5,-231 243.5,-231"/>
+<text text-anchor="middle" x="179.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Root 5: (−∞,+∞)</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M154,-166C154,-166 47,-166 47,-166 41,-166 35,-160 35,-154 35,-154 35,-142 35,-142 35,-136 41,-130 47,-130 47,-130 154,-130 154,-130 160,-130 166,-136 166,-142 166,-142 166,-154 166,-154 166,-160 160,-166 154,-166"/>
+<text text-anchor="middle" x="100.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Left 3: (−∞,5)</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M157.91,-194.78C148.59,-187.35 137.59,-178.58 127.72,-170.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="129.06,-168.64 122.06,-166.19 126.01,-172.47 129.06,-168.64"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M319,-166C319,-166 200,-166 200,-166 194,-166 188,-160 188,-154 188,-154 188,-142 188,-142 188,-136 194,-130 200,-130 200,-130 319,-130 319,-130 325,-130 331,-136 331,-142 331,-142 331,-154 331,-154 331,-160 325,-166 319,-166"/>
+<text text-anchor="middle" x="259.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Right 8: (5,+∞)</text>
+</g>
+<!-- n0&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M201.36,-194.78C210.8,-187.35 221.94,-178.58 231.94,-170.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="233.68,-172.45 237.67,-166.19 230.65,-168.6 233.68,-172.45"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M172.5,-101C172.5,-101 28.5,-101 28.5,-101 22.5,-101 16.5,-95 16.5,-89 16.5,-89 16.5,-77 16.5,-77 16.5,-71 22.5,-65 28.5,-65 28.5,-65 172.5,-65 172.5,-65 178.5,-65 184.5,-71 184.5,-77 184.5,-77 184.5,-89 184.5,-89 184.5,-95 178.5,-101 172.5,-101"/>
+<text text-anchor="middle" x="100.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Right child 6: (3,5)</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M100.5,-129.78C100.5,-123.26 100.5,-115.69 100.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="102.95,-108.19 100.5,-101.19 98.05,-108.19 102.95,-108.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M189,-36C189,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 189,0 189,0 195,0 201,-6 201,-12 201,-12 201,-24 201,-24 201,-30 195,-36 189,-36"/>
+<text text-anchor="middle" x="100.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">6 violates upper bound</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M100.5,-64.78C100.5,-58.26 100.5,-50.69 100.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="102.95,-43.19 100.5,-36.19 98.05,-43.19 102.95,-43.19"/>
+</g>
+</g>
+</svg>
+</svg>

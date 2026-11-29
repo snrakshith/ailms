@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 831" width="1080" height="831" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Multi-agent systems and orchestration</title><desc id="lesson-description">Coordinator → Research worker → Evidence bundle. Coordinator → Verification worker → Verification report. Evidence bundle → Merge and resolve conflicts. Verification report → Merge and resolve conflicts → Final response. Worked example: A research coordinator delegates retrieval and verification to separate workers then merges evidence.. Caution: Recursive delegation, conflicting writes and sharing unnecessary private context.</desc><rect x="0" y="0" width="1080" height="831" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G05-L04  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Multi-agent systems and orchestration</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="281.66" y="0" width="516.67" height="495.87"
+ viewBox="0.00 0.00 322.92 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M122.57,-247.97C113.65,-241.19 103.29,-233.32 93.89,-226.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="95.04,-224.2 88.48,-222.08 92.28,-227.82 95.04,-224.2"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M167.43,-247.97C176.35,-241.19 186.71,-233.32 196.11,-226.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="197.72,-227.82 201.52,-222.08 194.96,-224.2 197.72,-227.82"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M66,-185.97C66,-180.06 66,-173.33 66,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="68.28,-166.78 66,-160.28 63.73,-166.78 68.28,-166.78"/>
+</g>
+<!-- n2&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M88.14,-123.97C96.95,-117.19 107.18,-109.32 116.47,-102.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="118.04,-103.84 121.8,-98.08 115.26,-100.24 118.04,-103.84"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M223.72,-185.97C223.62,-180.06 223.51,-173.33 223.4,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="225.67,-166.75 223.29,-160.28 221.12,-166.82 225.67,-166.75"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M200.57,-123.97C191.65,-117.19 181.29,-109.32 171.89,-102.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="173.04,-100.2 166.48,-98.08 170.28,-103.82 173.04,-100.2"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M144,-61.97C144,-56.06 144,-49.33 144,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="146.28,-42.78 144,-36.28 141.73,-42.78 146.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M183.5,-284C183.5,-284 106.5,-284 106.5,-284 100.5,-284 94.5,-278 94.5,-272 94.5,-272 94.5,-260 94.5,-260 94.5,-254 100.5,-248 106.5,-248 106.5,-248 183.5,-248 183.5,-248 189.5,-248 195.5,-254 195.5,-260 195.5,-260 195.5,-272 195.5,-272 195.5,-278 189.5,-284 183.5,-284"/>
+<text text-anchor="middle" x="145" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Coordinator</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M120,-222C120,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 120,-186 120,-186 126,-186 132,-192 132,-198 132,-198 132,-210 132,-210 132,-216 126,-222 120,-222"/>
+<text text-anchor="middle" x="66" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Research worker</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M120,-160C120,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 120,-124 120,-124 126,-124 132,-130 132,-136 132,-136 132,-148 132,-148 132,-154 126,-160 120,-160"/>
+<text text-anchor="middle" x="66" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Evidence bundle</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M285,-222C285,-222 163,-222 163,-222 157,-222 151,-216 151,-210 151,-210 151,-198 151,-198 151,-192 157,-186 163,-186 163,-186 285,-186 285,-186 291,-186 297,-192 297,-198 297,-198 297,-210 297,-210 297,-216 291,-222 285,-222"/>
+<text text-anchor="middle" x="224" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Verification worker</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M282.5,-160C282.5,-160 163.5,-160 163.5,-160 157.5,-160 151.5,-154 151.5,-148 151.5,-148 151.5,-136 151.5,-136 151.5,-130 157.5,-124 163.5,-124 163.5,-124 282.5,-124 282.5,-124 288.5,-124 294.5,-130 294.5,-136 294.5,-136 294.5,-148 294.5,-148 294.5,-154 288.5,-160 282.5,-160"/>
+<text text-anchor="middle" x="223" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Verification report</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M235,-98C235,-98 53,-98 53,-98 47,-98 41,-92 41,-86 41,-86 41,-74 41,-74 41,-68 47,-62 53,-62 53,-62 235,-62 235,-62 241,-62 247,-68 247,-74 247,-74 247,-86 247,-86 247,-92 241,-98 235,-98"/>
+<text text-anchor="middle" x="144" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Merge and resolve conflicts</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M191,-36C191,-36 97,-36 97,-36 91,-36 85,-30 85,-24 85,-24 85,-12 85,-12 85,-6 91,0 97,0 97,0 191,0 191,0 197,0 203,-6 203,-12 203,-12 203,-24 203,-24 203,-30 197,-36 191,-36"/>
+<text text-anchor="middle" x="144" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Final response</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A research coordinator delegates retrieval and verification to separate workers then merges</text><text x="68" y="709.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">evidence.</text><text x="68" y="742.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="766.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Recursive delegation, conflicting writes and sharing unnecessary private context.</text></svg>

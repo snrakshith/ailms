@@ -109,6 +109,11 @@ export type LessonResource = {
     | 'capstone'
     | 'other';
   filename: string;
+  altText?: string;
+  caption?: string;
+  primaryVisual?: boolean;
+  visualType?:
+    'overview' | 'scenario' | 'subtopic' | 'trace' | 'animation' | 'playground' | 'mindmap';
 };
 export type LibraryResource = LessonResource & {
   pathId: string;

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 742" width="1080" height="742" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Disaster recovery, backup and rollback</title><desc id="lesson-description">Backup + restore test → Recovery readiness. Old app + compatible schema → Expand schema → Deploy new app → Contract schema later. Deploy new app → Rollback to old app before contract. Recovery readiness → Meet RTO / RPO. Worked example: A deployment rolls back but destructive schema change remains; the migration plan must support old and new versions.. Caution: Snapshots without tested restoration give false confidence.</desc><rect x="0" y="0" width="1080" height="742" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSP01-L01  /  Production operations &amp; platform engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Disaster recovery, backup and rollback</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="119.26" y="0" width="841.47" height="406.27"
+ viewBox="0.00 0.00 525.92 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M84.5,-191.97C84.5,-186.06 84.5,-179.33 84.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="86.78,-172.78 84.5,-166.28 82.23,-172.78 86.78,-172.78"/>
+</g>
+<!-- n1&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n1&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M84.5,-129.97C84.5,-124.06 84.5,-117.33 84.5,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="86.78,-110.78 84.5,-104.28 82.23,-110.78 86.78,-110.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M300.5,-191.97C300.5,-186.06 300.5,-179.33 300.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="302.78,-172.78 300.5,-166.28 298.23,-172.78 302.78,-172.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M300.5,-129.97C300.5,-124.06 300.5,-117.33 300.5,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="302.78,-110.78 300.5,-104.28 298.23,-110.78 302.78,-110.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M272.9,-67.95C260.2,-60.11 245.03,-50.74 231.71,-42.51"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="232.85,-40.54 226.12,-39.06 230.46,-44.41 232.85,-40.54"/>
+</g>
+<!-- n4&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M327.83,-67.95C338.78,-61.12 351.58,-53.14 363.41,-45.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="364.81,-47.57 369.12,-42.2 362.4,-43.71 364.81,-47.57"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M157,-228C157,-228 12,-228 12,-228 6,-228 0,-222 0,-216 0,-216 0,-204 0,-204 0,-198 6,-192 12,-192 12,-192 157,-192 157,-192 163,-192 169,-198 169,-204 169,-204 169,-216 169,-216 169,-222 163,-228 157,-228"/>
+<text text-anchor="middle" x="84.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Backup + restore test</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M148.5,-166C148.5,-166 20.5,-166 20.5,-166 14.5,-166 8.5,-160 8.5,-154 8.5,-154 8.5,-142 8.5,-142 8.5,-136 14.5,-130 20.5,-130 20.5,-130 148.5,-130 148.5,-130 154.5,-130 160.5,-136 160.5,-142 160.5,-142 160.5,-154 160.5,-154 160.5,-160 154.5,-166 148.5,-166"/>
+<text text-anchor="middle" x="84.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Recovery readiness</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M401,-228C401,-228 200,-228 200,-228 194,-228 188,-222 188,-216 188,-216 188,-204 188,-204 188,-198 194,-192 200,-192 200,-192 401,-192 401,-192 407,-192 413,-198 413,-204 413,-204 413,-216 413,-216 413,-222 407,-228 401,-228"/>
+<text text-anchor="middle" x="300.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Old app + compatible schema</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M352.5,-166C352.5,-166 248.5,-166 248.5,-166 242.5,-166 236.5,-160 236.5,-154 236.5,-154 236.5,-142 236.5,-142 236.5,-136 242.5,-130 248.5,-130 248.5,-130 352.5,-130 352.5,-130 358.5,-130 364.5,-136 364.5,-142 364.5,-142 364.5,-154 364.5,-154 364.5,-160 358.5,-166 352.5,-166"/>
+<text text-anchor="middle" x="300.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Expand schema</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M353,-104C353,-104 248,-104 248,-104 242,-104 236,-98 236,-92 236,-92 236,-80 236,-80 236,-74 242,-68 248,-68 248,-68 353,-68 353,-68 359,-68 365,-74 365,-80 365,-80 365,-92 365,-92 365,-98 359,-104 353,-104"/>
+<text text-anchor="middle" x="300.5" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Deploy new app</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M272,-39C272,-39 125,-39 125,-39 119,-39 113,-33 113,-27 113,-27 113,-15 113,-15 113,-9 119,-3 125,-3 125,-3 272,-3 272,-3 278,-3 284,-9 284,-15 284,-15 284,-27 284,-27 284,-33 278,-39 272,-39"/>
+<text text-anchor="middle" x="198.5" y="-17.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Contract schema later</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M488,-42C488,-42 315,-42 315,-42 309,-42 303,-36 303,-30 303,-30 303,-12 303,-12 303,-6 309,0 315,0 315,0 488,0 488,0 494,0 500,-6 500,-12 500,-12 500,-30 500,-30 500,-36 494,-42 488,-42"/>
+<text text-anchor="middle" x="401.5" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Rollback to old app before</text>
+<text text-anchor="middle" x="401.5" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">contract</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M136.5,-104C136.5,-104 32.5,-104 32.5,-104 26.5,-104 20.5,-98 20.5,-92 20.5,-92 20.5,-80 20.5,-80 20.5,-74 26.5,-68 32.5,-68 32.5,-68 136.5,-68 136.5,-68 142.5,-68 148.5,-74 148.5,-80 148.5,-80 148.5,-92 148.5,-92 148.5,-98 142.5,-104 136.5,-104"/>
+<text text-anchor="middle" x="84.5" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Meet RTO / RPO</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A deployment rolls back but destructive schema change remains; the migration plan must support old</text><text x="68" y="620.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">and new versions.</text><text x="68" y="653.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="677.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Snapshots without tested restoration give false confidence.</text></svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 917" width="1080" height="917" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Falco runtime detection</title><desc id="lesson-description">Container syscall / runtime event → Falco rule evaluation → Unexpected shell alert → Route to on-call → Investigate context. Investigate context → Contain if confirmed. Worked example: A shell started inside an application container may be unusual and warrants triage.. Caution: Runtime detection does not automatically prevent behavior; false positives need context.</desc><rect x="0" y="0" width="1080" height="917" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSS06-L01  /  DevSecOps &amp; supply chain</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Falco runtime detection</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="358.46" y="0" width="363.07" height="604.67"
+ viewBox="0.00 0.00 226.92 377.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 364.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-309.72C100.5,-303.7 100.5,-297.04 100.5,-290.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-290.78 100.5,-284.28 98.23,-290.78 102.78,-290.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-247.97C100.5,-242.06 100.5,-235.33 100.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-228.78 100.5,-222.28 98.23,-228.78 102.78,-228.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-185.97C100.5,-180.06 100.5,-173.33 100.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-166.78 100.5,-160.28 98.23,-166.78 102.78,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-123.97C100.5,-118.06 100.5,-111.33 100.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-104.78 100.5,-98.28 98.23,-104.78 102.78,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-61.97C100.5,-56.06 100.5,-49.33 100.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-42.78 100.5,-36.28 98.23,-42.78 102.78,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M189,-352C189,-352 12,-352 12,-352 6,-352 0,-346 0,-340 0,-340 0,-322 0,-322 0,-316 6,-310 12,-310 12,-310 189,-310 189,-310 195,-310 201,-316 201,-322 201,-322 201,-340 201,-340 201,-346 195,-352 189,-352"/>
+<text text-anchor="middle" x="100.5" y="-334.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Container syscall / runtime</text>
+<text text-anchor="middle" x="100.5" y="-320.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">event</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M169,-284C169,-284 32,-284 32,-284 26,-284 20,-278 20,-272 20,-272 20,-260 20,-260 20,-254 26,-248 32,-248 32,-248 169,-248 169,-248 175,-248 181,-254 181,-260 181,-260 181,-272 181,-272 181,-278 175,-284 169,-284"/>
+<text text-anchor="middle" x="100.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Falco rule evaluation</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M174.5,-222C174.5,-222 26.5,-222 26.5,-222 20.5,-222 14.5,-216 14.5,-210 14.5,-210 14.5,-198 14.5,-198 14.5,-192 20.5,-186 26.5,-186 26.5,-186 174.5,-186 174.5,-186 180.5,-186 186.5,-192 186.5,-198 186.5,-198 186.5,-210 186.5,-210 186.5,-216 180.5,-222 174.5,-222"/>
+<text text-anchor="middle" x="100.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Unexpected shell alert</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M152.5,-160C152.5,-160 48.5,-160 48.5,-160 42.5,-160 36.5,-154 36.5,-148 36.5,-148 36.5,-136 36.5,-136 36.5,-130 42.5,-124 48.5,-124 48.5,-124 152.5,-124 152.5,-124 158.5,-124 164.5,-130 164.5,-136 164.5,-136 164.5,-148 164.5,-148 164.5,-154 158.5,-160 152.5,-160"/>
+<text text-anchor="middle" x="100.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Route to on&#45;call</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M163.5,-98C163.5,-98 37.5,-98 37.5,-98 31.5,-98 25.5,-92 25.5,-86 25.5,-86 25.5,-74 25.5,-74 25.5,-68 31.5,-62 37.5,-62 37.5,-62 163.5,-62 163.5,-62 169.5,-62 175.5,-68 175.5,-74 175.5,-74 175.5,-86 175.5,-86 175.5,-92 169.5,-98 163.5,-98"/>
+<text text-anchor="middle" x="100.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Investigate context</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M167.5,-36C167.5,-36 33.5,-36 33.5,-36 27.5,-36 21.5,-30 21.5,-24 21.5,-24 21.5,-12 21.5,-12 21.5,-6 27.5,0 33.5,0 33.5,0 167.5,0 167.5,0 173.5,0 179.5,-6 179.5,-12 179.5,-12 179.5,-24 179.5,-24 179.5,-30 173.5,-36 167.5,-36"/>
+<text text-anchor="middle" x="100.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Contain if confirmed</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="743.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="771.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="795.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A shell started inside an application container may be unusual and warrants triage.</text><text x="68" y="828.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="852.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Runtime detection does not automatically prevent behavior; false positives need context.</text></svg>

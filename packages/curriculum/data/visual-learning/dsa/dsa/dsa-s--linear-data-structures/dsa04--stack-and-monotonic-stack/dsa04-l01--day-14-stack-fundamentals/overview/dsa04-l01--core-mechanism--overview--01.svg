@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1007" width="1080" height="1007" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 14 — Stack Fundamentals</title><desc id="lesson-description">Read &#x27;(&#x27; → Stack top = ( → Read &#x27;[&#x27; → Stack top = [ → Read &#x27;)&#x27;  → Top is &#x27;[&#x27;: mismatch → Reject. Worked example: ([)] fails because ) appears while [ is on top.. Caution: Check for an empty stack before popping and require emptiness at finish.</desc><rect x="0" y="0" width="1080" height="1007" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA04-L01  /  Linear data structures</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 14 — Stack Fundamentals</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="397.66" y="0" width="284.67" height="694.27"
+ viewBox="0.00 0.00 177.92 433.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 420.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M76,-371.97C76,-366.06 76,-359.33 76,-352.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="78.28,-352.78 76,-346.28 73.73,-352.78 78.28,-352.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M76,-309.97C76,-304.06 76,-297.33 76,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="78.28,-290.78 76,-284.28 73.73,-290.78 78.28,-290.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M76,-247.97C76,-242.06 76,-235.33 76,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="78.28,-228.78 76,-222.28 73.73,-228.78 78.28,-228.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M76,-185.97C76,-180.06 76,-173.33 76,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="78.28,-166.78 76,-160.28 73.73,-166.78 78.28,-166.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M76,-123.97C76,-118.06 76,-111.33 76,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="78.28,-104.78 76,-98.28 73.73,-104.78 78.28,-104.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M76,-61.97C76,-56.06 76,-49.33 76,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="78.28,-42.78 76,-36.28 73.73,-42.78 78.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M100.5,-408C100.5,-408 51.5,-408 51.5,-408 45.5,-408 39.5,-402 39.5,-396 39.5,-396 39.5,-384 39.5,-384 39.5,-378 45.5,-372 51.5,-372 51.5,-372 100.5,-372 100.5,-372 106.5,-372 112.5,-378 112.5,-384 112.5,-384 112.5,-396 112.5,-396 112.5,-402 106.5,-408 100.5,-408"/>
+<text text-anchor="middle" x="76" y="-386.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Read &#39;(&#39;</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M119.5,-346C119.5,-346 32.5,-346 32.5,-346 26.5,-346 20.5,-340 20.5,-334 20.5,-334 20.5,-322 20.5,-322 20.5,-316 26.5,-310 32.5,-310 32.5,-310 119.5,-310 119.5,-310 125.5,-310 131.5,-316 131.5,-322 131.5,-322 131.5,-334 131.5,-334 131.5,-340 125.5,-346 119.5,-346"/>
+<text text-anchor="middle" x="76" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Stack top = (</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M100.5,-284C100.5,-284 51.5,-284 51.5,-284 45.5,-284 39.5,-278 39.5,-272 39.5,-272 39.5,-260 39.5,-260 39.5,-254 45.5,-248 51.5,-248 51.5,-248 100.5,-248 100.5,-248 106.5,-248 112.5,-254 112.5,-260 112.5,-260 112.5,-272 112.5,-272 112.5,-278 106.5,-284 100.5,-284"/>
+<text text-anchor="middle" x="76" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Read &#39;[&#39;</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M119.5,-222C119.5,-222 32.5,-222 32.5,-222 26.5,-222 20.5,-216 20.5,-210 20.5,-210 20.5,-198 20.5,-198 20.5,-192 26.5,-186 32.5,-186 32.5,-186 119.5,-186 119.5,-186 125.5,-186 131.5,-192 131.5,-198 131.5,-198 131.5,-210 131.5,-210 131.5,-216 125.5,-222 119.5,-222"/>
+<text text-anchor="middle" x="76" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Stack top = [</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M100.5,-160C100.5,-160 51.5,-160 51.5,-160 45.5,-160 39.5,-154 39.5,-148 39.5,-148 39.5,-136 39.5,-136 39.5,-130 45.5,-124 51.5,-124 51.5,-124 100.5,-124 100.5,-124 106.5,-124 112.5,-130 112.5,-136 112.5,-136 112.5,-148 112.5,-148 112.5,-154 106.5,-160 100.5,-160"/>
+<text text-anchor="middle" x="76" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Read &#39;)&#39;</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M140,-98C140,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 140,-62 140,-62 146,-62 152,-68 152,-74 152,-74 152,-86 152,-86 152,-92 146,-98 140,-98"/>
+<text text-anchor="middle" x="76" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Top is &#39;[&#39;: mismatch</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M96,-36C96,-36 56,-36 56,-36 50,-36 44,-30 44,-24 44,-24 44,-12 44,-12 44,-6 50,0 56,0 56,0 96,0 96,0 102,0 108,-6 108,-12 108,-12 108,-24 108,-24 108,-30 102,-36 96,-36"/>
+<text text-anchor="middle" x="76" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Reject</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="833.272" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="861.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="885.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">([)] fails because ) appears while [ is on top.</text><text x="68" y="918.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="942.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Check for an empty stack before popping and require emptiness at finish.</text></svg>

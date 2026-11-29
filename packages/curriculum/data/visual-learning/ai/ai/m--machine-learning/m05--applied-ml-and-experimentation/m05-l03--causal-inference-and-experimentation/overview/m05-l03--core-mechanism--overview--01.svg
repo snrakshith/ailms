@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Causal inference and experimentation</title><desc id="lesson-description">Eligible users → Random assignment → Control interface → Measure outcome A. Random assignment → Treatment interface → Measure outcome B. Measure outcome A → Estimate difference + interval. Measure outcome B → Estimate difference + interval. Worked example: Design an experiment comparing two recommendation interfaces.. Caution: Conditioning on post-treatment variables or repeatedly peeking at p-values without adjustment.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">M05-L03  /  Machine Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Causal inference and experimentation</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="256.06" y="0" width="567.87" height="505.47"
+ viewBox="0.00 0.00 354.92 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M164.5,-253.97C164.5,-248.06 164.5,-241.33 164.5,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="166.78,-234.78 164.5,-228.28 162.23,-234.78 166.78,-234.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M140.65,-191.97C131.08,-185.13 119.94,-177.17 109.87,-169.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="111.02,-168 104.41,-166.08 108.37,-171.71 111.02,-168"/>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M188.35,-191.97C197.92,-185.13 209.06,-177.17 219.13,-169.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="220.63,-171.71 224.59,-166.08 217.98,-168 220.63,-171.71"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M79.65,-129.97C79.35,-124.06 79.02,-117.33 78.7,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="80.96,-110.66 78.36,-104.28 76.42,-110.89 80.96,-110.66"/>
+</g>
+<!-- n3&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M101.27,-67.78C110.53,-61.08 121.29,-53.29 131.29,-46.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="132.82,-47.75 136.75,-42.1 130.15,-44.07 132.82,-47.75"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M249.35,-129.97C249.65,-124.06 249.98,-117.33 250.3,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="252.58,-110.89 250.64,-104.28 248.04,-110.66 252.58,-110.89"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M227.73,-67.78C218.47,-61.08 207.71,-53.29 197.71,-46.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="198.85,-44.07 192.25,-42.1 196.18,-47.75 198.85,-44.07"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M207.5,-290C207.5,-290 121.5,-290 121.5,-290 115.5,-290 109.5,-284 109.5,-278 109.5,-278 109.5,-266 109.5,-266 109.5,-260 115.5,-254 121.5,-254 121.5,-254 207.5,-254 207.5,-254 213.5,-254 219.5,-260 219.5,-266 219.5,-266 219.5,-278 219.5,-278 219.5,-284 213.5,-290 207.5,-290"/>
+<text text-anchor="middle" x="164.5" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Eligible users</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M231.5,-228C231.5,-228 97.5,-228 97.5,-228 91.5,-228 85.5,-222 85.5,-216 85.5,-216 85.5,-204 85.5,-204 85.5,-198 91.5,-192 97.5,-192 97.5,-192 231.5,-192 231.5,-192 237.5,-192 243.5,-198 243.5,-204 243.5,-204 243.5,-216 243.5,-216 243.5,-222 237.5,-228 231.5,-228"/>
+<text text-anchor="middle" x="164.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Random assignment</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M135.5,-166C135.5,-166 25.5,-166 25.5,-166 19.5,-166 13.5,-160 13.5,-154 13.5,-154 13.5,-142 13.5,-142 13.5,-136 19.5,-130 25.5,-130 25.5,-130 135.5,-130 135.5,-130 141.5,-130 147.5,-136 147.5,-142 147.5,-142 147.5,-154 147.5,-154 147.5,-160 141.5,-166 135.5,-166"/>
+<text text-anchor="middle" x="80.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Control interface</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M143,-104C143,-104 12,-104 12,-104 6,-104 0,-98 0,-92 0,-92 0,-80 0,-80 0,-74 6,-68 12,-68 12,-68 143,-68 143,-68 149,-68 155,-74 155,-80 155,-80 155,-92 155,-92 155,-98 149,-104 143,-104"/>
+<text text-anchor="middle" x="77.5" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Measure outcome A</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M313.5,-166C313.5,-166 183.5,-166 183.5,-166 177.5,-166 171.5,-160 171.5,-154 171.5,-154 171.5,-142 171.5,-142 171.5,-136 177.5,-130 183.5,-130 183.5,-130 313.5,-130 313.5,-130 319.5,-130 325.5,-136 325.5,-142 325.5,-142 325.5,-154 325.5,-154 325.5,-160 319.5,-166 313.5,-166"/>
+<text text-anchor="middle" x="248.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Treatment interface</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M317,-104C317,-104 186,-104 186,-104 180,-104 174,-98 174,-92 174,-92 174,-80 174,-80 174,-74 180,-68 186,-68 186,-68 317,-68 317,-68 323,-68 329,-74 329,-80 329,-80 329,-92 329,-92 329,-98 323,-104 317,-104"/>
+<text text-anchor="middle" x="251.5" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Measure outcome B</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M236.5,-42C236.5,-42 92.5,-42 92.5,-42 86.5,-42 80.5,-36 80.5,-30 80.5,-30 80.5,-12 80.5,-12 80.5,-6 86.5,0 92.5,0 92.5,0 236.5,0 236.5,0 242.5,0 248.5,-6 248.5,-12 248.5,-12 248.5,-30 248.5,-30 248.5,-36 242.5,-42 236.5,-42"/>
+<text text-anchor="middle" x="164.5" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Estimate difference +</text>
+<text text-anchor="middle" x="164.5" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">interval</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Design an experiment comparing two recommendation interfaces.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Conditioning on post-treatment variables or repeatedly peeking at p-values without adjustment.</text></svg>

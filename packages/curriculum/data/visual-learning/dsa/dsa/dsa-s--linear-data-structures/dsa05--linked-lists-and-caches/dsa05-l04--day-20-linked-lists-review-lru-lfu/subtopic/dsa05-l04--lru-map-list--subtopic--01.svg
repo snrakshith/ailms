@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-labelledby="title description"><title id="title">Lru map list</title><desc id="description">Hash map key→node → Find node in O(1) → Detach node → Move node to MRU head. Capacity exceeded → Remove LRU tail → Delete key from map</desc><rect width="1080" height="580" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA05-L04 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Lru map list</text><svg x="186.74" y="118" width="706.52" height="429.42"
+ viewBox="0.00 0.00 415.60 252.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 241.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M184,-231C184,-231 25,-231 25,-231 19,-231 13,-225 13,-219 13,-219 13,-207 13,-207 13,-201 19,-195 25,-195 25,-195 184,-195 184,-195 190,-195 196,-201 196,-207 196,-207 196,-219 196,-219 196,-225 190,-231 184,-231"/>
+<text text-anchor="middle" x="104.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Hash map key→node</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M171,-166C171,-166 38,-166 38,-166 32,-166 26,-160 26,-154 26,-154 26,-142 26,-142 26,-136 32,-130 38,-130 38,-130 171,-130 171,-130 177,-130 183,-136 183,-142 183,-142 183,-154 183,-154 183,-160 177,-166 171,-166"/>
+<text text-anchor="middle" x="104.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Find node in O(1)</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M104.5,-194.78C104.5,-188.26 104.5,-180.69 104.5,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="106.95,-173.19 104.5,-166.19 102.05,-173.19 106.95,-173.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M153.5,-101C153.5,-101 55.5,-101 55.5,-101 49.5,-101 43.5,-95 43.5,-89 43.5,-89 43.5,-77 43.5,-77 43.5,-71 49.5,-65 55.5,-65 55.5,-65 153.5,-65 153.5,-65 159.5,-65 165.5,-71 165.5,-77 165.5,-77 165.5,-89 165.5,-89 165.5,-95 159.5,-101 153.5,-101"/>
+<text text-anchor="middle" x="104.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Detach node</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M104.5,-129.78C104.5,-123.26 104.5,-115.69 104.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="106.95,-108.19 104.5,-101.19 102.05,-108.19 106.95,-108.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M197,-36C197,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 197,0 197,0 203,0 209,-6 209,-12 209,-12 209,-24 209,-24 209,-30 203,-36 197,-36"/>
+<text text-anchor="middle" x="104.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Move node to MRU head</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M104.5,-64.78C104.5,-58.26 104.5,-50.69 104.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="106.95,-43.19 104.5,-36.19 102.05,-43.19 106.95,-43.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M375,-231C375,-231 230,-231 230,-231 224,-231 218,-225 218,-219 218,-219 218,-207 218,-207 218,-201 224,-195 230,-195 230,-195 375,-195 375,-195 381,-195 387,-201 387,-207 387,-207 387,-219 387,-219 387,-225 381,-231 375,-231"/>
+<text text-anchor="middle" x="302.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Capacity exceeded</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M365.5,-166C365.5,-166 239.5,-166 239.5,-166 233.5,-166 227.5,-160 227.5,-154 227.5,-154 227.5,-142 227.5,-142 227.5,-136 233.5,-130 239.5,-130 239.5,-130 365.5,-130 365.5,-130 371.5,-130 377.5,-136 377.5,-142 377.5,-142 377.5,-154 377.5,-154 377.5,-160 371.5,-166 365.5,-166"/>
+<text text-anchor="middle" x="302.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Remove LRU tail</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M302.5,-194.78C302.5,-188.26 302.5,-180.69 302.5,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="304.95,-173.19 302.5,-166.19 300.05,-173.19 304.95,-173.19"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M382,-101C382,-101 223,-101 223,-101 217,-101 211,-95 211,-89 211,-89 211,-77 211,-77 211,-71 217,-65 223,-65 223,-65 382,-65 382,-65 388,-65 394,-71 394,-77 394,-77 394,-89 394,-89 394,-95 388,-101 382,-101"/>
+<text text-anchor="middle" x="302.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Delete key from map</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M302.5,-129.78C302.5,-123.26 302.5,-115.69 302.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="304.95,-108.19 302.5,-101.19 300.05,-108.19 304.95,-108.19"/>
+</g>
+</g>
+</svg>
+</svg>

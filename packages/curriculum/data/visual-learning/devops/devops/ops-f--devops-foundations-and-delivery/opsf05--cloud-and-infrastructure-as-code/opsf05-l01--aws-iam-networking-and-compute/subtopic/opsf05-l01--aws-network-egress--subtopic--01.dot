@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Internet"];
+n1 [label="Public load balancer"];
+n2 [label="Private app subnet"];
+n3 [label="VPC endpoint for supported\nservice"];
+n4 [label="NAT gateway in public subnet"];
+n5 [label="Internet egress"];
+n6 [label="Security groups"];
+n7 [label="Restrict inbound and outbound\npaths"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n2 -> n4;
+n4 -> n5;
+n6 -> n7;
+}

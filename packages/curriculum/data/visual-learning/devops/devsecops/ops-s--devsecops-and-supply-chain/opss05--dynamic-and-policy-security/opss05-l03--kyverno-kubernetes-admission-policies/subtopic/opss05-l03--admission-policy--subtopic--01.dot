@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB,bgcolor="transparent",pad="0.15",nodesep="0.3",ranksep="0.4",splines=polyline];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=15,margin="0.18,0.12",color="#7496b6",fillcolor="#edf4fa",fontcolor="#193049"];
+edge [color="#53748f",penwidth=1.5,arrowsize=0.7];
+n0 [label="Pod create request"];
+n1 [label="API authentication and\nauthorization"];
+n2 [label="Admission evaluates policy"];
+n3 [label="Allowed: persist object"];
+n4 [label="Denied: return policy message"];
+n5 [label="Audit mode"];
+n6 [label="Record violations without\nblocking"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n2 -> n4;
+n5 -> n6;
+}

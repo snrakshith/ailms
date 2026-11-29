@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 831" width="1080" height="831" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">LangChain components and integration boundaries</title><desc id="lesson-description">Input dictionary → Prompt template → Model adapter → Output parser → Validated result. Mock model → Model adapter. Worked example: Build a prompt-to-model-to-validated-output pipeline with a mock model first.. Caution: Tightly coupling business logic to provider-specific responses or using deprecated examples uncritically.</desc><rect x="0" y="0" width="1080" height="831" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G06-L01  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">LangChain components and integration boundaries</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="314.06" y="0" width="451.87" height="495.87"
+ viewBox="0.00 0.00 282.42 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M67,-247.97C67,-242.06 67,-235.33 67,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="69.28,-228.78 67,-222.28 64.73,-228.78 69.28,-228.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M86.59,-185.97C94.24,-179.31 103.11,-171.6 111.2,-164.56"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="112.71,-166.27 116.12,-160.28 109.73,-162.83 112.71,-166.27"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M136,-123.97C136,-118.06 136,-111.33 136,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="138.28,-104.78 136,-98.28 133.73,-104.78 138.28,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M136,-61.97C136,-56.06 136,-49.33 136,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="138.28,-42.78 136,-36.28 133.73,-42.78 138.28,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n2 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M185.41,-185.97C177.76,-179.31 168.89,-171.6 160.8,-164.56"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="162.27,-162.83 155.88,-160.28 159.29,-166.27 162.27,-162.83"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M118.5,-284C118.5,-284 15.5,-284 15.5,-284 9.5,-284 3.5,-278 3.5,-272 3.5,-272 3.5,-260 3.5,-260 3.5,-254 9.5,-248 15.5,-248 15.5,-248 118.5,-248 118.5,-248 124.5,-248 130.5,-254 130.5,-260 130.5,-260 130.5,-272 130.5,-272 130.5,-278 124.5,-284 118.5,-284"/>
+<text text-anchor="middle" x="67" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Input dictionary</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M122,-222C122,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 122,-186 122,-186 128,-186 134,-192 134,-198 134,-198 134,-210 134,-210 134,-216 128,-222 122,-222"/>
+<text text-anchor="middle" x="67" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prompt template</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M183.5,-160C183.5,-160 88.5,-160 88.5,-160 82.5,-160 76.5,-154 76.5,-148 76.5,-148 76.5,-136 76.5,-136 76.5,-130 82.5,-124 88.5,-124 88.5,-124 183.5,-124 183.5,-124 189.5,-124 195.5,-130 195.5,-136 195.5,-136 195.5,-148 195.5,-148 195.5,-154 189.5,-160 183.5,-160"/>
+<text text-anchor="middle" x="136" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Model adapter</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M181.5,-98C181.5,-98 90.5,-98 90.5,-98 84.5,-98 78.5,-92 78.5,-86 78.5,-86 78.5,-74 78.5,-74 78.5,-68 84.5,-62 90.5,-62 90.5,-62 181.5,-62 181.5,-62 187.5,-62 193.5,-68 193.5,-74 193.5,-74 193.5,-86 193.5,-86 193.5,-92 187.5,-98 181.5,-98"/>
+<text text-anchor="middle" x="136" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Output parser</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M187.5,-36C187.5,-36 84.5,-36 84.5,-36 78.5,-36 72.5,-30 72.5,-24 72.5,-24 72.5,-12 72.5,-12 72.5,-6 78.5,0 84.5,0 84.5,0 187.5,0 187.5,0 193.5,0 199.5,-6 199.5,-12 199.5,-12 199.5,-24 199.5,-24 199.5,-30 193.5,-36 187.5,-36"/>
+<text text-anchor="middle" x="136" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Validated result</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M244.5,-222C244.5,-222 165.5,-222 165.5,-222 159.5,-222 153.5,-216 153.5,-210 153.5,-210 153.5,-198 153.5,-198 153.5,-192 159.5,-186 165.5,-186 165.5,-186 244.5,-186 244.5,-186 250.5,-186 256.5,-192 256.5,-198 256.5,-198 256.5,-210 256.5,-210 256.5,-216 250.5,-222 244.5,-222"/>
+<text text-anchor="middle" x="205" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Mock model</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Build a prompt-to-model-to-validated-output pipeline with a mock model first.</text><text x="68" y="719.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="743.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Tightly coupling business logic to provider-specific responses or using deprecated examples</text><text x="68" y="766.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">uncritically.</text></svg>

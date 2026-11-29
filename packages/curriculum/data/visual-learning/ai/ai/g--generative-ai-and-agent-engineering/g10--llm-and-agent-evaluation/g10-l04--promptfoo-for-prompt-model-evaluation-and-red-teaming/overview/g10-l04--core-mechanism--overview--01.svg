@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Promptfoo for prompt/model evaluation and red teaming</title><desc id="lesson-description">Promptfoo test cases → Prompt A × model → Assertions. Promptfoo test cases → Prompt B × model → Assertions. Assertions → Schema + regex + rubric → Compare failures and injection tests. Worked example: Evaluate two support prompts with regex/schema assertions and a rubric.. Caution: Storing API keys in YAML or attacking systems without authorization.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G10-L04  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Promptfoo for prompt/model evaluation and red teaming</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="272.06" y="0" width="535.87" height="505.47"
+ viewBox="0.00 0.00 334.92 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M131.22,-253.97C121.87,-247.13 111,-239.17 101.17,-231.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.43,-230.08 95.84,-228.08 99.74,-233.75 102.43,-230.08"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M177.78,-253.97C187.13,-247.13 198,-239.17 207.83,-231.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="209.26,-233.75 213.16,-228.08 206.57,-230.08 209.26,-233.75"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M95.78,-191.97C105.13,-185.13 116,-177.17 125.83,-169.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="127.26,-171.75 131.16,-166.08 124.57,-168.08 127.26,-171.75"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M154.5,-129.97C154.5,-124.06 154.5,-117.33 154.5,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="156.78,-110.78 154.5,-104.28 152.23,-110.78 156.78,-110.78"/>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M213.22,-191.97C203.87,-185.13 193,-177.17 183.17,-169.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="184.43,-168.08 177.84,-166.08 181.74,-171.75 184.43,-168.08"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M154.5,-67.78C154.5,-62.01 154.5,-55.41 154.5,-49.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="156.78,-48.82 154.5,-42.32 152.23,-48.82 156.78,-48.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M224,-290C224,-290 85,-290 85,-290 79,-290 73,-284 73,-278 73,-278 73,-266 73,-266 73,-260 79,-254 85,-254 85,-254 224,-254 224,-254 230,-254 236,-260 236,-266 236,-266 236,-278 236,-278 236,-284 230,-290 224,-290"/>
+<text text-anchor="middle" x="154.5" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Promptfoo test cases</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M133,-228C133,-228 12,-228 12,-228 6,-228 0,-222 0,-216 0,-216 0,-204 0,-204 0,-198 6,-192 12,-192 12,-192 133,-192 133,-192 139,-192 145,-198 145,-204 145,-204 145,-216 145,-216 145,-222 139,-228 133,-228"/>
+<text text-anchor="middle" x="72.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prompt A × model</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M188,-166C188,-166 121,-166 121,-166 115,-166 109,-160 109,-154 109,-154 109,-142 109,-142 109,-136 115,-130 121,-130 121,-130 188,-130 188,-130 194,-130 200,-136 200,-142 200,-142 200,-154 200,-154 200,-160 194,-166 188,-166"/>
+<text text-anchor="middle" x="154.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Assertions</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M297,-228C297,-228 176,-228 176,-228 170,-228 164,-222 164,-216 164,-216 164,-204 164,-204 164,-198 170,-192 176,-192 176,-192 297,-192 297,-192 303,-192 309,-198 309,-204 309,-204 309,-216 309,-216 309,-222 303,-228 297,-228"/>
+<text text-anchor="middle" x="236.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prompt B × model</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M238,-104C238,-104 71,-104 71,-104 65,-104 59,-98 59,-92 59,-92 59,-80 59,-80 59,-74 65,-68 71,-68 71,-68 238,-68 238,-68 244,-68 250,-74 250,-80 250,-80 250,-92 250,-92 250,-98 244,-104 238,-104"/>
+<text text-anchor="middle" x="154.5" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Schema + regex + rubric</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M225,-42C225,-42 84,-42 84,-42 78,-42 72,-36 72,-30 72,-30 72,-12 72,-12 72,-6 78,0 84,0 84,0 225,0 225,0 231,0 237,-6 237,-12 237,-12 237,-30 237,-30 237,-36 231,-42 225,-42"/>
+<text text-anchor="middle" x="154.5" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Compare failures and</text>
+<text text-anchor="middle" x="154.5" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">injection tests</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Evaluate two support prompts with regex/schema assertions and a rubric.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Storing API keys in YAML or attacking systems without authorization.</text></svg>

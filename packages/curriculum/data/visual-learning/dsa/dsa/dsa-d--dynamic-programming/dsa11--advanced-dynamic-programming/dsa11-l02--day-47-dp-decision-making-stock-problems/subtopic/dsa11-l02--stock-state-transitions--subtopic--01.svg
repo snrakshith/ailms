@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 554" width="1080" height="554" role="img" aria-labelledby="title description"><title id="title">Stock state transitions</title><desc id="description">Previous cash → Buy at price p → New hold candidate. Previous hold → Sell at price p → New cash candidate. Previous cash → Keep cash. Previous hold → Keep hold. New hold candidate → max with previous hold. New cash candidate → max with previous cash</desc><rect width="1080" height="554" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA11-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Stock state transitions</text><svg x="40.00" y="118" width="1000.00" height="403.45"
+ viewBox="0.00 0.00 626.10 252.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 241.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M273.5,-231C273.5,-231 168.5,-231 168.5,-231 162.5,-231 156.5,-225 156.5,-219 156.5,-219 156.5,-207 156.5,-207 156.5,-201 162.5,-195 168.5,-195 168.5,-195 273.5,-195 273.5,-195 279.5,-195 285.5,-201 285.5,-207 285.5,-207 285.5,-219 285.5,-219 285.5,-225 279.5,-231 273.5,-231"/>
+<text text-anchor="middle" x="221" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Previous cash</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M155,-166C155,-166 47,-166 47,-166 41,-166 35,-160 35,-154 35,-154 35,-142 35,-142 35,-136 41,-130 47,-130 47,-130 155,-130 155,-130 161,-130 167,-136 167,-142 167,-142 167,-154 167,-154 167,-160 161,-166 155,-166"/>
+<text text-anchor="middle" x="101" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Buy at price p</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M188.53,-194.95C173.59,-187.11 155.74,-177.74 140.07,-169.51"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="140.84,-167.15 133.5,-166.06 138.56,-171.49 140.84,-167.15"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M279,-166C279,-166 201,-166 201,-166 195,-166 189,-160 189,-154 189,-154 189,-142 189,-142 189,-136 195,-130 201,-130 201,-130 279,-130 279,-130 285,-130 291,-136 291,-142 291,-142 291,-154 291,-154 291,-160 285,-166 279,-166"/>
+<text text-anchor="middle" x="240" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Keep cash</text>
+</g>
+<!-- n0&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M226.19,-194.78C228.2,-188.12 230.54,-180.37 232.71,-173.16"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="235.14,-173.6 234.81,-166.19 230.45,-172.19 235.14,-173.6"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M177,-101C177,-101 25,-101 25,-101 19,-101 13,-95 13,-89 13,-89 13,-77 13,-77 13,-71 19,-65 25,-65 25,-65 177,-65 177,-65 183,-65 189,-71 189,-77 189,-77 189,-89 189,-89 189,-95 183,-101 177,-101"/>
+<text text-anchor="middle" x="101" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">New hold candidate</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M101,-129.78C101,-123.26 101,-115.69 101,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="103.45,-108.19 101,-101.19 98.55,-108.19 103.45,-108.19"/>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M190,-36C190,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 190,0 190,0 196,0 202,-6 202,-12 202,-12 202,-24 202,-24 202,-30 196,-36 190,-36"/>
+<text text-anchor="middle" x="101" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">max with previous hold</text>
+</g>
+<!-- n2&#45;&gt;n8 -->
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n8</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M101,-64.78C101,-58.26 101,-50.69 101,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="103.45,-43.19 101,-36.19 98.55,-43.19 103.45,-43.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M487,-231C487,-231 383,-231 383,-231 377,-231 371,-225 371,-219 371,-219 371,-207 371,-207 371,-201 377,-195 383,-195 383,-195 487,-195 487,-195 493,-195 499,-201 499,-207 499,-207 499,-219 499,-219 499,-225 493,-231 487,-231"/>
+<text text-anchor="middle" x="435" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Previous hold</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M469,-166C469,-166 363,-166 363,-166 357,-166 351,-160 351,-154 351,-154 351,-142 351,-142 351,-136 357,-130 363,-130 363,-130 469,-130 469,-130 475,-130 481,-136 481,-142 481,-142 481,-154 481,-154 481,-160 475,-166 469,-166"/>
+<text text-anchor="middle" x="416" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Sell at price p</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M429.81,-194.78C427.8,-188.12 425.46,-180.37 423.29,-173.16"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="425.55,-172.19 421.19,-166.19 420.86,-173.6 425.55,-172.19"/>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M592.5,-166C592.5,-166 515.5,-166 515.5,-166 509.5,-166 503.5,-160 503.5,-154 503.5,-154 503.5,-142 503.5,-142 503.5,-136 509.5,-130 515.5,-130 515.5,-130 592.5,-130 592.5,-130 598.5,-130 604.5,-136 604.5,-142 604.5,-142 604.5,-154 604.5,-154 604.5,-160 598.5,-166 592.5,-166"/>
+<text text-anchor="middle" x="554" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Keep hold</text>
+</g>
+<!-- n3&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n3&#45;&gt;n7</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M467.2,-194.95C482.02,-187.11 499.72,-177.74 515.26,-169.51"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="516.73,-171.5 521.77,-166.06 514.44,-167.17 516.73,-171.5"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M492.5,-101C492.5,-101 339.5,-101 339.5,-101 333.5,-101 327.5,-95 327.5,-89 327.5,-89 327.5,-77 327.5,-77 327.5,-71 333.5,-65 339.5,-65 339.5,-65 492.5,-65 492.5,-65 498.5,-65 504.5,-71 504.5,-77 504.5,-77 504.5,-89 504.5,-89 504.5,-95 498.5,-101 492.5,-101"/>
+<text text-anchor="middle" x="416" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">New cash candidate</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M416,-129.78C416,-123.26 416,-115.69 416,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="418.45,-108.19 416,-101.19 413.55,-108.19 418.45,-108.19"/>
+</g>
+<!-- n9 -->
+<g id="node10" class="node">
+<title>n9</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M506,-36C506,-36 326,-36 326,-36 320,-36 314,-30 314,-24 314,-24 314,-12 314,-12 314,-6 320,0 326,0 326,0 506,0 506,0 512,0 518,-6 518,-12 518,-12 518,-24 518,-24 518,-30 512,-36 506,-36"/>
+<text text-anchor="middle" x="416" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">max with previous cash</text>
+</g>
+<!-- n5&#45;&gt;n9 -->
+<g id="edge8" class="edge">
+<title>n5&#45;&gt;n9</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M416,-64.78C416,-58.26 416,-50.69 416,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="418.45,-43.19 416,-36.19 413.55,-43.19 418.45,-43.19"/>
+</g>
+</g>
+</svg>
+</svg>

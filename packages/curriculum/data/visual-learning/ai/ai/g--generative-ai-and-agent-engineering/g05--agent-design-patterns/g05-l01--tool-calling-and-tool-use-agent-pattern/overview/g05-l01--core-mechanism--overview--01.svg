@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 917" width="1080" height="917" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Tool calling and tool-use agent pattern</title><desc id="lesson-description">User asks stock → Model proposes item lookup → Validate item ID + authorization → Execute read-only tool → Structured result → Model responds. Worked example: Expose a read-only inventory lookup with typed item ID and structured result.. Caution: Executing arbitrary model-generated code or treating tool output as trusted instructions.</desc><rect x="0" y="0" width="1080" height="917" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G05-L01  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Tool calling and tool-use agent pattern</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="351.26" y="0" width="377.47" height="604.67"
+ viewBox="0.00 0.00 235.92 377.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 364.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-315.97C105,-310.06 105,-303.33 105,-296.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-296.78 105,-290.28 102.73,-296.78 107.28,-296.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-253.78C105,-248.01 105,-241.41 105,-235.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-234.82 105,-228.32 102.73,-234.82 107.28,-234.82"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-185.72C105,-179.7 105,-173.04 105,-166.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-166.78 105,-160.28 102.73,-166.78 107.28,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-123.97C105,-118.06 105,-111.33 105,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-104.78 105,-98.28 102.73,-104.78 107.28,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-61.97C105,-56.06 105,-49.33 105,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-42.78 105,-36.28 102.73,-42.78 107.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M156,-352C156,-352 54,-352 54,-352 48,-352 42,-346 42,-340 42,-340 42,-328 42,-328 42,-322 48,-316 54,-316 54,-316 156,-316 156,-316 162,-316 168,-322 168,-328 168,-328 168,-340 168,-340 168,-346 162,-352 156,-352"/>
+<text text-anchor="middle" x="105" y="-330.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">User asks stock</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M198,-290C198,-290 12,-290 12,-290 6,-290 0,-284 0,-278 0,-278 0,-266 0,-266 0,-260 6,-254 12,-254 12,-254 198,-254 198,-254 204,-254 210,-260 210,-266 210,-266 210,-278 210,-278 210,-284 204,-290 198,-290"/>
+<text text-anchor="middle" x="105" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Model proposes item lookup</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M165.5,-228C165.5,-228 44.5,-228 44.5,-228 38.5,-228 32.5,-222 32.5,-216 32.5,-216 32.5,-198 32.5,-198 32.5,-192 38.5,-186 44.5,-186 44.5,-186 165.5,-186 165.5,-186 171.5,-186 177.5,-192 177.5,-198 177.5,-198 177.5,-216 177.5,-216 177.5,-222 171.5,-228 165.5,-228"/>
+<text text-anchor="middle" x="105" y="-210.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Validate item ID +</text>
+<text text-anchor="middle" x="105" y="-196.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">authorization</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M179.5,-160C179.5,-160 30.5,-160 30.5,-160 24.5,-160 18.5,-154 18.5,-148 18.5,-148 18.5,-136 18.5,-136 18.5,-130 24.5,-124 30.5,-124 30.5,-124 179.5,-124 179.5,-124 185.5,-124 191.5,-130 191.5,-136 191.5,-136 191.5,-148 191.5,-148 191.5,-154 185.5,-160 179.5,-160"/>
+<text text-anchor="middle" x="105" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Execute read&#45;only tool</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M160,-98C160,-98 50,-98 50,-98 44,-98 38,-92 38,-86 38,-86 38,-74 38,-74 38,-68 44,-62 50,-62 50,-62 160,-62 160,-62 166,-62 172,-68 172,-74 172,-74 172,-86 172,-86 172,-92 166,-98 160,-98"/>
+<text text-anchor="middle" x="105" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Structured result</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M156.5,-36C156.5,-36 53.5,-36 53.5,-36 47.5,-36 41.5,-30 41.5,-24 41.5,-24 41.5,-12 41.5,-12 41.5,-6 47.5,0 53.5,0 53.5,0 156.5,0 156.5,0 162.5,0 168.5,-6 168.5,-12 168.5,-12 168.5,-24 168.5,-24 168.5,-30 162.5,-36 156.5,-36"/>
+<text text-anchor="middle" x="105" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Model responds</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="743.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="771.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="795.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Expose a read-only inventory lookup with typed item ID and structured result.</text><text x="68" y="828.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="852.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Executing arbitrary model-generated code or treating tool output as trusted instructions.</text></svg>

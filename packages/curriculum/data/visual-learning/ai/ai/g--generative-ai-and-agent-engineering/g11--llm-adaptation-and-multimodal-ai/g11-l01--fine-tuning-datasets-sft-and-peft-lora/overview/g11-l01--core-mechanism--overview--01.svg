@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1030" width="1080" height="1030" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Fine-tuning datasets, SFT and PEFT/LoRA</title><desc id="lesson-description">Input x → Frozen W → Sum outputs → Prediction → Loss. Input x → Trainable A (r × d) → Trainable B (d′ × r) → Sum outputs. Loss → Update A and B only. Worked example: Inspect trainable parameter counts for a small model before and after applying LoRA.. Caution: Training on benchmark answers, poor data formatting or assuming fine-tuning adds reliable current facts.</desc><rect x="0" y="0" width="1080" height="1030" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G11-L01  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Fine-tuning datasets, SFT and PEFT/LoRA</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="318.86" y="0" width="442.27" height="694.27"
+ viewBox="0.00 0.00 276.42 433.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 420.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M99.04,-371.78C87.27,-350.34 67.13,-313.67 54.07,-289.88"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="56.03,-288.74 50.91,-284.13 52.04,-290.93 56.03,-288.74"/>
+</g>
+<!-- n0&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M125.25,-371.97C131.67,-365.44 139.09,-357.89 145.9,-350.96"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="147.57,-352.51 150.5,-346.28 144.32,-349.32 147.57,-352.51"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M60.52,-247.97C67.81,-241.44 76.24,-233.89 83.98,-226.96"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="85.87,-228.32 89.2,-222.28 82.84,-224.93 85.87,-228.32"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M108.5,-185.97C108.5,-180.06 108.5,-173.33 108.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="110.78,-166.78 108.5,-160.28 106.23,-166.78 110.78,-166.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M108.5,-123.97C108.5,-118.06 108.5,-111.33 108.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="110.78,-104.78 108.5,-98.28 106.23,-104.78 110.78,-104.78"/>
+</g>
+<!-- n4&#45;&gt;n7 -->
+<g id="edge8" class="edge">
+<title>n4&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M108.5,-61.97C108.5,-56.06 108.5,-49.33 108.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="110.78,-42.78 108.5,-36.28 106.23,-42.78 110.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M170.05,-309.97C170.94,-304.06 171.95,-297.33 172.9,-290.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="175.19,-291.05 173.91,-284.28 170.69,-290.37 175.19,-291.05"/>
+</g>
+<!-- n6&#45;&gt;n2 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M157.2,-247.97C149.79,-241.44 141.24,-233.89 133.39,-226.96"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="134.47,-224.88 128.09,-222.28 131.46,-228.29 134.47,-224.88"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M130.5,-408C130.5,-408 86.5,-408 86.5,-408 80.5,-408 74.5,-402 74.5,-396 74.5,-396 74.5,-384 74.5,-384 74.5,-378 80.5,-372 86.5,-372 86.5,-372 130.5,-372 130.5,-372 136.5,-372 142.5,-378 142.5,-384 142.5,-384 142.5,-396 142.5,-396 142.5,-402 136.5,-408 130.5,-408"/>
+<text text-anchor="middle" x="108.5" y="-386.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Input x</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M71,-284C71,-284 12,-284 12,-284 6,-284 0,-278 0,-272 0,-272 0,-260 0,-260 0,-254 6,-248 12,-248 12,-248 71,-248 71,-248 77,-248 83,-254 83,-260 83,-260 83,-272 83,-272 83,-278 77,-284 71,-284"/>
+<text text-anchor="middle" x="41.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Frozen W</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M150,-222C150,-222 67,-222 67,-222 61,-222 55,-216 55,-210 55,-210 55,-198 55,-198 55,-192 61,-186 67,-186 67,-186 150,-186 150,-186 156,-186 162,-192 162,-198 162,-198 162,-210 162,-210 162,-216 156,-222 150,-222"/>
+<text text-anchor="middle" x="108.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Sum outputs</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M141,-160C141,-160 76,-160 76,-160 70,-160 64,-154 64,-148 64,-148 64,-136 64,-136 64,-130 70,-124 76,-124 76,-124 141,-124 141,-124 147,-124 153,-130 153,-136 153,-136 153,-148 153,-148 153,-154 147,-160 141,-160"/>
+<text text-anchor="middle" x="108.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prediction</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M123.5,-98C123.5,-98 93.5,-98 93.5,-98 87.5,-98 81.5,-92 81.5,-86 81.5,-86 81.5,-74 81.5,-74 81.5,-68 87.5,-62 93.5,-62 93.5,-62 123.5,-62 123.5,-62 129.5,-62 135.5,-68 135.5,-74 135.5,-74 135.5,-86 135.5,-86 135.5,-92 129.5,-98 123.5,-98"/>
+<text text-anchor="middle" x="108.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Loss</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M228,-346C228,-346 107,-346 107,-346 101,-346 95,-340 95,-334 95,-334 95,-322 95,-322 95,-316 101,-310 107,-310 107,-310 228,-310 228,-310 234,-310 240,-316 240,-322 240,-322 240,-334 240,-334 240,-340 234,-346 228,-346"/>
+<text text-anchor="middle" x="167.5" y="-324.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Trainable A (r × d)</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M238.5,-284C238.5,-284 114.5,-284 114.5,-284 108.5,-284 102.5,-278 102.5,-272 102.5,-272 102.5,-260 102.5,-260 102.5,-254 108.5,-248 114.5,-248 114.5,-248 238.5,-248 238.5,-248 244.5,-248 250.5,-254 250.5,-260 250.5,-260 250.5,-272 250.5,-272 250.5,-278 244.5,-284 238.5,-284"/>
+<text text-anchor="middle" x="176.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Trainable B (d′ × r)</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M176,-36C176,-36 41,-36 41,-36 35,-36 29,-30 29,-24 29,-24 29,-12 29,-12 29,-6 35,0 41,0 41,0 176,0 176,0 182,0 188,-6 188,-12 188,-12 188,-24 188,-24 188,-30 182,-36 176,-36"/>
+<text text-anchor="middle" x="108.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Update A and B only</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="833.272" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="861.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="885.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Inspect trainable parameter counts for a small model before and after applying LoRA.</text><text x="68" y="918.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="942.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Training on benchmark answers, poor data formatting or assuming fine-tuning adds reliable current</text><text x="68" y="965.272" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">facts.</text></svg>

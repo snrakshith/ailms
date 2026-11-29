@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Prometheus metrics and PromQL</title><desc id="lesson-description">App /metrics → Prometheus scrape → Time series → rate(errors_total[5m]) / rate(requests_total[5m]) → Error fraction. Multiple replicas → Sum rates before division. Worked example: Calculate 5xx fraction as sum(rate(errors[5m])) / sum(rate(requests[5m])) on consistent counters.. Caution: Averages obscure tail latency; dividing by zero needs explicit no-traffic handling.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF08-L01  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Prometheus metrics and PromQL</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="216.06" y="0" width="647.87" height="505.47"
+ viewBox="0.00 0.00 404.92 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M93,-253.97C93,-248.06 93,-241.33 93,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="95.28,-234.78 93,-228.28 90.73,-234.78 95.28,-234.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M93,-191.97C93,-186.06 93,-179.33 93,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="95.28,-172.78 93,-166.28 90.73,-172.78 95.28,-172.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M93,-129.78C93,-124.01 93,-117.41 93,-111.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="95.28,-110.82 93,-104.32 90.73,-110.82 95.28,-110.82"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M93,-61.72C93,-55.7 93,-49.04 93,-42.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="95.28,-42.78 93,-36.28 90.73,-42.78 95.28,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M283,-253.97C283,-248.06 283,-241.33 283,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="285.28,-234.78 283,-228.28 280.73,-234.78 285.28,-234.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M134.5,-290C134.5,-290 51.5,-290 51.5,-290 45.5,-290 39.5,-284 39.5,-278 39.5,-278 39.5,-266 39.5,-266 39.5,-260 45.5,-254 51.5,-254 51.5,-254 134.5,-254 134.5,-254 140.5,-254 146.5,-260 146.5,-266 146.5,-266 146.5,-278 146.5,-278 146.5,-284 140.5,-290 134.5,-290"/>
+<text text-anchor="middle" x="93" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">App /metrics</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M156,-228C156,-228 30,-228 30,-228 24,-228 18,-222 18,-216 18,-216 18,-204 18,-204 18,-198 24,-192 30,-192 30,-192 156,-192 156,-192 162,-192 168,-198 168,-204 168,-204 168,-216 168,-216 168,-222 162,-228 156,-228"/>
+<text text-anchor="middle" x="93" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Prometheus scrape</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M130,-166C130,-166 56,-166 56,-166 50,-166 44,-160 44,-154 44,-154 44,-142 44,-142 44,-136 50,-130 56,-130 56,-130 130,-130 130,-130 136,-130 142,-136 142,-142 142,-142 142,-154 142,-154 142,-160 136,-166 130,-166"/>
+<text text-anchor="middle" x="93" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Time series</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M174,-104C174,-104 12,-104 12,-104 6,-104 0,-98 0,-92 0,-92 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 174,-62 174,-62 180,-62 186,-68 186,-74 186,-74 186,-92 186,-92 186,-98 180,-104 174,-104"/>
+<text text-anchor="middle" x="93" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">rate(errors_total[5m]) /</text>
+<text text-anchor="middle" x="93" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">rate(requests_total[5m])</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M136,-36C136,-36 50,-36 50,-36 44,-36 38,-30 38,-24 38,-24 38,-12 38,-12 38,-6 44,0 50,0 50,0 136,0 136,0 142,0 148,-6 148,-12 148,-12 148,-24 148,-24 148,-30 142,-36 136,-36"/>
+<text text-anchor="middle" x="93" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Error fraction</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M336.5,-290C336.5,-290 229.5,-290 229.5,-290 223.5,-290 217.5,-284 217.5,-278 217.5,-278 217.5,-266 217.5,-266 217.5,-260 223.5,-254 229.5,-254 229.5,-254 336.5,-254 336.5,-254 342.5,-254 348.5,-260 348.5,-266 348.5,-266 348.5,-278 348.5,-278 348.5,-284 342.5,-290 336.5,-290"/>
+<text text-anchor="middle" x="283" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Multiple replicas</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M367,-228C367,-228 199,-228 199,-228 193,-228 187,-222 187,-216 187,-216 187,-204 187,-204 187,-198 193,-192 199,-192 199,-192 367,-192 367,-192 373,-192 379,-198 379,-204 379,-204 379,-216 379,-216 379,-222 373,-228 367,-228"/>
+<text text-anchor="middle" x="283" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Sum rates before division</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Calculate 5xx fraction as sum(rate(errors[5m])) / sum(rate(requests[5m])) on consistent counters.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Averages obscure tail latency; dividing by zero needs explicit no-traffic handling.</text></svg>

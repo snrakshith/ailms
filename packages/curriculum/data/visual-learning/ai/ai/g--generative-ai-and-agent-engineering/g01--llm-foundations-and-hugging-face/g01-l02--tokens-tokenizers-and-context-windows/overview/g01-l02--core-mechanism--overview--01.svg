@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Tokens, tokenizers and context windows</title><desc id="lesson-description">Text: hello world → Tokenizer splits into tokens → Integer token IDs → Embedding lookup → Model context. Input tokens + output reserve → Must fit context limit. Worked example: Compare token counts of code, English and multilingual text with a chosen tokenizer.. Caution: Counting words as tokens or truncating away required evidence and role markers.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G01-L02  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Tokens, tokenizers and context windows</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="211.66" y="0" width="656.67" height="505.47"
+ viewBox="0.00 0.00 410.42 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-250.78C100.5,-243.98 100.5,-236.04 100.5,-228.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-228.69 100.5,-222.19 98.23,-228.69 102.78,-228.69"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-185.97C100.5,-180.06 100.5,-173.33 100.5,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-166.78 100.5,-160.28 98.23,-166.78 102.78,-166.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-123.97C100.5,-118.06 100.5,-111.33 100.5,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-104.78 100.5,-98.28 98.23,-104.78 102.78,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M100.5,-61.97C100.5,-56.06 100.5,-49.33 100.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="102.78,-42.78 100.5,-36.28 98.23,-42.78 102.78,-42.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M300.5,-247.72C300.5,-241.7 300.5,-235.04 300.5,-228.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="302.78,-228.78 300.5,-222.28 298.23,-228.78 302.78,-228.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M154,-287C154,-287 47,-287 47,-287 41,-287 35,-281 35,-275 35,-275 35,-263 35,-263 35,-257 41,-251 47,-251 47,-251 154,-251 154,-251 160,-251 166,-257 166,-263 166,-263 166,-275 166,-275 166,-281 160,-287 154,-287"/>
+<text text-anchor="middle" x="100.5" y="-265.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Text: hello world</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M189,-222C189,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 189,-186 189,-186 195,-186 201,-192 201,-198 201,-198 201,-210 201,-210 201,-216 195,-222 189,-222"/>
+<text text-anchor="middle" x="100.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Tokenizer splits into tokens</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M156.5,-160C156.5,-160 44.5,-160 44.5,-160 38.5,-160 32.5,-154 32.5,-148 32.5,-148 32.5,-136 32.5,-136 32.5,-130 38.5,-124 44.5,-124 44.5,-124 156.5,-124 156.5,-124 162.5,-124 168.5,-130 168.5,-136 168.5,-136 168.5,-148 168.5,-148 168.5,-154 162.5,-160 156.5,-160"/>
+<text text-anchor="middle" x="100.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Integer token IDs</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M161.5,-98C161.5,-98 39.5,-98 39.5,-98 33.5,-98 27.5,-92 27.5,-86 27.5,-86 27.5,-74 27.5,-74 27.5,-68 33.5,-62 39.5,-62 39.5,-62 161.5,-62 161.5,-62 167.5,-62 173.5,-68 173.5,-74 173.5,-74 173.5,-86 173.5,-86 173.5,-92 167.5,-98 161.5,-98"/>
+<text text-anchor="middle" x="100.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Embedding lookup</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M146.5,-36C146.5,-36 54.5,-36 54.5,-36 48.5,-36 42.5,-30 42.5,-24 42.5,-24 42.5,-12 42.5,-12 42.5,-6 48.5,0 54.5,0 54.5,0 146.5,0 146.5,0 152.5,0 158.5,-6 158.5,-12 158.5,-12 158.5,-24 158.5,-24 158.5,-30 152.5,-36 146.5,-36"/>
+<text text-anchor="middle" x="100.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Model context</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M372.5,-290C372.5,-290 228.5,-290 228.5,-290 222.5,-290 216.5,-284 216.5,-278 216.5,-278 216.5,-260 216.5,-260 216.5,-254 222.5,-248 228.5,-248 228.5,-248 372.5,-248 372.5,-248 378.5,-248 384.5,-254 384.5,-260 384.5,-260 384.5,-278 384.5,-278 384.5,-284 378.5,-290 372.5,-290"/>
+<text text-anchor="middle" x="300.5" y="-272.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Input tokens + output</text>
+<text text-anchor="middle" x="300.5" y="-258.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">reserve</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M368.5,-222C368.5,-222 232.5,-222 232.5,-222 226.5,-222 220.5,-216 220.5,-210 220.5,-210 220.5,-198 220.5,-198 220.5,-192 226.5,-186 232.5,-186 232.5,-186 368.5,-186 368.5,-186 374.5,-186 380.5,-192 380.5,-198 380.5,-198 380.5,-210 380.5,-210 380.5,-216 374.5,-222 368.5,-222"/>
+<text text-anchor="middle" x="300.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Must fit context limit</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compare token counts of code, English and multilingual text with a chosen tokenizer.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Counting words as tokens or truncating away required evidence and role markers.</text></svg>

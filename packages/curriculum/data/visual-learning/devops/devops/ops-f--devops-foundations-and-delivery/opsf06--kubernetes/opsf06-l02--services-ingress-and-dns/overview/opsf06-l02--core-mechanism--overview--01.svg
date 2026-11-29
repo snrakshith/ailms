@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 709" width="1080" height="709" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Services, ingress and DNS</title><desc id="lesson-description">Client → Ingress → Service (selector app=web) → Ready endpoint Pod A. Service (selector app=web) → Ready endpoint Pod B. DNS name → Service (selector app=web). Selector mismatch → No endpoints. Worked example: A service with no matching selector has no ready endpoints even if pods are healthy.. Caution: An Ingress resource without a controller does not route traffic.</desc><rect x="0" y="0" width="1080" height="709" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF06-L02  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Services, ingress and DNS</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="182.86" y="0" width="714.27" height="396.67"
+ viewBox="0.00 0.00 446.42 247.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 234.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M127,-185.97C127,-180.06 127,-173.33 127,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="129.28,-166.78 127,-160.28 124.73,-166.78 129.28,-166.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M141.19,-123.97C146.53,-117.56 152.68,-110.18 158.36,-103.36"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="160.18,-104.73 162.6,-98.28 156.69,-101.82 160.18,-104.73"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M150.6,-61.97C139.9,-55.06 127.44,-47.03 116.21,-39.78"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="117.16,-37.69 110.47,-36.08 114.7,-41.51 117.16,-37.69"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M203.69,-61.97C214.6,-55 227.33,-46.88 238.75,-39.58"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="239.99,-41.49 244.25,-36.08 237.55,-37.66 239.99,-41.49"/>
+</g>
+<!-- n5&#45;&gt;n2 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M212.81,-123.97C207.47,-117.56 201.32,-110.18 195.64,-103.36"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="197.31,-101.82 191.4,-98.28 193.82,-104.73 197.31,-101.82"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M347,-185.97C347,-180.06 347,-173.33 347,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="349.28,-166.78 347,-160.28 344.73,-166.78 349.28,-166.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M145.5,-222C145.5,-222 108.5,-222 108.5,-222 102.5,-222 96.5,-216 96.5,-210 96.5,-210 96.5,-198 96.5,-198 96.5,-192 102.5,-186 108.5,-186 108.5,-186 145.5,-186 145.5,-186 151.5,-186 157.5,-192 157.5,-198 157.5,-198 157.5,-210 157.5,-210 157.5,-216 151.5,-222 145.5,-222"/>
+<text text-anchor="middle" x="127" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Client</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M150,-160C150,-160 104,-160 104,-160 98,-160 92,-154 92,-148 92,-148 92,-136 92,-136 92,-130 98,-124 104,-124 104,-124 150,-124 150,-124 156,-124 162,-130 162,-136 162,-136 162,-148 162,-148 162,-154 156,-160 150,-160"/>
+<text text-anchor="middle" x="127" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Ingress</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M268.5,-98C268.5,-98 85.5,-98 85.5,-98 79.5,-98 73.5,-92 73.5,-86 73.5,-86 73.5,-74 73.5,-74 73.5,-68 79.5,-62 85.5,-62 85.5,-62 268.5,-62 268.5,-62 274.5,-62 280.5,-68 280.5,-74 280.5,-74 280.5,-86 280.5,-86 280.5,-92 274.5,-98 268.5,-98"/>
+<text text-anchor="middle" x="177" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Service (selector app=web)</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M156,-36C156,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 156,0 156,0 162,0 168,-6 168,-12 168,-12 168,-24 168,-24 168,-30 162,-36 156,-36"/>
+<text text-anchor="middle" x="84" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Ready endpoint Pod A</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M343,-36C343,-36 199,-36 199,-36 193,-36 187,-30 187,-24 187,-24 187,-12 187,-12 187,-6 193,0 199,0 199,0 343,0 343,0 349,0 355,-6 355,-12 355,-12 355,-24 355,-24 355,-30 349,-36 343,-36"/>
+<text text-anchor="middle" x="271" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Ready endpoint Pod B</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M261,-160C261,-160 193,-160 193,-160 187,-160 181,-154 181,-148 181,-148 181,-136 181,-136 181,-130 187,-124 193,-124 193,-124 261,-124 261,-124 267,-124 273,-130 273,-136 273,-136 273,-148 273,-148 273,-154 267,-160 261,-160"/>
+<text text-anchor="middle" x="227" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">DNS name</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M408.5,-222C408.5,-222 285.5,-222 285.5,-222 279.5,-222 273.5,-216 273.5,-210 273.5,-210 273.5,-198 273.5,-198 273.5,-192 279.5,-186 285.5,-186 285.5,-186 408.5,-186 408.5,-186 414.5,-186 420.5,-192 420.5,-198 420.5,-198 420.5,-210 420.5,-210 420.5,-216 414.5,-222 408.5,-222"/>
+<text text-anchor="middle" x="347" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Selector mismatch</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M390,-160C390,-160 304,-160 304,-160 298,-160 292,-154 292,-148 292,-148 292,-136 292,-136 292,-130 298,-124 304,-124 304,-124 390,-124 390,-124 396,-124 402,-130 402,-136 402,-136 402,-148 402,-148 402,-154 396,-160 390,-160"/>
+<text text-anchor="middle" x="347" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">No endpoints</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="535.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="563.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="587.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A service with no matching selector has no ready endpoints even if pods are healthy.</text><text x="68" y="620.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="644.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">An Ingress resource without a controller does not route traffic.</text></svg>

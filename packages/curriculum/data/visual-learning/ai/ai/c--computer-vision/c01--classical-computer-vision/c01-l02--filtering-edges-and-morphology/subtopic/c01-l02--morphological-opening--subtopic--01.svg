@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 634" width="1080" height="634" role="img" aria-labelledby="title description"><title id="title">Morphological opening</title><desc id="description">Binary mask → Erosion removes small foreground specks → Dilation restores surviving shapes → Opened mask</desc><rect width="1080" height="634" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">C01-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Morphological opening</text><svg x="331.24" y="118" width="417.52" height="483.82"
+ viewBox="0.00 0.00 245.60 284.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 273.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M160,-263C160,-263 64,-263 64,-263 58,-263 52,-257 52,-251 52,-251 52,-239 52,-239 52,-233 58,-227 64,-227 64,-227 160,-227 160,-227 166,-227 172,-233 172,-239 172,-239 172,-251 172,-251 172,-257 166,-263 160,-263"/>
+<text text-anchor="middle" x="112" y="-241.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Binary mask</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M197.5,-198C197.5,-198 26.5,-198 26.5,-198 20.5,-198 14.5,-192 14.5,-186 14.5,-186 14.5,-158 14.5,-158 14.5,-152 20.5,-146 26.5,-146 26.5,-146 197.5,-146 197.5,-146 203.5,-146 209.5,-152 209.5,-158 209.5,-158 209.5,-186 209.5,-186 209.5,-192 203.5,-198 197.5,-198"/>
+<text text-anchor="middle" x="112" y="-177" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Erosion removes small</text>
+<text text-anchor="middle" x="112" y="-160" font-family="DejaVu Sans" font-size="15.00" fill="#193049">foreground specks</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M112,-226.81C112,-220.35 112,-212.77 112,-205.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="114.45,-205.08 112,-198.09 109.55,-205.09 114.45,-205.08"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M212,-117C212,-117 12,-117 12,-117 6,-117 0,-111 0,-105 0,-105 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 212,-65 212,-65 218,-65 224,-71 224,-77 224,-77 224,-105 224,-105 224,-111 218,-117 212,-117"/>
+<text text-anchor="middle" x="112" y="-96" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Dilation restores surviving</text>
+<text text-anchor="middle" x="112" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#193049">shapes</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M112,-145.57C112,-138.88 112,-131.57 112,-124.56"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="114.45,-124.11 112,-117.11 109.55,-124.11 114.45,-124.11"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M165,-36C165,-36 59,-36 59,-36 53,-36 47,-30 47,-24 47,-24 47,-12 47,-12 47,-6 53,0 59,0 59,0 165,0 165,0 171,0 177,-6 177,-12 177,-12 177,-24 177,-24 177,-30 171,-36 165,-36"/>
+<text text-anchor="middle" x="112" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Opened mask</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M112,-64.77C112,-57.86 112,-50.38 112,-43.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="114.45,-43.36 112,-36.36 109.55,-43.36 114.45,-43.36"/>
+</g>
+</g>
+</svg>
+</svg>

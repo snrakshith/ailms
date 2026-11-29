@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">RAG ingestion, chunking and indexing</title><desc id="lesson-description">Policy documents → Extract text + headings → Chunk with overlap → Attach source ID and tenant metadata → Embed and index. Worked example: Chunk a small set of policy documents, preserving section headings and source IDs.. Caution: Indexing private content without access metadata or dropping document boundaries.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G03-L02  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">RAG ingestion, chunking and indexing</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="351.26" y="0" width="377.47" height="505.47"
+ viewBox="0.00 0.00 235.92 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-253.97C105,-248.06 105,-241.33 105,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-234.78 105,-228.28 102.73,-234.78 107.28,-234.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-191.97C105,-186.06 105,-179.33 105,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-172.78 105,-166.28 102.73,-172.78 107.28,-172.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-129.78C105,-124.01 105,-117.41 105,-111.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-110.82 105,-104.32 102.73,-110.82 107.28,-110.82"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M105,-61.72C105,-55.7 105,-49.04 105,-42.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="107.28,-42.78 105,-36.28 102.73,-42.78 107.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M162.5,-290C162.5,-290 47.5,-290 47.5,-290 41.5,-290 35.5,-284 35.5,-278 35.5,-278 35.5,-266 35.5,-266 35.5,-260 41.5,-254 47.5,-254 47.5,-254 162.5,-254 162.5,-254 168.5,-254 174.5,-260 174.5,-266 174.5,-266 174.5,-278 174.5,-278 174.5,-284 168.5,-290 162.5,-290"/>
+<text text-anchor="middle" x="105" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Policy documents</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M183,-228C183,-228 27,-228 27,-228 21,-228 15,-222 15,-216 15,-216 15,-204 15,-204 15,-198 21,-192 27,-192 27,-192 183,-192 183,-192 189,-192 195,-198 195,-204 195,-204 195,-216 195,-216 195,-222 189,-228 183,-228"/>
+<text text-anchor="middle" x="105" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Extract text + headings</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M168,-166C168,-166 42,-166 42,-166 36,-166 30,-160 30,-154 30,-154 30,-142 30,-142 30,-136 36,-130 42,-130 42,-130 168,-130 168,-130 174,-130 180,-136 180,-142 180,-142 180,-154 180,-154 180,-160 174,-166 168,-166"/>
+<text text-anchor="middle" x="105" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Chunk with overlap</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M198,-104C198,-104 12,-104 12,-104 6,-104 0,-98 0,-92 0,-92 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 198,-62 198,-62 204,-62 210,-68 210,-74 210,-74 210,-92 210,-92 210,-98 204,-104 198,-104"/>
+<text text-anchor="middle" x="105" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Attach source ID and tenant</text>
+<text text-anchor="middle" x="105" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">metadata</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M161.5,-36C161.5,-36 48.5,-36 48.5,-36 42.5,-36 36.5,-30 36.5,-24 36.5,-24 36.5,-12 36.5,-12 36.5,-6 42.5,0 48.5,0 48.5,0 161.5,0 161.5,0 167.5,0 173.5,-6 173.5,-12 173.5,-12 173.5,-24 173.5,-24 173.5,-30 167.5,-36 161.5,-36"/>
+<text text-anchor="middle" x="105" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Embed and index</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Chunk a small set of policy documents, preserving section headings and source IDs.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Indexing private content without access metadata or dropping document boundaries.</text></svg>

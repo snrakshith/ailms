@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 742" width="1080" height="742" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Debugging, RBAC and network policy</title><desc id="lesson-description">Request → Authenticate identity → RBAC authorization. RBAC authorization → Allowed: API operation. RBAC authorization → 403: check RoleBinding. Pod traffic → NetworkPolicy → Allow matching connections only. Worked example: A 403 means authentication succeeded but authorization denied; inspect role bindings before changing permissions.. Caution: Do not grant cluster-admin to fix a narrow permission error.</desc><rect x="0" y="0" width="1080" height="742" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF06-L05  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Debugging, RBAC and network policy</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="130.06" y="0" width="819.87" height="406.27"
+ viewBox="0.00 0.00 512.42 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M183,-191.97C183,-186.06 183,-179.33 183,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="185.28,-172.78 183,-166.28 180.73,-172.78 185.28,-172.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M183,-129.78C183,-122.98 183,-115.04 183,-107.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="185.28,-107.69 183,-101.19 180.73,-107.69 185.28,-107.69"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M156.75,-64.95C144.78,-57.18 130.5,-47.9 117.92,-39.73"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="118.96,-37.69 112.27,-36.06 116.48,-41.51 118.96,-37.69"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M209.25,-64.95C221.22,-57.18 235.5,-47.9 248.08,-39.73"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="249.52,-41.51 253.73,-36.06 247.04,-37.69 249.52,-41.51"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M382,-191.97C382,-186.06 382,-179.33 382,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="384.28,-172.78 382,-166.28 379.73,-172.78 384.28,-172.78"/>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M382,-129.78C382,-124.01 382,-117.41 382,-111.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="384.28,-110.82 382,-104.32 379.73,-110.82 384.28,-110.82"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M209,-228C209,-228 157,-228 157,-228 151,-228 145,-222 145,-216 145,-216 145,-204 145,-204 145,-198 151,-192 157,-192 157,-192 209,-192 209,-192 215,-192 221,-198 221,-204 221,-204 221,-216 221,-216 221,-222 215,-228 209,-228"/>
+<text text-anchor="middle" x="183" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Request</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M252.5,-166C252.5,-166 113.5,-166 113.5,-166 107.5,-166 101.5,-160 101.5,-154 101.5,-154 101.5,-142 101.5,-142 101.5,-136 107.5,-130 113.5,-130 113.5,-130 252.5,-130 252.5,-130 258.5,-130 264.5,-136 264.5,-142 264.5,-142 264.5,-154 264.5,-154 264.5,-160 258.5,-166 252.5,-166"/>
+<text text-anchor="middle" x="183" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Authenticate identity</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M246.5,-101C246.5,-101 119.5,-101 119.5,-101 113.5,-101 107.5,-95 107.5,-89 107.5,-89 107.5,-77 107.5,-77 107.5,-71 113.5,-65 119.5,-65 119.5,-65 246.5,-65 246.5,-65 252.5,-65 258.5,-71 258.5,-77 258.5,-77 258.5,-89 258.5,-89 258.5,-95 252.5,-101 246.5,-101"/>
+<text text-anchor="middle" x="183" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">RBAC authorization</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M160,-36C160,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 160,0 160,0 166,0 172,-6 172,-12 172,-12 172,-24 172,-24 172,-30 166,-36 160,-36"/>
+<text text-anchor="middle" x="86" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Allowed: API operation</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M357,-36C357,-36 203,-36 203,-36 197,-36 191,-30 191,-24 191,-24 191,-12 191,-12 191,-6 197,0 203,0 203,0 357,0 357,0 363,0 369,-6 369,-12 369,-12 369,-24 369,-24 369,-30 363,-36 357,-36"/>
+<text text-anchor="middle" x="280" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">403: check RoleBinding</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M415,-228C415,-228 349,-228 349,-228 343,-228 337,-222 337,-216 337,-216 337,-204 337,-204 337,-198 343,-192 349,-192 349,-192 415,-192 415,-192 421,-192 427,-198 427,-204 427,-204 427,-216 427,-216 427,-222 421,-228 415,-228"/>
+<text text-anchor="middle" x="382" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Pod traffic</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M428,-166C428,-166 336,-166 336,-166 330,-166 324,-160 324,-154 324,-154 324,-142 324,-142 324,-136 330,-130 336,-130 336,-130 428,-130 428,-130 434,-130 440,-136 440,-142 440,-142 440,-154 440,-154 440,-160 434,-166 428,-166"/>
+<text text-anchor="middle" x="382" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">NetworkPolicy</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M474.5,-104C474.5,-104 289.5,-104 289.5,-104 283.5,-104 277.5,-98 277.5,-92 277.5,-92 277.5,-74 277.5,-74 277.5,-68 283.5,-62 289.5,-62 289.5,-62 474.5,-62 474.5,-62 480.5,-62 486.5,-68 486.5,-74 486.5,-74 486.5,-92 486.5,-92 486.5,-98 480.5,-104 474.5,-104"/>
+<text text-anchor="middle" x="382" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Allow matching connections</text>
+<text text-anchor="middle" x="382" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">only</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A 403 means authentication succeeded but authorization denied; inspect role bindings before changing</text><text x="68" y="620.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">permissions.</text><text x="68" y="653.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="677.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Do not grant cluster-admin to fix a narrow permission error.</text></svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 808" width="1080" height="808" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Train, validation, test and leakage</title><desc id="lesson-description">Patient IDs → Train patients → Fit model. Patient IDs → Validation patients → Tune. Patient IDs → Test patients → Final evaluation. Fit model → Tune → Final evaluation. Worked example: Split patient-level measurements by patient, not individual row.. Caution: Feature leakage from future data, repeated entities or target-derived columns.</desc><rect x="0" y="0" width="1080" height="808" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">M01-L02  /  Machine Learning</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Train, validation, test and leakage</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="237.66" y="0" width="604.67" height="495.87"
+ viewBox="0.00 0.00 377.92 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M163.2,-247.97C145.11,-240.68 123.89,-232.14 105.15,-224.59"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="105.78,-222.39 98.9,-222.08 104.08,-226.61 105.78,-222.39"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M205.5,-247.97C205.5,-242.06 205.5,-235.33 205.5,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="207.78,-228.78 205.5,-222.28 203.23,-228.78 207.78,-228.78"/>
+</g>
+<!-- n0&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M238.78,-247.76C261.87,-235.8 288.5,-222 288.5,-222 288.5,-222 292.55,-190 295.5,-166.74"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="297.77,-166.88 296.33,-160.14 293.26,-166.3 297.77,-166.88"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M67.57,-185.97C71.65,-179.69 76.35,-172.47 80.7,-165.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="82.63,-166.97 84.27,-160.28 78.82,-164.49 82.63,-166.97"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M126.73,-123.97C140.96,-116.21 157.81,-107.01 172.27,-99.12"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="173.69,-100.94 178.31,-95.83 171.51,-96.95 173.69,-100.94"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M205.5,-185.78C205.5,-164.62 205.5,-128.6 205.5,-104.8"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="207.78,-104.63 205.5,-98.13 203.23,-104.63 207.78,-104.63"/>
+</g>
+<!-- n4&#45;&gt;n6 -->
+<g id="edge8" class="edge">
+<title>n4&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M213.45,-61.97C216.26,-55.94 219.48,-49.05 222.5,-42.57"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="224.75,-43.14 225.43,-36.28 220.62,-41.21 224.75,-43.14"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M289.32,-123.78C277.9,-102.34 258.36,-65.67 245.69,-41.88"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="247.69,-40.8 242.63,-36.13 243.68,-42.94 247.69,-40.8"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M240.5,-284C240.5,-284 170.5,-284 170.5,-284 164.5,-284 158.5,-278 158.5,-272 158.5,-272 158.5,-260 158.5,-260 158.5,-254 164.5,-248 170.5,-248 170.5,-248 240.5,-248 240.5,-248 246.5,-248 252.5,-254 252.5,-260 252.5,-260 252.5,-272 252.5,-272 252.5,-278 246.5,-284 240.5,-284"/>
+<text text-anchor="middle" x="205.5" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Patient IDs</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M101,-222C101,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 101,-186 101,-186 107,-186 113,-192 113,-198 113,-198 113,-210 113,-210 113,-216 107,-222 101,-222"/>
+<text text-anchor="middle" x="56.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Train patients</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M125.5,-160C125.5,-160 65.5,-160 65.5,-160 59.5,-160 53.5,-154 53.5,-148 53.5,-148 53.5,-136 53.5,-136 53.5,-130 59.5,-124 65.5,-124 65.5,-124 125.5,-124 125.5,-124 131.5,-124 137.5,-130 137.5,-136 137.5,-136 137.5,-148 137.5,-148 137.5,-154 131.5,-160 125.5,-160"/>
+<text text-anchor="middle" x="95.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Fit model</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M267,-222C267,-222 144,-222 144,-222 138,-222 132,-216 132,-210 132,-210 132,-198 132,-198 132,-192 138,-186 144,-186 144,-186 267,-186 267,-186 273,-186 279,-192 279,-198 279,-198 279,-210 279,-210 279,-216 273,-222 267,-222"/>
+<text text-anchor="middle" x="205.5" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Validation patients</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M220.5,-98C220.5,-98 190.5,-98 190.5,-98 184.5,-98 178.5,-92 178.5,-86 178.5,-86 178.5,-74 178.5,-74 178.5,-68 184.5,-62 190.5,-62 190.5,-62 220.5,-62 220.5,-62 226.5,-62 232.5,-68 232.5,-74 232.5,-74 232.5,-86 232.5,-86 232.5,-92 226.5,-98 220.5,-98"/>
+<text text-anchor="middle" x="205.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Tune</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M340,-160C340,-160 257,-160 257,-160 251,-160 245,-154 245,-148 245,-148 245,-136 245,-136 245,-130 251,-124 257,-124 257,-124 340,-124 340,-124 346,-124 352,-130 352,-136 352,-136 352,-148 352,-148 352,-154 346,-160 340,-160"/>
+<text text-anchor="middle" x="298.5" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Test patients</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M285.5,-36C285.5,-36 181.5,-36 181.5,-36 175.5,-36 169.5,-30 169.5,-24 169.5,-24 169.5,-12 169.5,-12 169.5,-6 175.5,0 181.5,0 181.5,0 285.5,0 285.5,0 291.5,0 297.5,-6 297.5,-12 297.5,-12 297.5,-24 297.5,-24 297.5,-30 291.5,-36 285.5,-36"/>
+<text text-anchor="middle" x="233.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Final evaluation</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Split patient-level measurements by patient, not individual row.</text><text x="68" y="719.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="743.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Feature leakage from future data, repeated entities or target-derived columns.</text></svg>

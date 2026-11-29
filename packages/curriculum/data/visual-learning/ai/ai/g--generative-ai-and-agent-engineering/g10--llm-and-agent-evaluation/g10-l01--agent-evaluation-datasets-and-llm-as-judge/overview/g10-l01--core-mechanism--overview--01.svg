@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 742" width="1080" height="742" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Agent evaluation, datasets and LLM-as-judge</title><desc id="lesson-description">Held-out answers → Human ratings → Agreement analysis. Held-out answers → LLM judge + rubric → Agreement analysis → Inspect disagreement and bias. Worked example: Compare an answer judge with human labels and measure agreement on a held-out set.. Caution: Using the same model as generator and uncalibrated sole evaluator or exposing private traces to judges.</desc><rect x="0" y="0" width="1080" height="742" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G10-L01  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Agent evaluation, datasets and LLM-as-judge</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Architecture &amp; decisions</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="288.46" y="0" width="503.07" height="406.27"
+ viewBox="0.00 0.00 314.42 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M115.14,-191.97C106.44,-185.19 96.34,-177.32 87.18,-170.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="88.44,-168.28 81.91,-166.08 85.64,-171.87 88.44,-168.28"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M158.86,-191.97C167.56,-185.19 177.66,-177.32 186.82,-170.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="188.36,-171.87 192.09,-166.08 185.56,-168.28 188.36,-171.87"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M81.86,-129.97C90.56,-123.19 100.66,-115.32 109.82,-108.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="111.36,-109.87 115.09,-104.08 108.56,-106.28 111.36,-109.87"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M137,-67.78C137,-62.01 137,-55.41 137,-49.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="139.28,-48.82 137,-42.32 134.73,-48.82 139.28,-48.82"/>
+</g>
+<!-- n3&#45;&gt;n2 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M192.14,-129.97C183.44,-123.19 173.34,-115.32 164.18,-108.18"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="165.44,-106.28 158.91,-104.08 162.64,-109.87 165.44,-106.28"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M194,-228C194,-228 80,-228 80,-228 74,-228 68,-222 68,-216 68,-216 68,-204 68,-204 68,-198 74,-192 80,-192 80,-192 194,-192 194,-192 200,-192 206,-198 206,-204 206,-204 206,-216 206,-216 206,-222 200,-228 194,-228"/>
+<text text-anchor="middle" x="137" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Held&#45;out answers</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M108,-166C108,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-142 0,-142 0,-136 6,-130 12,-130 12,-130 108,-130 108,-130 114,-130 120,-136 120,-142 120,-142 120,-154 120,-154 120,-160 114,-166 108,-166"/>
+<text text-anchor="middle" x="60" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Human ratings</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M202,-104C202,-104 72,-104 72,-104 66,-104 60,-98 60,-92 60,-92 60,-80 60,-80 60,-74 66,-68 72,-68 72,-68 202,-68 202,-68 208,-68 214,-74 214,-80 214,-80 214,-92 214,-92 214,-98 208,-104 202,-104"/>
+<text text-anchor="middle" x="137" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Agreement analysis</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M276.5,-166C276.5,-166 151.5,-166 151.5,-166 145.5,-166 139.5,-160 139.5,-154 139.5,-154 139.5,-142 139.5,-142 139.5,-136 145.5,-130 151.5,-130 151.5,-130 276.5,-130 276.5,-130 282.5,-130 288.5,-136 288.5,-142 288.5,-142 288.5,-154 288.5,-154 288.5,-160 282.5,-166 276.5,-166"/>
+<text text-anchor="middle" x="214" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">LLM judge + rubric</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M223,-42C223,-42 51,-42 51,-42 45,-42 39,-36 39,-30 39,-30 39,-12 39,-12 39,-6 45,0 51,0 51,0 223,0 223,0 229,0 235,-6 235,-12 235,-12 235,-30 235,-30 235,-36 229,-42 223,-42"/>
+<text text-anchor="middle" x="137" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Inspect disagreement and</text>
+<text text-anchor="middle" x="137" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">bias</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Compare an answer judge with human labels and measure agreement on a held-out set.</text><text x="68" y="630.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="654.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Using the same model as generator and uncalibrated sole evaluator or exposing private traces to</text><text x="68" y="677.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">judges.</text></svg>

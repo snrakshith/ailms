@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 808" width="1080" height="808" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Recursion, invariants and correctness</title><desc id="lesson-description">sum([2,4,6], n=3) → 6 + sum(n=2) → 6 + 4 + sum(n=1) → 6 + 4 + 2 + sum(n=0) → 6 + 4 + 2 + 0 = 12. Worked example: For sum of prefix, recurse on length n-1, base n=0.. Caution: Missing base case or nondecreasing argument can overflow the stack.</desc><rect x="0" y="0" width="1080" height="808" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA00-L03  /  Programming foundations</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Recursion, invariants and correctness</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="380.06" y="0" width="319.87" height="495.87"
+ viewBox="0.00 0.00 199.92 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M87,-247.97C87,-242.06 87,-235.33 87,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="89.28,-228.78 87,-222.28 84.73,-228.78 89.28,-228.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M87,-185.97C87,-180.06 87,-173.33 87,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="89.28,-166.78 87,-160.28 84.73,-166.78 89.28,-166.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M87,-123.97C87,-118.06 87,-111.33 87,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="89.28,-104.78 87,-98.28 84.73,-104.78 89.28,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M87,-61.97C87,-56.06 87,-49.33 87,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="89.28,-42.78 87,-36.28 84.73,-42.78 89.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M146,-284C146,-284 28,-284 28,-284 22,-284 16,-278 16,-272 16,-272 16,-260 16,-260 16,-254 22,-248 28,-248 28,-248 146,-248 146,-248 152,-248 158,-254 158,-260 158,-260 158,-272 158,-272 158,-278 152,-284 146,-284"/>
+<text text-anchor="middle" x="87" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">sum([2,4,6], n=3)</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M133.5,-222C133.5,-222 40.5,-222 40.5,-222 34.5,-222 28.5,-216 28.5,-210 28.5,-210 28.5,-198 28.5,-198 28.5,-192 34.5,-186 40.5,-186 40.5,-186 133.5,-186 133.5,-186 139.5,-186 145.5,-192 145.5,-198 145.5,-198 145.5,-210 145.5,-210 145.5,-216 139.5,-222 133.5,-222"/>
+<text text-anchor="middle" x="87" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">6 + sum(n=2)</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M148,-160C148,-160 26,-160 26,-160 20,-160 14,-154 14,-148 14,-148 14,-136 14,-136 14,-130 20,-124 26,-124 26,-124 148,-124 148,-124 154,-124 160,-130 160,-136 160,-136 160,-148 160,-148 160,-154 154,-160 148,-160"/>
+<text text-anchor="middle" x="87" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">6 + 4 + sum(n=1)</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M162,-98C162,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 162,-62 162,-62 168,-62 174,-68 174,-74 174,-74 174,-86 174,-86 174,-92 168,-98 162,-98"/>
+<text text-anchor="middle" x="87" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">6 + 4 + 2 + sum(n=0)</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M151.5,-36C151.5,-36 22.5,-36 22.5,-36 16.5,-36 10.5,-30 10.5,-24 10.5,-24 10.5,-12 10.5,-12 10.5,-6 16.5,0 22.5,0 22.5,0 151.5,0 151.5,0 157.5,0 163.5,-6 163.5,-12 163.5,-12 163.5,-24 163.5,-24 163.5,-30 157.5,-36 151.5,-36"/>
+<text text-anchor="middle" x="87" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">6 + 4 + 2 + 0 = 12</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">For sum of prefix, recurse on length n-1, base n=0.</text><text x="68" y="719.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="743.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Missing base case or nondecreasing argument can overflow the stack.</text></svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 808" width="1080" height="808" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 56 — Bit Manipulation</title><desc id="lesson-description">0 XOR 4 = 4 → 4 XOR 1 = 5 → 5 XOR 4 = 1 → 1 XOR 2 = 3 → 3 XOR 2 = 1. Worked example: [4,1,4,2,2] returns 1.. Caution: The guarantee fails for arbitrary occurrence counts.</desc><rect x="0" y="0" width="1080" height="808" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA13-L01  /  Optimization &amp; interview mastery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 56 — Bit Manipulation</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="436.06" y="0" width="207.87" height="495.87"
+ viewBox="0.00 0.00 129.92 309.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 296.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M52,-247.97C52,-242.06 52,-235.33 52,-228.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="54.28,-228.78 52,-222.28 49.73,-228.78 54.28,-228.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M52,-185.97C52,-180.06 52,-173.33 52,-166.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="54.28,-166.78 52,-160.28 49.73,-166.78 54.28,-166.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M52,-123.97C52,-118.06 52,-111.33 52,-104.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="54.28,-104.78 52,-98.28 49.73,-104.78 54.28,-104.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M52,-61.97C52,-56.06 52,-49.33 52,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="54.28,-42.78 52,-36.28 49.73,-42.78 54.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M92,-284C92,-284 12,-284 12,-284 6,-284 0,-278 0,-272 0,-272 0,-260 0,-260 0,-254 6,-248 12,-248 12,-248 92,-248 92,-248 98,-248 104,-254 104,-260 104,-260 104,-272 104,-272 104,-278 98,-284 92,-284"/>
+<text text-anchor="middle" x="52" y="-262.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">0 XOR 4 = 4</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M92,-222C92,-222 12,-222 12,-222 6,-222 0,-216 0,-210 0,-210 0,-198 0,-198 0,-192 6,-186 12,-186 12,-186 92,-186 92,-186 98,-186 104,-192 104,-198 104,-198 104,-210 104,-210 104,-216 98,-222 92,-222"/>
+<text text-anchor="middle" x="52" y="-200.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">4 XOR 1 = 5</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M92,-160C92,-160 12,-160 12,-160 6,-160 0,-154 0,-148 0,-148 0,-136 0,-136 0,-130 6,-124 12,-124 12,-124 92,-124 92,-124 98,-124 104,-130 104,-136 104,-136 104,-148 104,-148 104,-154 98,-160 92,-160"/>
+<text text-anchor="middle" x="52" y="-138.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">5 XOR 4 = 1</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M92,-98C92,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 92,-62 92,-62 98,-62 104,-68 104,-74 104,-74 104,-86 104,-86 104,-92 98,-98 92,-98"/>
+<text text-anchor="middle" x="52" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">1 XOR 2 = 3</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M92,-36C92,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 92,0 92,0 98,0 104,-6 104,-12 104,-12 104,-24 104,-24 104,-30 98,-36 92,-36"/>
+<text text-anchor="middle" x="52" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">3 XOR 2 = 1</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="634.8720000000001" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="662.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="686.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">[4,1,4,2,2] returns 1.</text><text x="68" y="719.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="743.8720000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">The guarantee fails for arbitrary occurrence counts.</text></svg>

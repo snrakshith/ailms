@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 745" width="1080" height="745" role="img" aria-labelledby="title description"><title id="title">Signature identity</title><desc id="description">Image digest → Sign with authorized identity → Signature and certificate evidence. Deploy request → Verify digest and identity policy. Signature and certificate evidence → Verify digest and identity policy → Allow only verified artifact</desc><rect width="1080" height="745" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">OPSS06-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Signature identity</text><svg x="188.44" y="118" width="703.12" height="594.32"
+ viewBox="0.00 0.00 413.60 349.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 338.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M172.5,-328C172.5,-328 72.5,-328 72.5,-328 66.5,-328 60.5,-322 60.5,-316 60.5,-316 60.5,-304 60.5,-304 60.5,-298 66.5,-292 72.5,-292 72.5,-292 172.5,-292 172.5,-292 178.5,-292 184.5,-298 184.5,-304 184.5,-304 184.5,-316 184.5,-316 184.5,-322 178.5,-328 172.5,-328"/>
+<text text-anchor="middle" x="122.5" y="-306.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Image digest</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M233,-263C233,-263 12,-263 12,-263 6,-263 0,-257 0,-251 0,-251 0,-239 0,-239 0,-233 6,-227 12,-227 12,-227 233,-227 233,-227 239,-227 245,-233 245,-239 245,-239 245,-251 245,-251 245,-257 239,-263 233,-263"/>
+<text text-anchor="middle" x="122.5" y="-241.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Sign with authorized identity</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M122.5,-291.78C122.5,-285.26 122.5,-277.69 122.5,-270.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="124.95,-270.19 122.5,-263.19 120.05,-270.19 124.95,-270.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M217,-198C217,-198 28,-198 28,-198 22,-198 16,-192 16,-186 16,-186 16,-158 16,-158 16,-152 22,-146 28,-146 28,-146 217,-146 217,-146 223,-146 229,-152 229,-158 229,-158 229,-186 229,-186 229,-192 223,-198 217,-198"/>
+<text text-anchor="middle" x="122.5" y="-177" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Signature and certificate</text>
+<text text-anchor="middle" x="122.5" y="-160" font-family="DejaVu Sans" font-size="15.00" fill="#193049">evidence</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M122.5,-226.81C122.5,-220.35 122.5,-212.77 122.5,-205.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="124.95,-205.08 122.5,-198.09 120.05,-205.09 124.95,-205.08"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M317.5,-117C317.5,-117 125.5,-117 125.5,-117 119.5,-117 113.5,-111 113.5,-105 113.5,-105 113.5,-77 113.5,-77 113.5,-71 119.5,-65 125.5,-65 125.5,-65 317.5,-65 317.5,-65 323.5,-65 329.5,-71 329.5,-77 329.5,-77 329.5,-105 329.5,-105 329.5,-111 323.5,-117 317.5,-117"/>
+<text text-anchor="middle" x="221.5" y="-96" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Verify digest and identity</text>
+<text text-anchor="middle" x="221.5" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#193049">policy</text>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M154.1,-145.79C163.65,-138.16 174.24,-129.72 184.13,-121.82"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="185.92,-123.53 189.86,-117.24 182.86,-119.7 185.92,-123.53"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M380,-190C380,-190 263,-190 263,-190 257,-190 251,-184 251,-178 251,-178 251,-166 251,-166 251,-160 257,-154 263,-154 263,-154 380,-154 380,-154 386,-154 392,-160 392,-166 392,-166 392,-178 392,-178 392,-184 386,-190 380,-190"/>
+<text text-anchor="middle" x="321.5" y="-168.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Deploy request</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M299.8,-153.86C287.94,-144.49 272.91,-132.61 259.19,-121.78"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="260.42,-119.63 253.41,-117.21 257.39,-123.47 260.42,-119.63"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M321.5,-36C321.5,-36 121.5,-36 121.5,-36 115.5,-36 109.5,-30 109.5,-24 109.5,-24 109.5,-12 109.5,-12 109.5,-6 115.5,0 121.5,0 121.5,0 321.5,0 321.5,0 327.5,0 333.5,-6 333.5,-12 333.5,-12 333.5,-24 333.5,-24 333.5,-30 327.5,-36 321.5,-36"/>
+<text text-anchor="middle" x="221.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Allow only verified artifact</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M221.5,-64.77C221.5,-57.86 221.5,-50.38 221.5,-43.52"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="223.95,-43.36 221.5,-36.36 219.05,-43.36 223.95,-43.36"/>
+</g>
+</g>
+</svg>
+</svg>

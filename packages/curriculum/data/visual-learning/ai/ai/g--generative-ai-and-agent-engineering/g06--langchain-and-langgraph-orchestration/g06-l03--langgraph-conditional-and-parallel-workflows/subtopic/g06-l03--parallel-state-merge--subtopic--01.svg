@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 487" width="1080" height="487" role="img" aria-labelledby="title description"><title id="title">Parallel state merge</title><desc id="description">Graph state → Branch A writes results [a]. Graph state → Branch B writes results [b]. Branch A writes results [a] → Reducer combines [a,b]. Branch B writes results [b] → Reducer combines [a,b] → Join node. Concurrent writes → Require compatible reducer</desc><rect width="1080" height="487" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G06-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Parallel state merge</text><svg x="40.00" y="118" width="1000.00" height="336.53"
+ viewBox="0.00 0.00 750.60 252.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 241.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M280.5,-231C280.5,-231 190.5,-231 190.5,-231 184.5,-231 178.5,-225 178.5,-219 178.5,-219 178.5,-207 178.5,-207 178.5,-201 184.5,-195 190.5,-195 190.5,-195 280.5,-195 280.5,-195 286.5,-195 292.5,-201 292.5,-207 292.5,-207 292.5,-219 292.5,-219 292.5,-225 286.5,-231 280.5,-231"/>
+<text text-anchor="middle" x="235.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Graph state</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M213,-166C213,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-142 0,-142 0,-136 6,-130 12,-130 12,-130 213,-130 213,-130 219,-130 225,-136 225,-142 225,-142 225,-154 225,-154 225,-160 219,-166 213,-166"/>
+<text text-anchor="middle" x="112.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Branch A writes results [a]</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M202.21,-194.95C186.76,-187.04 168.28,-177.57 152.11,-169.29"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="153.16,-167.07 145.81,-166.06 150.93,-171.43 153.16,-167.07"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M460,-166C460,-166 259,-166 259,-166 253,-166 247,-160 247,-154 247,-154 247,-142 247,-142 247,-136 253,-130 259,-130 259,-130 460,-130 460,-130 466,-130 472,-136 472,-142 472,-142 472,-154 472,-154 472,-160 466,-166 460,-166"/>
+<text text-anchor="middle" x="359.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Branch B writes results [b]</text>
+</g>
+<!-- n0&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M269.06,-194.95C284.63,-187.04 303.27,-177.57 319.56,-169.29"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="320.79,-171.42 325.92,-166.06 318.57,-167.05 320.79,-171.42"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M325.5,-101C325.5,-101 145.5,-101 145.5,-101 139.5,-101 133.5,-95 133.5,-89 133.5,-89 133.5,-77 133.5,-77 133.5,-71 139.5,-65 145.5,-65 145.5,-65 325.5,-65 325.5,-65 331.5,-65 337.5,-71 337.5,-77 337.5,-77 337.5,-89 337.5,-89 337.5,-95 331.5,-101 325.5,-101"/>
+<text text-anchor="middle" x="235.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Reducer combines [a,b]</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M145.79,-129.95C161.24,-122.04 179.72,-112.57 195.89,-104.29"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="197.07,-106.43 202.19,-101.06 194.84,-102.07 197.07,-106.43"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M325.94,-129.95C310.37,-122.04 291.73,-112.57 275.44,-104.29"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="276.43,-102.05 269.08,-101.06 274.21,-106.42 276.43,-102.05"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M271.5,-36C271.5,-36 199.5,-36 199.5,-36 193.5,-36 187.5,-30 187.5,-24 187.5,-24 187.5,-12 187.5,-12 187.5,-6 193.5,0 199.5,0 199.5,0 271.5,0 271.5,0 277.5,0 283.5,-6 283.5,-12 283.5,-12 283.5,-24 283.5,-24 283.5,-30 277.5,-36 271.5,-36"/>
+<text text-anchor="middle" x="235.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Join node</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M235.5,-64.78C235.5,-58.26 235.5,-50.69 235.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="237.95,-43.19 235.5,-36.19 233.05,-43.19 237.95,-43.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M679.5,-231C679.5,-231 543.5,-231 543.5,-231 537.5,-231 531.5,-225 531.5,-219 531.5,-219 531.5,-207 531.5,-207 531.5,-201 537.5,-195 543.5,-195 543.5,-195 679.5,-195 679.5,-195 685.5,-195 691.5,-201 691.5,-207 691.5,-207 691.5,-219 691.5,-219 691.5,-225 685.5,-231 679.5,-231"/>
+<text text-anchor="middle" x="611.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Concurrent writes</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M717,-166C717,-166 506,-166 506,-166 500,-166 494,-160 494,-154 494,-154 494,-142 494,-142 494,-136 500,-130 506,-130 506,-130 717,-130 717,-130 723,-130 729,-136 729,-142 729,-142 729,-154 729,-154 729,-160 723,-166 717,-166"/>
+<text text-anchor="middle" x="611.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Require compatible reducer</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M611.5,-194.78C611.5,-188.26 611.5,-180.69 611.5,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="613.95,-173.19 611.5,-166.19 609.05,-173.19 613.95,-173.19"/>
+</g>
+</g>
+</svg>
+</svg>

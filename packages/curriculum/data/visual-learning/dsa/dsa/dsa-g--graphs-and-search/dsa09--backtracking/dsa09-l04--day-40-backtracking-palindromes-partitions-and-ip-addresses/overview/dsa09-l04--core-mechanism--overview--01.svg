@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 661" width="1080" height="661" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Day 40 — Backtracking: Palindromes, Partitions &amp; IP Addresses</title><desc id="lesson-description">aab → a / ab → a / a / b. aab → aa / b. Only recurse on palindromic prefixes; two valid partitions.. Worked example: aab gives [a,a,b] and [aa,b].. Caution: Memoizing solely by index is fine for decision/count but not a mutable output path.</desc><rect x="0" y="0" width="1080" height="661" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">DSA09-L04  /  Graphs &amp; search</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Day 40 — Backtracking: Palindromes, Partitions &amp; IP</text><text x="48" y="117" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Addresses</text><text x="48" y="141" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Palindrome partition: aab</text><line x1="48" y1="155" x2="1032" y2="155" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,163)"><svg x="358.90" y="0" width="362.21" height="314.74"
+ viewBox="0.00 0.00 226.38 196.71" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 183.75)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M90.39,-132.95C83.17,-124.12 74.36,-113.34 67.03,-104.38"/>
+</g>
+<!-- n0&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M118.53,-132.95C125.89,-124.12 134.87,-113.34 142.34,-104.38"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M52.33,-65.32C52.33,-57.27 52.33,-47.91 52.33,-39.87"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" cx="104.33" cy="-150.99" rx="33.47" ry="19.6"/>
+<text text-anchor="middle" x="104.33" y="-147.59" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">aab</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<ellipse fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" cx="52.33" cy="-85.4" rx="43.27" ry="19.6"/>
+<text text-anchor="middle" x="52.33" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">a / ab</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="52.33" cy="-19.8" rx="52.15" ry="19.6"/>
+<text text-anchor="middle" x="52.33" y="-16.4" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">a / a / b</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<ellipse fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" cx="157.33" cy="-85.4" rx="43.27" ry="19.6"/>
+<text text-anchor="middle" x="157.33" y="-82" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">aa / b</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="487.73600000000005" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="515.7360000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="539.7360000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Only recurse on palindromic prefixes; two valid partitions.</text><text x="68" y="572.7360000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="596.7360000000001" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Memoizing solely by index is fine for decision/count but not a mutable output path.</text></svg>

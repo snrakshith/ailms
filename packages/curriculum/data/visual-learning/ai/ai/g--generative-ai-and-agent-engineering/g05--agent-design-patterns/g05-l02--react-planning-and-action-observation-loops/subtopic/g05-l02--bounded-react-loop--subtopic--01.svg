@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 568" width="1080" height="568" role="img" aria-labelledby="title description"><title id="title">Bounded react loop</title><desc id="description">Task → Choose action → Tool observation → Check completion. Check completion → Need more work: budget remains → Choose action. Check completion → Complete: answer. Check completion → Budget exhausted: stop safely</desc><rect width="1080" height="568" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">G05-L02 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Bounded react loop</text><svg x="40.00" y="118" width="1000.00" height="417.57"
+ viewBox="0.00 0.00 760.60 317.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 306.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M273,-296C273,-296 238,-296 238,-296 232,-296 226,-290 226,-284 226,-284 226,-272 226,-272 226,-266 232,-260 238,-260 238,-260 273,-260 273,-260 279,-260 285,-266 285,-272 285,-272 285,-284 285,-284 285,-290 279,-296 273,-296"/>
+<text text-anchor="middle" x="255.5" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Task</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M309.5,-231C309.5,-231 201.5,-231 201.5,-231 195.5,-231 189.5,-225 189.5,-219 189.5,-219 189.5,-207 189.5,-207 189.5,-201 195.5,-195 201.5,-195 201.5,-195 309.5,-195 309.5,-195 315.5,-195 321.5,-201 321.5,-207 321.5,-207 321.5,-219 321.5,-219 321.5,-225 315.5,-231 309.5,-231"/>
+<text text-anchor="middle" x="255.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Choose action</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M255.5,-259.78C255.5,-253.26 255.5,-245.69 255.5,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="257.95,-238.19 255.5,-231.19 253.05,-238.19 257.95,-238.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M375,-166C375,-166 250,-166 250,-166 244,-166 238,-160 238,-154 238,-154 238,-142 238,-142 238,-136 244,-130 250,-130 250,-130 375,-130 375,-130 381,-130 387,-136 387,-142 387,-142 387,-154 387,-154 387,-160 381,-166 375,-166"/>
+<text text-anchor="middle" x="312.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Tool observation</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M271.08,-194.78C277.48,-187.7 285,-179.39 291.86,-171.82"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="294.06,-173.03 296.94,-166.19 290.43,-169.74 294.06,-173.03"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M417.5,-101C417.5,-101 279.5,-101 279.5,-101 273.5,-101 267.5,-95 267.5,-89 267.5,-89 267.5,-77 267.5,-77 267.5,-71 273.5,-65 279.5,-65 279.5,-65 417.5,-65 417.5,-65 423.5,-65 429.5,-71 429.5,-77 429.5,-77 429.5,-89 429.5,-89 429.5,-95 423.5,-101 417.5,-101"/>
+<text text-anchor="middle" x="348.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Check completion</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M322.34,-129.78C326.23,-122.98 330.76,-115.04 334.95,-107.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="337.33,-108.49 338.67,-101.19 333.07,-106.06 337.33,-108.49"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M265,-36C265,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 265,0 265,0 271,0 277,-6 277,-12 277,-12 277,-24 277,-24 277,-30 271,-36 265,-36"/>
+<text text-anchor="middle" x="138.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Need more work: budget remains</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M291.67,-64.95C264.01,-56.65 230.65,-46.64 202.13,-38.09"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="202.78,-35.73 195.37,-36.06 201.38,-40.42 202.78,-35.73"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M449.5,-36C449.5,-36 311.5,-36 311.5,-36 305.5,-36 299.5,-30 299.5,-24 299.5,-24 299.5,-12 299.5,-12 299.5,-6 305.5,0 311.5,0 311.5,0 449.5,0 449.5,0 455.5,0 461.5,-6 461.5,-12 461.5,-12 461.5,-24 461.5,-24 461.5,-30 455.5,-36 449.5,-36"/>
+<text text-anchor="middle" x="380.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Complete: answer</text>
+</g>
+<!-- n3&#45;&gt;n5 -->
+<g id="edge6" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M357.24,-64.78C360.7,-57.98 364.73,-50.04 368.46,-42.71"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="370.78,-43.54 371.77,-36.19 366.41,-41.33 370.78,-43.54"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M727,-36C727,-36 496,-36 496,-36 490,-36 484,-30 484,-24 484,-24 484,-12 484,-12 484,-6 490,0 496,0 496,0 727,0 727,0 733,0 739,-6 739,-12 739,-12 739,-24 739,-24 739,-30 733,-36 727,-36"/>
+<text text-anchor="middle" x="611.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Budget exhausted: stop safely</text>
+</g>
+<!-- n3&#45;&gt;n6 -->
+<g id="edge7" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M419.67,-64.95C454.76,-56.55 497.15,-46.39 533.16,-37.77"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="534.03,-40.08 540.27,-36.06 532.89,-35.31 534.03,-40.08"/>
+</g>
+<!-- n4&#45;&gt;n1 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M148.88,-36.15C172.36,-74.93 227.5,-166 227.5,-166 227.5,-166 234.34,-177.24 241.26,-188.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="239.34,-190.17 245.07,-194.87 243.53,-187.62 239.34,-190.17"/>
+</g>
+</g>
+</svg>
+</svg>

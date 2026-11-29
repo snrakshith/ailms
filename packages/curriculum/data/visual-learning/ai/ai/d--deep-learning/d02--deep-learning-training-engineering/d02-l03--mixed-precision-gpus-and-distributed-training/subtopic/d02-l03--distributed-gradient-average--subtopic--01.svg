@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580" role="img" aria-labelledby="title description"><title id="title">Distributed gradient average</title><desc id="description">Replica 1: gradient 2 → All-reduce sum = 8. Replica 2: gradient 6 → All-reduce sum = 8 → Divide by 2: gradient 4 → Same update on both replicas</desc><rect width="1080" height="580" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">D02-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Distributed gradient average</text><svg x="191.84" y="118" width="696.32" height="429.42"
+ viewBox="0.00 0.00 409.60 252.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 241.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M171,-231C171,-231 12,-231 12,-231 6,-231 0,-225 0,-219 0,-219 0,-207 0,-207 0,-201 6,-195 12,-195 12,-195 171,-195 171,-195 177,-195 183,-201 183,-207 183,-207 183,-219 183,-219 183,-225 177,-231 171,-231"/>
+<text text-anchor="middle" x="91.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Replica 1: gradient 2</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M267,-166C267,-166 120,-166 120,-166 114,-166 108,-160 108,-154 108,-154 108,-142 108,-142 108,-136 114,-130 120,-130 120,-130 267,-130 267,-130 273,-130 279,-136 279,-142 279,-142 279,-154 279,-154 279,-160 273,-166 267,-166"/>
+<text text-anchor="middle" x="193.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">All&#45;reduce sum = 8</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M119.1,-194.95C131.58,-187.25 146.43,-178.07 159.58,-169.95"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="161.21,-171.83 165.88,-166.06 158.63,-167.66 161.21,-171.83"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M281.5,-101C281.5,-101 105.5,-101 105.5,-101 99.5,-101 93.5,-95 93.5,-89 93.5,-89 93.5,-77 93.5,-77 93.5,-71 99.5,-65 105.5,-65 105.5,-65 281.5,-65 281.5,-65 287.5,-65 293.5,-71 293.5,-77 293.5,-77 293.5,-89 293.5,-89 293.5,-95 287.5,-101 281.5,-101"/>
+<text text-anchor="middle" x="193.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Divide by 2: gradient 4</text>
+</g>
+<!-- n1&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M193.5,-129.78C193.5,-123.26 193.5,-115.69 193.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="195.95,-108.19 193.5,-101.19 191.05,-108.19 195.95,-108.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M376,-231C376,-231 217,-231 217,-231 211,-231 205,-225 205,-219 205,-219 205,-207 205,-207 205,-201 211,-195 217,-195 217,-195 376,-195 376,-195 382,-195 388,-201 388,-207 388,-207 388,-219 388,-219 388,-225 382,-231 376,-231"/>
+<text text-anchor="middle" x="296.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Replica 2: gradient 6</text>
+</g>
+<!-- n2&#45;&gt;n1 -->
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M268.63,-194.95C255.92,-187.18 240.76,-177.9 227.39,-169.73"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="228.65,-167.62 221.4,-166.06 226.09,-171.8 228.65,-167.62"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M307.5,-36C307.5,-36 79.5,-36 79.5,-36 73.5,-36 67.5,-30 67.5,-24 67.5,-24 67.5,-12 67.5,-12 67.5,-6 73.5,0 79.5,0 79.5,0 307.5,0 307.5,0 313.5,0 319.5,-6 319.5,-12 319.5,-12 319.5,-24 319.5,-24 319.5,-30 313.5,-36 307.5,-36"/>
+<text text-anchor="middle" x="193.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Same update on both replicas</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M193.5,-64.78C193.5,-58.26 193.5,-50.69 193.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="195.95,-43.19 193.5,-36.19 191.05,-43.19 195.95,-43.19"/>
+</g>
+</g>
+</svg>
+</svg>

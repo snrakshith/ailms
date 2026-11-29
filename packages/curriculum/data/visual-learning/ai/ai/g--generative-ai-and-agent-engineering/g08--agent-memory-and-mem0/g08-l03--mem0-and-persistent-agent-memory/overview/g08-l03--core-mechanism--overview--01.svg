@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 742" width="1080" height="742" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Mem0 and persistent agent memory</title><desc id="lesson-description">Authorized preference → Mem0 add with user ID → Persistent store + index. Follow-up query → Mem0 search scoped to same user → Relevant preference → Context builder. Worked example: Add a user-authorized preference under a test user ID and retrieve it for a later query.. Caution: Using defaults without understanding external data flow, retaining sensitive data or failing to remove stale memory.</desc><rect x="0" y="0" width="1080" height="742" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G08-L03  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Mem0 and persistent agent memory</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="183.26" y="0" width="713.47" height="406.27"
+ viewBox="0.00 0.00 445.92 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M91,-191.78C91,-184.98 91,-177.04 91,-169.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="93.28,-169.69 91,-163.19 88.73,-169.69 93.28,-169.69"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M91,-126.78C91,-119.98 91,-112.04 91,-104.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="93.28,-104.69 91,-98.19 88.73,-104.69 93.28,-104.69"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M309,-191.78C309,-186.01 309,-179.41 309,-173.07"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="311.28,-172.82 309,-166.32 306.73,-172.82 311.28,-172.82"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M309,-123.72C309,-117.7 309,-111.04 309,-104.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="311.28,-104.78 309,-98.28 306.73,-104.78 311.28,-104.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M309,-61.97C309,-56.06 309,-49.33 309,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="311.28,-42.78 309,-36.28 306.73,-42.78 311.28,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M164,-228C164,-228 18,-228 18,-228 12,-228 6,-222 6,-216 6,-216 6,-204 6,-204 6,-198 12,-192 18,-192 18,-192 164,-192 164,-192 170,-192 176,-198 176,-204 176,-204 176,-216 176,-216 176,-222 170,-228 164,-228"/>
+<text text-anchor="middle" x="91" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Authorized preference</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M167,-163C167,-163 15,-163 15,-163 9,-163 3,-157 3,-151 3,-151 3,-139 3,-139 3,-133 9,-127 15,-127 15,-127 167,-127 167,-127 173,-127 179,-133 179,-139 179,-139 179,-151 179,-151 179,-157 173,-163 167,-163"/>
+<text text-anchor="middle" x="91" y="-141.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Mem0 add with user ID</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M170,-98C170,-98 12,-98 12,-98 6,-98 0,-92 0,-86 0,-86 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 170,-62 170,-62 176,-62 182,-68 182,-74 182,-74 182,-86 182,-86 182,-92 176,-98 170,-98"/>
+<text text-anchor="middle" x="91" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Persistent store + index</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M360.5,-228C360.5,-228 257.5,-228 257.5,-228 251.5,-228 245.5,-222 245.5,-216 245.5,-216 245.5,-204 245.5,-204 245.5,-198 251.5,-192 257.5,-192 257.5,-192 360.5,-192 360.5,-192 366.5,-192 372.5,-198 372.5,-204 372.5,-204 372.5,-216 372.5,-216 372.5,-222 366.5,-228 360.5,-228"/>
+<text text-anchor="middle" x="309" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Follow&#45;up query</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M408,-166C408,-166 210,-166 210,-166 204,-166 198,-160 198,-154 198,-154 198,-136 198,-136 198,-130 204,-124 210,-124 210,-124 408,-124 408,-124 414,-124 420,-130 420,-136 420,-136 420,-154 420,-154 420,-160 414,-166 408,-166"/>
+<text text-anchor="middle" x="309" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Mem0 search scoped to same</text>
+<text text-anchor="middle" x="309" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">user</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M375.5,-98C375.5,-98 242.5,-98 242.5,-98 236.5,-98 230.5,-92 230.5,-86 230.5,-86 230.5,-74 230.5,-74 230.5,-68 236.5,-62 242.5,-62 242.5,-62 375.5,-62 375.5,-62 381.5,-62 387.5,-68 387.5,-74 387.5,-74 387.5,-86 387.5,-86 387.5,-92 381.5,-98 375.5,-98"/>
+<text text-anchor="middle" x="309" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Relevant preference</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M359,-36C359,-36 259,-36 259,-36 253,-36 247,-30 247,-24 247,-24 247,-12 247,-12 247,-6 253,0 259,0 259,0 359,0 359,0 365,0 371,-6 371,-12 371,-12 371,-24 371,-24 371,-30 365,-36 359,-36"/>
+<text text-anchor="middle" x="309" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Context builder</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="171" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Add a user-authorized preference under a test user ID and retrieve it for a later query.</text><text x="68" y="630.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="654.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Using defaults without understanding external data flow, retaining sensitive data or failing to</text><text x="68" y="677.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">remove stale memory.</text></svg>

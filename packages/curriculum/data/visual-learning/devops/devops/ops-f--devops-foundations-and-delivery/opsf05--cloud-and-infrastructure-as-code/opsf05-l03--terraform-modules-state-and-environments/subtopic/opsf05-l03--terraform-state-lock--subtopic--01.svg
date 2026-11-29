@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 614" width="1080" height="614" role="img" aria-labelledby="title description"><title id="title">Terraform state lock</title><desc id="description">Engineer A → Acquire backend lock → Apply reviewed plan → Release lock. Engineer B → Lock held: wait or stop. Release lock → Engineer B acquires lock. Backend → Encrypted versioned state</desc><rect width="1080" height="614" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">OPSF05-L03 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Terraform state lock</text><svg x="40.00" y="118" width="1000.00" height="463.58"
+ viewBox="0.00 0.00 685.10 317.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 306.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M149,-296C149,-296 64,-296 64,-296 58,-296 52,-290 52,-284 52,-284 52,-272 52,-272 52,-266 58,-260 64,-260 64,-260 149,-260 149,-260 155,-260 161,-266 161,-272 161,-272 161,-284 161,-284 161,-290 155,-296 149,-296"/>
+<text text-anchor="middle" x="106.5" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Engineer A</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M188,-231C188,-231 25,-231 25,-231 19,-231 13,-225 13,-219 13,-219 13,-207 13,-207 13,-201 19,-195 25,-195 25,-195 188,-195 188,-195 194,-195 200,-201 200,-207 200,-207 200,-219 200,-219 200,-225 194,-231 188,-231"/>
+<text text-anchor="middle" x="106.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Acquire backend lock</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M106.5,-259.78C106.5,-253.26 106.5,-245.69 106.5,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="108.95,-238.19 106.5,-231.19 104.05,-238.19 108.95,-238.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M184.5,-166C184.5,-166 28.5,-166 28.5,-166 22.5,-166 16.5,-160 16.5,-154 16.5,-154 16.5,-142 16.5,-142 16.5,-136 22.5,-130 28.5,-130 28.5,-130 184.5,-130 184.5,-130 190.5,-130 196.5,-136 196.5,-142 196.5,-142 196.5,-154 196.5,-154 196.5,-160 190.5,-166 184.5,-166"/>
+<text text-anchor="middle" x="106.5" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Apply reviewed plan</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M106.5,-194.78C106.5,-188.26 106.5,-180.69 106.5,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="108.95,-173.19 106.5,-166.19 104.05,-173.19 108.95,-173.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M154.5,-101C154.5,-101 58.5,-101 58.5,-101 52.5,-101 46.5,-95 46.5,-89 46.5,-89 46.5,-77 46.5,-77 46.5,-71 52.5,-65 58.5,-65 58.5,-65 154.5,-65 154.5,-65 160.5,-65 166.5,-71 166.5,-77 166.5,-77 166.5,-89 166.5,-89 166.5,-95 160.5,-101 154.5,-101"/>
+<text text-anchor="middle" x="106.5" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Release lock</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M106.5,-129.78C106.5,-123.26 106.5,-115.69 106.5,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="108.95,-108.19 106.5,-101.19 104.05,-108.19 108.95,-108.19"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M201,-36C201,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 201,0 201,0 207,0 213,-6 213,-12 213,-12 213,-24 213,-24 213,-30 207,-36 201,-36"/>
+<text text-anchor="middle" x="106.5" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Engineer B acquires lock</text>
+</g>
+<!-- n3&#45;&gt;n6 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M106.5,-64.78C106.5,-58.26 106.5,-50.69 106.5,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="108.95,-43.19 106.5,-36.19 104.05,-43.19 108.95,-43.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M362,-296C362,-296 277,-296 277,-296 271,-296 265,-290 265,-284 265,-284 265,-272 265,-272 265,-266 271,-260 277,-260 277,-260 362,-260 362,-260 368,-260 374,-266 374,-272 374,-272 374,-284 374,-284 374,-290 368,-296 362,-296"/>
+<text text-anchor="middle" x="319.5" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Engineer B</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M405.5,-231C405.5,-231 233.5,-231 233.5,-231 227.5,-231 221.5,-225 221.5,-219 221.5,-219 221.5,-207 221.5,-207 221.5,-201 227.5,-195 233.5,-195 233.5,-195 405.5,-195 405.5,-195 411.5,-195 417.5,-201 417.5,-207 417.5,-207 417.5,-219 417.5,-219 417.5,-225 411.5,-231 405.5,-231"/>
+<text text-anchor="middle" x="319.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Lock held: wait or stop</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge4" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M319.5,-259.78C319.5,-253.26 319.5,-245.69 319.5,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="321.95,-238.19 319.5,-231.19 317.05,-238.19 321.95,-238.19"/>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M585,-296C585,-296 518,-296 518,-296 512,-296 506,-290 506,-284 506,-284 506,-272 506,-272 506,-266 512,-260 518,-260 518,-260 585,-260 585,-260 591,-260 597,-266 597,-272 597,-272 597,-284 597,-284 597,-290 591,-296 585,-296"/>
+<text text-anchor="middle" x="551.5" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Backend</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M651.5,-231C651.5,-231 451.5,-231 451.5,-231 445.5,-231 439.5,-225 439.5,-219 439.5,-219 439.5,-207 439.5,-207 439.5,-201 445.5,-195 451.5,-195 451.5,-195 651.5,-195 651.5,-195 657.5,-195 663.5,-201 663.5,-207 663.5,-207 663.5,-219 663.5,-219 663.5,-225 657.5,-231 651.5,-231"/>
+<text text-anchor="middle" x="551.5" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Encrypted versioned state</text>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge6" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M551.5,-259.78C551.5,-253.26 551.5,-245.69 551.5,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="553.95,-238.19 551.5,-231.19 549.05,-238.19 553.95,-238.19"/>
+</g>
+</g>
+</svg>
+</svg>

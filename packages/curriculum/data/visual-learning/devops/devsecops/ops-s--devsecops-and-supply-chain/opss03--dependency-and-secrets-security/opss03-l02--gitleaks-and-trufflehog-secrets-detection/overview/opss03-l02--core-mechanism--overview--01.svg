@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 818" width="1080" height="818" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Gitleaks and TruffleHog secrets detection</title><desc id="lesson-description">Commit or repo history → Gitleaks / TruffleHog → Potential secret match → Verify safely. Verify safely → Real exposure: revoke / rotate. Verify safely → Training fixture: document false positive. Worked example: A fake fixture matches a training rule, demonstrating detection without real credentials.. Caution: Deleting a secret from the latest commit does not revoke it or remove older copies.</desc><rect x="0" y="0" width="1080" height="818" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSS03-L02  /  DevSecOps &amp; supply chain</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Gitleaks and TruffleHog secrets detection</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="203.66" y="0" width="672.67" height="505.47"
+ viewBox="0.00 0.00 420.42 315.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 302.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M192,-253.97C192,-248.06 192,-241.33 192,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="194.28,-234.78 192,-228.28 189.73,-234.78 194.28,-234.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M192,-191.97C192,-186.06 192,-179.33 192,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="194.28,-172.78 192,-166.28 189.73,-172.78 194.28,-172.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M192,-129.97C192,-124.06 192,-117.33 192,-110.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="194.28,-110.78 192,-104.28 189.73,-110.78 194.28,-110.78"/>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M164.13,-67.95C152.97,-61.12 139.91,-53.14 127.85,-45.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="128.75,-43.65 122.02,-42.2 126.38,-47.53 128.75,-43.65"/>
+</g>
+<!-- n3&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M220.14,-67.95C231.41,-61.12 244.59,-53.14 256.77,-45.76"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="258.28,-47.51 262.66,-42.2 255.92,-43.62 258.28,-47.51"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M268,-290C268,-290 116,-290 116,-290 110,-290 104,-284 104,-278 104,-278 104,-266 104,-266 104,-260 110,-254 116,-254 116,-254 268,-254 268,-254 274,-254 280,-260 280,-266 280,-266 280,-278 280,-278 280,-284 274,-290 268,-290"/>
+<text text-anchor="middle" x="192" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Commit or repo history</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M258,-228C258,-228 126,-228 126,-228 120,-228 114,-222 114,-216 114,-216 114,-204 114,-204 114,-198 120,-192 126,-192 126,-192 258,-192 258,-192 264,-192 270,-198 270,-204 270,-204 270,-216 270,-216 270,-222 264,-228 258,-228"/>
+<text text-anchor="middle" x="192" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Gitleaks / TruffleHog</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M266.5,-166C266.5,-166 117.5,-166 117.5,-166 111.5,-166 105.5,-160 105.5,-154 105.5,-154 105.5,-142 105.5,-142 105.5,-136 111.5,-130 117.5,-130 117.5,-130 266.5,-130 266.5,-130 272.5,-130 278.5,-136 278.5,-142 278.5,-142 278.5,-154 278.5,-154 278.5,-160 272.5,-166 266.5,-166"/>
+<text text-anchor="middle" x="192" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Potential secret match</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M232,-104C232,-104 152,-104 152,-104 146,-104 140,-98 140,-92 140,-92 140,-80 140,-80 140,-74 146,-68 152,-68 152,-68 232,-68 232,-68 238,-68 244,-74 244,-80 244,-80 244,-92 244,-92 244,-98 238,-104 232,-104"/>
+<text text-anchor="middle" x="192" y="-82.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Verify safely</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M166,-42C166,-42 12,-42 12,-42 6,-42 0,-36 0,-30 0,-30 0,-12 0,-12 0,-6 6,0 12,0 12,0 166,0 166,0 172,0 178,-6 178,-12 178,-12 178,-30 178,-30 178,-36 172,-42 166,-42"/>
+<text text-anchor="middle" x="89" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Real exposure: revoke /</text>
+<text text-anchor="middle" x="89" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">rotate</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M382.5,-42C382.5,-42 209.5,-42 209.5,-42 203.5,-42 197.5,-36 197.5,-30 197.5,-30 197.5,-12 197.5,-12 197.5,-6 203.5,0 209.5,0 209.5,0 382.5,0 382.5,0 388.5,0 394.5,-6 394.5,-12 394.5,-12 394.5,-30 394.5,-30 394.5,-36 388.5,-42 382.5,-42"/>
+<text text-anchor="middle" x="296" y="-24.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Training fixture: document</text>
+<text text-anchor="middle" x="296" y="-10.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">false positive</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="644.472" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="672.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="696.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A fake fixture matches a training rule, demonstrating detection without real credentials.</text><text x="68" y="729.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="753.472" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Deleting a secret from the latest commit does not revoke it or remove older copies.</text></svg>

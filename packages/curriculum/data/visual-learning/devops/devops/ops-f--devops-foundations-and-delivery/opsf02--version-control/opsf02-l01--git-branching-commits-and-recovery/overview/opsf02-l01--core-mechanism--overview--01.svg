@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 719" width="1080" height="719" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">Git branching, commits and recovery</title><desc id="lesson-description">main: A → Commit B (faulty) → Commit C: revert B → Shared history preserved. Commit B (faulty) → Avoid rewriting shared history. Worked example: A faulty shared commit should usually be reverted, not force-pushed away.. Caution: Avoid destructive reset on shared branches or unsaved working trees.</desc><rect x="0" y="0" width="1080" height="719" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">OPSF02-L01  /  DevOps foundations &amp; delivery</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">Git branching, commits and recovery</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Process &amp; data flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="231.26" y="0" width="617.47" height="406.27"
+ viewBox="0.00 0.00 385.92 253.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 240.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M184.5,-191.97C184.5,-186.06 184.5,-179.33 184.5,-172.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="186.78,-172.78 184.5,-166.28 182.23,-172.78 186.78,-172.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M159.91,-129.78C148.99,-122.15 136.05,-113.08 124.57,-105.05"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="125.69,-103.06 119.06,-101.19 123.08,-106.79 125.69,-103.06"/>
+</g>
+<!-- n1&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M209.09,-129.78C218.75,-123.02 230.01,-115.14 240.43,-107.85"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="241.77,-109.69 245.79,-104.1 239.16,-105.96 241.77,-109.69"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M94.5,-64.78C94.5,-57.98 94.5,-50.04 94.5,-42.71"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="96.78,-42.69 94.5,-36.19 92.23,-42.69 96.78,-42.69"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M209.5,-228C209.5,-228 159.5,-228 159.5,-228 153.5,-228 147.5,-222 147.5,-216 147.5,-216 147.5,-204 147.5,-204 147.5,-198 153.5,-192 159.5,-192 159.5,-192 209.5,-192 209.5,-192 215.5,-192 221.5,-198 221.5,-204 221.5,-204 221.5,-216 221.5,-216 221.5,-222 215.5,-228 209.5,-228"/>
+<text text-anchor="middle" x="184.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">main: A</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M242.5,-166C242.5,-166 126.5,-166 126.5,-166 120.5,-166 114.5,-160 114.5,-154 114.5,-154 114.5,-142 114.5,-142 114.5,-136 120.5,-130 126.5,-130 126.5,-130 242.5,-130 242.5,-130 248.5,-130 254.5,-136 254.5,-142 254.5,-142 254.5,-154 254.5,-154 254.5,-160 248.5,-166 242.5,-166"/>
+<text text-anchor="middle" x="184.5" y="-144.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Commit B (faulty)</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M157.5,-101C157.5,-101 31.5,-101 31.5,-101 25.5,-101 19.5,-95 19.5,-89 19.5,-89 19.5,-77 19.5,-77 19.5,-71 25.5,-65 31.5,-65 31.5,-65 157.5,-65 157.5,-65 163.5,-65 169.5,-71 169.5,-77 169.5,-77 169.5,-89 169.5,-89 169.5,-95 163.5,-101 157.5,-101"/>
+<text text-anchor="middle" x="94.5" y="-79.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Commit C: revert B</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M177,-36C177,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 177,0 177,0 183,0 189,-6 189,-12 189,-12 189,-24 189,-24 189,-30 183,-36 177,-36"/>
+<text text-anchor="middle" x="94.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Shared history preserved</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M348,-104C348,-104 201,-104 201,-104 195,-104 189,-98 189,-92 189,-92 189,-74 189,-74 189,-68 195,-62 201,-62 201,-62 348,-62 348,-62 354,-62 360,-68 360,-74 360,-74 360,-92 360,-92 360,-98 354,-104 348,-104"/>
+<text text-anchor="middle" x="274.5" y="-86.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Avoid rewriting shared</text>
+<text text-anchor="middle" x="274.5" y="-72.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">history</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="545.2719999999999" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="573.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="597.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">A faulty shared commit should usually be reverted, not force-pushed away.</text><text x="68" y="630.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="654.2719999999999" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Avoid destructive reset on shared branches or unsaved working trees.</text></svg>

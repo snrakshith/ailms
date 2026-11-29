@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 911" width="1080" height="911" role="img" aria-labelledby="title description"><title id="title">Kahn cycle detection</title><desc id="description">A→B, B→C → Indegrees 0,1,1 → Queue A → Process A: B indegree 0 → Process B: C indegree 0 → Process C → Processed 3 of 3. Directed cycle → Queue exhausts early → Cycle exists</desc><rect width="1080" height="911" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">DSA08-L04 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Kahn cycle detection</text><svg x="193.54" y="118" width="692.92" height="760.92"
+ viewBox="0.00 0.00 407.60 447.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 436.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M141.5,-426C141.5,-426 62.5,-426 62.5,-426 56.5,-426 50.5,-420 50.5,-414 50.5,-414 50.5,-402 50.5,-402 50.5,-396 56.5,-390 62.5,-390 62.5,-390 141.5,-390 141.5,-390 147.5,-390 153.5,-396 153.5,-402 153.5,-402 153.5,-414 153.5,-414 153.5,-420 147.5,-426 141.5,-426"/>
+<text text-anchor="middle" x="102" y="-404.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">A→B, B→C</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M162,-361C162,-361 42,-361 42,-361 36,-361 30,-355 30,-349 30,-349 30,-337 30,-337 30,-331 36,-325 42,-325 42,-325 162,-325 162,-325 168,-325 174,-331 174,-337 174,-337 174,-349 174,-349 174,-355 168,-361 162,-361"/>
+<text text-anchor="middle" x="102" y="-339.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Indegrees 0,1,1</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M102,-389.78C102,-383.26 102,-375.69 102,-368.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="104.45,-368.19 102,-361.19 99.55,-368.19 104.45,-368.19"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M135.5,-296C135.5,-296 68.5,-296 68.5,-296 62.5,-296 56.5,-290 56.5,-284 56.5,-284 56.5,-272 56.5,-272 56.5,-266 62.5,-260 68.5,-260 68.5,-260 135.5,-260 135.5,-260 141.5,-260 147.5,-266 147.5,-272 147.5,-272 147.5,-284 147.5,-284 147.5,-290 141.5,-296 135.5,-296"/>
+<text text-anchor="middle" x="102" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Queue A</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M102,-324.78C102,-318.26 102,-310.69 102,-303.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="104.45,-303.19 102,-296.19 99.55,-303.19 104.45,-303.19"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M191.5,-231C191.5,-231 12.5,-231 12.5,-231 6.5,-231 0.5,-225 0.5,-219 0.5,-219 0.5,-207 0.5,-207 0.5,-201 6.5,-195 12.5,-195 12.5,-195 191.5,-195 191.5,-195 197.5,-195 203.5,-201 203.5,-207 203.5,-207 203.5,-219 203.5,-219 203.5,-225 197.5,-231 191.5,-231"/>
+<text text-anchor="middle" x="102" y="-209.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Process A: B indegree 0</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M102,-259.78C102,-253.26 102,-245.69 102,-238.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="104.45,-238.19 102,-231.19 99.55,-238.19 104.45,-238.19"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M192,-166C192,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-142 0,-142 0,-136 6,-130 12,-130 12,-130 192,-130 192,-130 198,-130 204,-136 204,-142 204,-142 204,-154 204,-154 204,-160 198,-166 192,-166"/>
+<text text-anchor="middle" x="102" y="-144.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Process B: C indegree 0</text>
+</g>
+<!-- n3&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M102,-194.78C102,-188.26 102,-180.69 102,-173.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="104.45,-173.19 102,-166.19 99.55,-173.19 104.45,-173.19"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M139,-101C139,-101 65,-101 65,-101 59,-101 53,-95 53,-89 53,-89 53,-77 53,-77 53,-71 59,-65 65,-65 65,-65 139,-65 139,-65 145,-65 151,-71 151,-77 151,-77 151,-89 151,-89 151,-95 145,-101 139,-101"/>
+<text text-anchor="middle" x="102" y="-79.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Process C</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M102,-129.78C102,-123.26 102,-115.69 102,-108.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="104.45,-108.19 102,-101.19 99.55,-108.19 104.45,-108.19"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M164.5,-36C164.5,-36 39.5,-36 39.5,-36 33.5,-36 27.5,-30 27.5,-24 27.5,-24 27.5,-12 27.5,-12 27.5,-6 33.5,0 39.5,0 39.5,0 164.5,0 164.5,0 170.5,0 176.5,-6 176.5,-12 176.5,-12 176.5,-24 176.5,-24 176.5,-30 170.5,-36 164.5,-36"/>
+<text text-anchor="middle" x="102" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Processed 3 of 3</text>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M102,-64.78C102,-58.26 102,-50.69 102,-43.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="104.45,-43.19 102,-36.19 99.55,-43.19 104.45,-43.19"/>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M346,-426C346,-426 236,-426 236,-426 230,-426 224,-420 224,-414 224,-414 224,-402 224,-402 224,-396 230,-390 236,-390 236,-390 346,-390 346,-390 352,-390 358,-396 358,-402 358,-402 358,-414 358,-414 358,-420 352,-426 346,-426"/>
+<text text-anchor="middle" x="291" y="-404.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Directed cycle</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M374,-361C374,-361 208,-361 208,-361 202,-361 196,-355 196,-349 196,-349 196,-337 196,-337 196,-331 202,-325 208,-325 208,-325 374,-325 374,-325 380,-325 386,-331 386,-337 386,-337 386,-349 386,-349 386,-355 380,-361 374,-361"/>
+<text text-anchor="middle" x="291" y="-339.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Queue exhausts early</text>
+</g>
+<!-- n7&#45;&gt;n8 -->
+<g id="edge7" class="edge">
+<title>n7&#45;&gt;n8</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M291,-389.78C291,-383.26 291,-375.69 291,-368.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="293.45,-368.19 291,-361.19 288.55,-368.19 293.45,-368.19"/>
+</g>
+<!-- n9 -->
+<g id="node10" class="node">
+<title>n9</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M337,-296C337,-296 245,-296 245,-296 239,-296 233,-290 233,-284 233,-284 233,-272 233,-272 233,-266 239,-260 245,-260 245,-260 337,-260 337,-260 343,-260 349,-266 349,-272 349,-272 349,-284 349,-284 349,-290 343,-296 337,-296"/>
+<text text-anchor="middle" x="291" y="-274.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Cycle exists</text>
+</g>
+<!-- n8&#45;&gt;n9 -->
+<g id="edge8" class="edge">
+<title>n8&#45;&gt;n9</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M291,-324.78C291,-318.26 291,-310.69 291,-303.61"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="293.45,-303.19 291,-296.19 288.55,-303.19 293.45,-303.19"/>
+</g>
+</g>
+</svg>
+</svg>

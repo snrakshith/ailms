@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 694" width="1080" height="694" role="img" aria-labelledby="title description"><title id="title">Aws network egress</title><desc id="description">Internet → Public load balancer → Private app subnet. Private app subnet → VPC endpoint for supported service. Private app subnet → NAT gateway in public subnet → Internet egress. Security groups → Restrict inbound and outbound paths</desc><rect width="1080" height="694" fill="#ffffff"/><text x="36" y="35" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#087c74" text-anchor="start">OPSF05-L01 / SUBTOPIC</text><text x="36" y="76" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#193049" text-anchor="start">Aws network egress</text><svg x="40.00" y="118" width="1000.00" height="543.62"
+ viewBox="0.00 0.00 643.10 349.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 338.8)">
+<title>G</title>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M280.5,-328C280.5,-328 217.5,-328 217.5,-328 211.5,-328 205.5,-322 205.5,-316 205.5,-316 205.5,-304 205.5,-304 205.5,-298 211.5,-292 217.5,-292 217.5,-292 280.5,-292 280.5,-292 286.5,-292 292.5,-298 292.5,-304 292.5,-304 292.5,-316 292.5,-316 292.5,-322 286.5,-328 280.5,-328"/>
+<text text-anchor="middle" x="249" y="-306.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Internet</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M326.5,-255C326.5,-255 171.5,-255 171.5,-255 165.5,-255 159.5,-249 159.5,-243 159.5,-243 159.5,-231 159.5,-231 159.5,-225 165.5,-219 171.5,-219 171.5,-219 326.5,-219 326.5,-219 332.5,-219 338.5,-225 338.5,-231 338.5,-231 338.5,-243 338.5,-243 338.5,-249 332.5,-255 326.5,-255"/>
+<text text-anchor="middle" x="249" y="-233.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Public load balancer</text>
+</g>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M249,-291.81C249,-282.92 249,-271.91 249,-262.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="251.45,-262.03 249,-255.03 246.55,-262.03 251.45,-262.03"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M321,-182C321,-182 177,-182 177,-182 171,-182 165,-176 165,-170 165,-170 165,-158 165,-158 165,-152 171,-146 177,-146 177,-146 321,-146 321,-146 327,-146 333,-152 333,-158 333,-158 333,-170 333,-170 333,-176 327,-182 321,-182"/>
+<text text-anchor="middle" x="249" y="-160.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Private app subnet</text>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M249,-218.81C249,-209.92 249,-198.91 249,-189.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="251.45,-189.03 249,-182.03 246.55,-189.03 251.45,-189.03"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M222,-117C222,-117 12,-117 12,-117 6,-117 0,-111 0,-105 0,-105 0,-77 0,-77 0,-71 6,-65 12,-65 12,-65 222,-65 222,-65 228,-65 234,-71 234,-77 234,-77 234,-105 234,-105 234,-111 228,-117 222,-117"/>
+<text text-anchor="middle" x="117" y="-96" font-family="DejaVu Sans" font-size="15.00" fill="#193049">VPC endpoint for supported</text>
+<text text-anchor="middle" x="117" y="-79" font-family="DejaVu Sans" font-size="15.00" fill="#193049">service</text>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M217.38,-145.99C203.18,-138.35 186.02,-129.12 169.94,-120.48"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="170.93,-118.22 163.6,-117.07 168.61,-122.54 170.93,-118.22"/>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M494,-109C494,-109 268,-109 268,-109 262,-109 256,-103 256,-97 256,-97 256,-85 256,-85 256,-79 262,-73 268,-73 268,-73 494,-73 494,-73 500,-73 506,-79 506,-85 506,-85 506,-97 506,-97 506,-103 500,-109 494,-109"/>
+<text text-anchor="middle" x="381" y="-87.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">NAT gateway in public subnet</text>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M280.62,-145.99C299.34,-135.92 323.18,-123.1 342.93,-112.48"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="344.18,-114.59 349.18,-109.11 341.86,-110.27 344.18,-114.59"/>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M439,-36C439,-36 323,-36 323,-36 317,-36 311,-30 311,-24 311,-24 311,-12 311,-12 311,-6 317,0 323,0 323,0 439,0 439,0 445,0 451,-6 451,-12 451,-12 451,-24 451,-24 451,-30 445,-36 439,-36"/>
+<text text-anchor="middle" x="381" y="-14.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Internet egress</text>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M381,-72.81C381,-63.92 381,-52.91 381,-43.17"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="383.45,-43.03 381,-36.03 378.55,-43.03 383.45,-43.03"/>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M551.5,-328C551.5,-328 430.5,-328 430.5,-328 424.5,-328 418.5,-322 418.5,-316 418.5,-316 418.5,-304 418.5,-304 418.5,-298 424.5,-292 430.5,-292 430.5,-292 551.5,-292 551.5,-292 557.5,-292 563.5,-298 563.5,-304 563.5,-304 563.5,-316 563.5,-316 563.5,-322 557.5,-328 551.5,-328"/>
+<text text-anchor="middle" x="491" y="-306.5" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Security groups</text>
+</g>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<path fill="#edf4fa" stroke="#7496b6" d="M609.5,-263C609.5,-263 372.5,-263 372.5,-263 366.5,-263 360.5,-257 360.5,-251 360.5,-251 360.5,-223 360.5,-223 360.5,-217 366.5,-211 372.5,-211 372.5,-211 609.5,-211 609.5,-211 615.5,-211 621.5,-217 621.5,-223 621.5,-223 621.5,-251 621.5,-251 621.5,-257 615.5,-263 609.5,-263"/>
+<text text-anchor="middle" x="491" y="-242" font-family="DejaVu Sans" font-size="15.00" fill="#193049">Restrict inbound and outbound</text>
+<text text-anchor="middle" x="491" y="-225" font-family="DejaVu Sans" font-size="15.00" fill="#193049">paths</text>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#53748f" stroke-width="1.5" d="M491,-291.81C491,-285.35 491,-277.77 491,-270.37"/>
+<polygon fill="#53748f" stroke="#53748f" stroke-width="1.5" points="493.45,-270.08 491,-263.09 488.55,-270.09 493.45,-270.08"/>
+</g>
+</g>
+</svg>
+</svg>

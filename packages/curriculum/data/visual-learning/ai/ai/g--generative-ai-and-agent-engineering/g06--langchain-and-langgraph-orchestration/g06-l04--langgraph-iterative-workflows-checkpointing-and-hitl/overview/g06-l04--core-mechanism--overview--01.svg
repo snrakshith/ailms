@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 917" width="1080" height="917" role="img" aria-labelledby="lesson-title lesson-description"><title id="lesson-title">LangGraph iterative workflows, checkpointing and HITL</title><desc id="lesson-description">Propose write → Persist checkpoint → Interrupt for human approval. Interrupt for human approval → Denied: end. Interrupt for human approval → Approved: recheck authorization → Idempotent execution → Record result. Worked example: Pause a proposed write action for approval, then resume only if authorized.. Caution: Re-executing a side effect on resume or storing secrets in checkpoint state.</desc><rect x="0" y="0" width="1080" height="917" rx="0" fill="#fff" stroke="#d6e1eb" stroke-width="1"/><text x="48" y="42" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#2365aa" text-anchor="start" font-weight="600">G06-L04  /  Generative AI &amp; Agent Engineering</text><text x="48" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" fill="#172b44" text-anchor="start" font-weight="700">LangGraph iterative workflows, checkpointing and HITL</text><text x="48" y="107" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#40556c" text-anchor="start" font-weight="500">Feedback &amp; control flow</text><line x1="48" y1="121" x2="1032" y2="121" stroke="#c6d3df" stroke-width="2" /><g transform="translate(0,129)"><svg x="295.66" y="0" width="488.67" height="604.67"
+ viewBox="0.00 0.00 305.42 377.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(12.96 364.96)">
+<title>G</title>
+<!-- n0&#45;&gt;n1 -->
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M123.5,-315.97C123.5,-310.06 123.5,-303.33 123.5,-296.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="125.78,-296.78 123.5,-290.28 121.23,-296.78 125.78,-296.78"/>
+</g>
+<!-- n1&#45;&gt;n2 -->
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M123.5,-253.97C123.5,-248.06 123.5,-241.33 123.5,-234.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="125.78,-234.78 123.5,-228.28 121.23,-234.78 125.78,-234.78"/>
+</g>
+<!-- n2&#45;&gt;n3 -->
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M103.83,-191.78C95.25,-184.28 85.12,-175.41 76.06,-167.49"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="77.54,-165.76 71.15,-163.19 74.54,-169.19 77.54,-165.76"/>
+</g>
+<!-- n2&#45;&gt;n4 -->
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M143.17,-191.78C150.69,-185.21 159.41,-177.58 167.55,-170.45"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="169.14,-172.09 172.53,-166.1 166.14,-168.66 169.14,-172.09"/>
+</g>
+<!-- n4&#45;&gt;n5 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M195.5,-123.72C195.5,-117.7 195.5,-111.04 195.5,-104.82"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="197.78,-104.78 195.5,-98.28 193.23,-104.78 197.78,-104.78"/>
+</g>
+<!-- n5&#45;&gt;n6 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#54748e" stroke-width="1.6" d="M195.5,-61.97C195.5,-56.06 195.5,-49.33 195.5,-42.98"/>
+<polygon fill="#54748e" stroke="#54748e" stroke-width="1.6" points="197.78,-42.78 195.5,-36.28 193.23,-42.78 197.78,-42.78"/>
+</g>
+<!-- n0 -->
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e8f0fb" stroke="#5382b4" stroke-width="1.2" d="M168,-352C168,-352 79,-352 79,-352 73,-352 67,-346 67,-340 67,-340 67,-328 67,-328 67,-322 73,-316 79,-316 79,-316 168,-316 168,-316 174,-316 180,-322 180,-328 180,-328 180,-340 180,-340 180,-346 174,-352 168,-352"/>
+<text text-anchor="middle" x="123.5" y="-330.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Propose write</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M183,-290C183,-290 64,-290 64,-290 58,-290 52,-284 52,-278 52,-278 52,-266 52,-266 52,-260 58,-254 64,-254 64,-254 183,-254 183,-254 189,-254 195,-260 195,-266 195,-266 195,-278 195,-278 195,-284 189,-290 183,-290"/>
+<text text-anchor="middle" x="123.5" y="-268.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Persist checkpoint</text>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M219,-228C219,-228 28,-228 28,-228 22,-228 16,-222 16,-216 16,-216 16,-204 16,-204 16,-198 22,-192 28,-192 28,-192 219,-192 219,-192 225,-192 231,-198 231,-204 231,-204 231,-216 231,-216 231,-222 225,-228 219,-228"/>
+<text text-anchor="middle" x="123.5" y="-206.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Interrupt for human approval</text>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#fff0ee" stroke="#b74e4e" stroke-width="1.2" d="M91,-163C91,-163 12,-163 12,-163 6,-163 0,-157 0,-151 0,-151 0,-139 0,-139 0,-133 6,-127 12,-127 12,-127 91,-127 91,-127 97,-127 103,-133 103,-139 103,-139 103,-151 103,-151 103,-157 97,-163 91,-163"/>
+<text text-anchor="middle" x="51.5" y="-141.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Denied: end</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M257,-166C257,-166 134,-166 134,-166 128,-166 122,-160 122,-154 122,-154 122,-136 122,-136 122,-130 128,-124 134,-124 134,-124 257,-124 257,-124 263,-124 269,-130 269,-136 269,-136 269,-154 269,-154 269,-160 263,-166 257,-166"/>
+<text text-anchor="middle" x="195.5" y="-148.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Approved: recheck</text>
+<text text-anchor="middle" x="195.5" y="-134.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">authorization</text>
+</g>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<path fill="#f2f6fa" stroke="#8197ab" stroke-width="1.2" d="M267.5,-98C267.5,-98 123.5,-98 123.5,-98 117.5,-98 111.5,-92 111.5,-86 111.5,-86 111.5,-74 111.5,-74 111.5,-68 117.5,-62 123.5,-62 123.5,-62 267.5,-62 267.5,-62 273.5,-62 279.5,-68 279.5,-74 279.5,-74 279.5,-86 279.5,-86 279.5,-92 273.5,-98 267.5,-98"/>
+<text text-anchor="middle" x="195.5" y="-76.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Idempotent execution</text>
+</g>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<path fill="#e6f5f0" stroke="#278b79" stroke-width="1.2" d="M238.5,-36C238.5,-36 152.5,-36 152.5,-36 146.5,-36 140.5,-30 140.5,-24 140.5,-24 140.5,-12 140.5,-12 140.5,-6 146.5,0 152.5,0 152.5,0 238.5,0 238.5,0 244.5,0 250.5,-6 250.5,-12 250.5,-12 250.5,-24 250.5,-24 250.5,-30 244.5,-36 238.5,-36"/>
+<text text-anchor="middle" x="195.5" y="-14.6" font-family="DejaVu Sans" font-size="13.00" fill="#172b44">Record result</text>
+</g>
+</g>
+</svg>
+</g><rect x="48" y="743.672" width="984" height="148" rx="10" fill="#f4f8fb" stroke="#c6d3df" stroke-width="1.5"/><text x="68" y="771.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#087c74" text-anchor="start" font-weight="700">READ THE DIAGRAM</text><text x="68" y="795.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Pause a proposed write action for approval, then resume only if authorized.</text><text x="68" y="828.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#a85908" text-anchor="start" font-weight="700">WATCH OUT</text><text x="68" y="852.672" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="400">Re-executing a side effect on resume or storing secrets in checkpoint state.</text></svg>
