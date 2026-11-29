@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -19,7 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import type { SubmissionResult } from '@sapling/contracts';
-import { useLearningLesson, useSubmitLesson } from '../api/learning';
+import { useLearningLesson, useSaveSelfCheck, useSubmitLesson } from '../api/learning';
 import { GradientDescentLab } from '../components/gradient-lab';
 import { TutorHints } from '../../experience/components/tutor-hints';
 import { Loading } from '../../../shared/components/ui/loading';
@@ -121,9 +123,11 @@ function NotebookPreview({
 function LessonScreen({ lessonId }: { lessonId: string }) {
   const { data, isPending, error } = useLearningLesson(lessonId);
   const submission = useSubmitLesson(lessonId);
+  const saveSelfCheck = useSaveSelfCheck(lessonId);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<SubmissionResult | null>(null);
   const [notebook, setNotebook] = useState<{ id: string; title: string } | null>(null);
+  const [responses, setResponses] = useState<Record<string, string>>({});
   useDocumentTitle(data?.data.title ?? 'Lesson');
   const lesson = data?.data;
   const primaryVisual = lesson?.resources.find(
@@ -197,28 +201,49 @@ function LessonScreen({ lessonId }: { lessonId: string }) {
               ))}
             </ul>
           </section>
-          {lesson.sections.map((section, index) => (
-            <section key={index} className="aq-reading-section">
-              <span className="aq-step-number">0{index + 1}</span>
-              <h2>{section.heading}</h2>
-              <p>{section.body}</p>
-              {section.code && (
-                <CodeEditor
-                  code={section.code}
-                  filename={section.heading
-                    .replace('Code example: ', '')
-                    .replace(/\s+/g, '-')
-                    .toLowerCase()}
-                />
-              )}
-              {section.callout && (
-                <div className="aq-tip">
-                  <Lightbulb size={20} />
-                  <span>{section.callout}</span>
-                </div>
-              )}
+          {!lesson.markdown &&
+            lesson.sections.map((section, index) => (
+              <section key={index} className="aq-reading-section">
+                <span className="aq-step-number">0{index + 1}</span>
+                <h2>{section.heading}</h2>
+                <p>{section.body}</p>
+                {section.code && (
+                  <CodeEditor
+                    code={section.code}
+                    filename={section.heading
+                      .replace('Code example: ', '')
+                      .replace(/\s+/g, '-')
+                      .toLowerCase()}
+                  />
+                )}
+                {section.callout && (
+                  <div className="aq-tip">
+                    <Lightbulb size={20} />
+                    <span>{section.callout}</span>
+                  </div>
+                )}
+              </section>
+            ))}
+          {lesson.markdown && (
+            <section className="aq-markdown" aria-label="Lesson material">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  code: ({ className, children }) =>
+                    className ? (
+                      <CodeEditor
+                        code={String(children).replace(/\n$/, '')}
+                        filename={className.replace('language-', 'snippet.')}
+                      />
+                    ) : (
+                      <code>{children}</code>
+                    ),
+                }}
+              >
+                {lesson.markdown}
+              </ReactMarkdown>
             </section>
-          ))}
+          )}
           {primaryVisual && (
             <figure className="aq-lesson-visual" aria-labelledby="lesson-visual-caption">
               <div className="aq-lesson-visual-frame">
@@ -270,6 +295,38 @@ function LessonScreen({ lessonId }: { lessonId: string }) {
             </section>
           )}
           {lesson.id === 'gradient-descent' && <GradientDescentLab />}
+          {lesson.selfChecks.length > 0 && (
+            <section className="aq-self-checks" aria-labelledby="self-check-title">
+              <span className="aq-kicker">GUIDED SELF-CHECK</span>
+              <h2 id="self-check-title">Put the concept in your own words</h2>
+              {lesson.selfChecks.map((check) => (
+                <div key={check.id} className="aq-self-check">
+                  <p>{check.prompt}</p>
+                  <textarea
+                    value={responses[check.id] ?? check.response ?? ''}
+                    onChange={(event) =>
+                      setResponses((value) => ({ ...value, [check.id]: event.target.value }))
+                    }
+                    placeholder="Write a private response…"
+                  />
+                  <button
+                    className="aq-outline"
+                    disabled={
+                      saveSelfCheck.isPending || !(responses[check.id] ?? check.response)?.trim()
+                    }
+                    onClick={() =>
+                      saveSelfCheck.mutate({
+                        id: check.id,
+                        response: responses[check.id] ?? check.response ?? '',
+                      })
+                    }
+                  >
+                    Save response
+                  </button>
+                </div>
+              ))}
+            </section>
+          )}
           {lesson.resources.length > 0 && (
             <section className="aq-resource-section" aria-labelledby="resource-title">
               <span className="aq-kicker">COURSE FILES</span>

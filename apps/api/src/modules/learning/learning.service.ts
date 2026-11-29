@@ -12,6 +12,7 @@ import type {
 import { HttpError } from '../../core/errors/http-error.js';
 import {
   FlashcardReviewModel,
+  SelfCheckResponseModel,
   LessonCompletionModel,
   LessonAttemptModel,
 } from './learning.models.js';
@@ -77,6 +78,8 @@ export async function getLearningLesson(userId: string, lessonId: string): Promi
     throw new HttpError(403, 'Complete the previous lesson to unlock this one', 'lesson_locked');
   const path = findPath(lesson.pathId)!;
   const position = path.lessons.findIndex((v) => v.id === lesson.id);
+  const responses = await SelfCheckResponseModel.find({ userId, lessonId }).lean();
+  const responseById = new Map(responses.map((item) => [item.selfCheckId, item]));
   return {
     id: lesson.id,
     pathId: lesson.pathId,
@@ -87,6 +90,12 @@ export async function getLearningLesson(userId: string, lessonId: string): Promi
     version: lesson.version,
     objectives: lesson.objectives,
     sections: lesson.sections,
+    markdown: lesson.markdown,
+    selfChecks: lesson.selfChecks.map((check) => ({
+      ...check,
+      response: responseById.get(check.id)?.response,
+      updatedAt: responseById.get(check.id)?.updatedAt?.toISOString(),
+    })),
     questions: presentQuestions(
       publicQuestions(lesson.questions),
       `${userId}:${lesson.version}:${lesson.id}`,
@@ -96,6 +105,22 @@ export async function getLearningLesson(userId: string, lessonId: string): Promi
     nextLessonId: path.lessons[position + 1]?.id ?? null,
     pathTitle: path.title,
   };
+}
+export async function saveSelfCheckResponse(
+  userId: string,
+  lessonId: string,
+  selfCheckId: string,
+  response: string,
+) {
+  const lesson = await effectiveLesson(lessonId);
+  if (!lesson.selfChecks.some((check) => check.id === selfCheckId))
+    throw new HttpError(404, 'Self-check not found', 'not_found');
+  const saved = await SelfCheckResponseModel.findOneAndUpdate(
+    { userId, lessonId, selfCheckId },
+    { $set: { response, updatedAt: new Date() } },
+    { upsert: true, new: true, runValidators: true },
+  );
+  return { id: selfCheckId, response: saved.response, updatedAt: saved.updatedAt.toISOString() };
 }
 export async function getLearningResource(userId: string, resourceId: string) {
   const lesson = allLessons.find((item) =>
