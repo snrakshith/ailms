@@ -34,6 +34,7 @@ import { createPrivacyRouter } from '../modules/privacy/privacy.routes.js';
 import { cashfreeWebhook, createBillingRouter } from '../modules/billing/billing.routes.js';
 import { openapi } from './openapi.js';
 import { createReferralRouter } from '../modules/referrals/referral.routes.js';
+import { createSandboxRouter } from '../modules/sandbox/sandbox.routes.js';
 
 export function createApp() {
   const app = express();
@@ -76,6 +77,7 @@ export function createApp() {
   app.use('/api/v1/reviews', createReviewsRouter());
   app.use('/api/v1/tutor', createTutorRouter());
   app.use('/api/v1/labs', createLabsRouter());
+  app.use('/api/v1/sandboxes', createSandboxRouter());
   app.use('/api/v1/model-playground', createModelCompareRouter());
   app.use('/api/v1/portfolio', createPortfolioRouter());
   app.use('/api/v1/public/portfolio', createPublicPortfolioRouter());

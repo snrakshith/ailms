@@ -93,6 +93,24 @@ export type LessonQuestion = {
   explanation?: never;
 };
 export type LessonSection = { heading: string; body: string; code?: string; callout?: string };
+export const sandboxEnvironmentSchema = z.enum([
+  'javascript',
+  'typescript',
+  'node',
+  'react',
+  'python',
+  'jupyter',
+]);
+export type SandboxEnvironment = z.infer<typeof sandboxEnvironmentSchema>;
+export type SandboxFile = { path: string; content: string };
+export type SandboxProject = {
+  id: string;
+  name: string;
+  environment: SandboxEnvironment;
+  files: SandboxFile[];
+  updatedAt: string;
+  status: 'stopped' | 'starting' | 'running';
+};
 export type LessonResource = {
   id: string;
   title: string;

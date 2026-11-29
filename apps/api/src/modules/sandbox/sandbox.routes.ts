@@ -1,0 +1,74 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { requireAuth } from '../../infrastructure/security/session.js';
+import { SandboxProjectModel } from './sandbox.models.js';
+const env = z.enum(['javascript', 'typescript', 'node', 'react', 'python', 'jupyter']);
+const input = z.object({
+  name: z.string().trim().min(2).max(80),
+  environment: env,
+  files: z
+    .array(
+      z.object({
+        path: z
+          .string()
+          .regex(/^[\w./-]+$/)
+          .max(160),
+        content: z.string().max(200000),
+      }),
+    )
+    .min(1)
+    .max(40),
+});
+type ProjectRow = {
+  _id: { toString(): string };
+  name: string;
+  environment: z.infer<typeof env>;
+  files: { path: string; content: string }[];
+  updatedAt: Date;
+  status: 'stopped' | 'starting' | 'running';
+};
+const present = (p: ProjectRow) => ({
+  id: String(p._id),
+  name: p.name,
+  environment: p.environment,
+  files: p.files,
+  updatedAt: p.updatedAt.toISOString(),
+  status: p.status,
+});
+export function createSandboxRouter() {
+  const router = Router();
+  router.use(requireAuth);
+  router.get('/', async (req, res) =>
+    res.json({
+      data: (
+        await SandboxProjectModel.find({ userId: req.principal!.id }).sort({ updatedAt: -1 }).lean()
+      ).map(present),
+    }),
+  );
+  router.post('/', async (req, res) => {
+    const body = input.parse(req.body);
+    if ((await SandboxProjectModel.countDocuments({ userId: req.principal!.id })) >= 20)
+      return res.status(429).json({ error: 'Project limit reached' });
+    const p = await SandboxProjectModel.create({ ...body, userId: req.principal!.id });
+    res.status(201).json({ data: present(p) });
+  });
+  router.put('/:id', async (req, res) => {
+    const body = input.parse(req.body);
+    const p = await SandboxProjectModel.findOneAndUpdate(
+      { _id: req.params.id, userId: req.principal!.id },
+      { $set: body },
+      { new: true, runValidators: true },
+    );
+    if (!p) return res.status(404).json({ error: 'Sandbox not found' });
+    res.json({ data: present(p) });
+  });
+  router.delete('/:id', async (req, res) => {
+    const p = await SandboxProjectModel.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.principal!.id,
+    });
+    if (!p) return res.status(404).json({ error: 'Sandbox not found' });
+    res.status(204).end();
+  });
+  return router;
+}

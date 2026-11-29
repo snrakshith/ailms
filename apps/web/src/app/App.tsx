@@ -24,6 +24,9 @@ const ReviewPage = lazy(() =>
 const LabsPage = lazy(() =>
   import('../features/experience/pages/labs-page').then((x) => ({ default: x.LabsPage })),
 );
+const SandboxesPage = lazy(() =>
+  import('../features/sandboxes/sandboxes-page').then((x) => ({ default: x.SandboxesPage })),
+);
 const PortfolioPage = lazy(() =>
   import('../features/experience/pages/portfolio-page').then((x) => ({ default: x.PortfolioPage })),
 );
@@ -205,6 +208,14 @@ export default function App() {
           element={
             <Private>
               <LabsPage />
+            </Private>
+          }
+        />
+        <Route
+          path="/sandboxes"
+          element={
+            <Private>
+              <SandboxesPage />
             </Private>
           }
         />
