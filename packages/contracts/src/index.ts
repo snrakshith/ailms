@@ -110,6 +110,7 @@ export type SandboxProject = {
   files: SandboxFile[];
   updatedAt: string;
   status: 'stopped' | 'starting' | 'running';
+  revision: number;
 };
 export type LessonResource = {
   id: string;

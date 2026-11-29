@@ -16,6 +16,7 @@ const projectSchema = new Schema(
     ],
     status: { type: String, enum: ['stopped', 'starting', 'running'], default: 'stopped' },
     runtimeSessionId: { type: String },
+    revision: { type: Number, required: true, default: 0, min: 0 },
   },
   { timestamps: true, versionKey: false },
 );

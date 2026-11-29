@@ -35,6 +35,13 @@ export const sandboxProjectInput = z.object({
       'Duplicate file paths',
     ),
 });
+const saveInput = sandboxProjectInput.extend({
+  revision: z
+    .number()
+    .int()
+    .nonnegative()
+    .max(Number.MAX_SAFE_INTEGER - 1),
+});
 type ProjectRow = {
   _id: { toString(): string };
   name: string;
@@ -42,6 +49,7 @@ type ProjectRow = {
   files: { path: string; content: string }[];
   updatedAt: Date;
   status: 'stopped' | 'starting' | 'running';
+  revision?: number;
 };
 const present = (p: ProjectRow) => ({
   id: String(p._id),
@@ -50,6 +58,7 @@ const present = (p: ProjectRow) => ({
   files: p.files,
   updatedAt: p.updatedAt.toISOString(),
   status: p.status,
+  revision: p.revision ?? 0,
 });
 export function createSandboxRouter() {
   const router = Router();
@@ -69,13 +78,29 @@ export function createSandboxRouter() {
     res.status(201).json({ data: present(p) });
   });
   router.put('/:id', async (req, res) => {
-    const body = sandboxProjectInput.parse(req.body);
+    const { revision, ...body } = saveInput.parse(req.body);
     const p = await SandboxProjectModel.findOneAndUpdate(
-      { _id: req.params.id, userId: req.principal!.id },
-      { $set: body },
+      {
+        _id: req.params.id,
+        userId: req.principal!.id,
+        ...(revision === 0
+          ? { $or: [{ revision: 0 }, { revision: { $exists: false } }] }
+          : { revision }),
+      },
+      { $set: body, $inc: { revision: 1 } },
       { new: true, runValidators: true },
     );
-    if (!p) return res.status(404).json({ error: 'Sandbox not found' });
+    if (!p) {
+      const exists = await SandboxProjectModel.exists({
+        _id: req.params.id,
+        userId: req.principal!.id,
+      });
+      if (!exists) return res.status(404).json({ error: 'Sandbox not found' });
+      return res.status(409).json({
+        title: 'revision_conflict',
+        detail: 'This sandbox changed elsewhere. Copy your edits before reloading.',
+      });
+    }
     res.json({ data: present(p) });
   });
   router.delete('/:id', async (req, res) => {

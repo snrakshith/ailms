@@ -10,6 +10,7 @@ type Project = {
   files: { path: string; content: string }[];
   updatedAt: string;
   status: string;
+  revision: number;
 };
 import CodeMirror from '@uiw/react-codemirror';
 import { javascript } from '@codemirror/lang-javascript';
@@ -54,6 +55,7 @@ export function SandboxesPage() {
           name: project.name,
           environment: project.environment,
           files: project.files,
+          revision: project.revision,
         }),
       });
       setProject(r.data);
@@ -181,6 +183,7 @@ export function SandboxesPage() {
           {active && (
             <CodeMirror
               key={project.id + active.path}
+              editable={!saving && !running}
               value={active.content}
               height="400px"
               extensions={[
@@ -228,7 +231,15 @@ export function SandboxesPage() {
             </form>
           )}
           <p>
-            <button className="aq-primary" disabled={saving} onClick={() => void save()}>
+            <button
+              className="aq-primary"
+              disabled={saving || running}
+              onClick={() =>
+                void save().catch((error) =>
+                  setOutput(error instanceof Error ? error.message : 'Save failed'),
+                )
+              }
+            >
               <Save size={16} /> {saving ? 'Saving…' : 'Save'}
             </button>{' '}
             <button className="aq-outline" disabled={running} onClick={() => void run()}>
