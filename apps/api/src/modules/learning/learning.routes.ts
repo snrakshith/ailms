@@ -13,6 +13,7 @@ import {
   listLearningPaths,
   submitLearningLesson,
   reviewFlashcard,
+  saveSelfCheckResponse,
 } from './learning.service.js';
 
 export function createLearningRouter() {
@@ -39,6 +40,19 @@ export function createLearningRouter() {
   router.post('/flashcards/:id/review', validateBody(flashcardReviewSchema), async (req, res) => {
     await reviewFlashcard(req.principal!.id, String(req.params.id), req.body);
     res.status(204).end();
+  });
+  router.put('/lessons/:lessonId/self-checks/:checkId', async (req, res) => {
+    const response = typeof req.body?.response === 'string' ? req.body.response.trim() : '';
+    if (!response || response.length > 5000)
+      return res.status(400).json({ error: 'Response must be between 1 and 5000 characters' });
+    res.json({
+      data: await saveSelfCheckResponse(
+        req.principal!.id,
+        String(req.params.lessonId),
+        String(req.params.checkId),
+        response,
+      ),
+    });
   });
   router.get('/resources/:id/view', async (req, res) => {
     const resource = await getLearningResource(req.principal!.id, String(req.params.id));

@@ -22,6 +22,7 @@ export type CourseLesson = {
   exercise: { task: string; acceptanceCriteria: string };
   knowledgeChecks: CourseQuestion[];
   contentPath: string;
+  content: string;
   codeExamples: CourseCodeExample[];
 };
 
@@ -324,6 +325,7 @@ function loadExternalCourse(folder: string): CurriculumCourse {
     readFileSync(new URL('data/visualizations.json', root), 'utf8'),
   ) as RawLinkedAsset[];
   const linked = new Map<string, string>();
+  for (const lesson of lessons) linked.set(lesson.content_path, lesson.id);
   for (const item of [...labs, ...visualizations])
     for (const path of [
       item.path,
@@ -412,6 +414,7 @@ function loadExternalCourse(folder: string): CurriculumCourse {
       },
       knowledgeChecks: [],
       contentPath: `courses/${folder}/${lesson.content_path}`,
+      content: readFileSync(new URL(lesson.content_path, root), 'utf8'),
       codeExamples: [],
     })),
     assets,
@@ -468,6 +471,15 @@ export const course: CurriculumCourse = {
     contentPath: lesson.content_path.replace(
       /^content\/[A-Z]\//,
       `lesson-content/${contentDirectories[lesson.track_id]}/`,
+    ),
+    content: readFileSync(
+      data(
+        lesson.content_path.replace(
+          /^content\/[A-Z]\//,
+          `lesson-content/${contentDirectories[lesson.track_id]}/`,
+        ),
+      ),
+      'utf8',
     ),
     codeExamples: codeExamples.filter((example) => example.moduleId === lesson.module_id),
   })),

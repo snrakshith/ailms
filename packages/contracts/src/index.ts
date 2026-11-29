@@ -93,6 +93,7 @@ export type LessonQuestion = {
   explanation?: never;
 };
 export type LessonSection = { heading: string; body: string; code?: string; callout?: string };
+export type LessonSelfCheck = { id: string; prompt: string; response?: string; updatedAt?: string };
 export type LessonResource = {
   id: string;
   title: string;
@@ -170,6 +171,8 @@ export type LessonDetail = {
   version: number;
   objectives: string[];
   sections: LessonSection[];
+  markdown?: string;
+  selfChecks: LessonSelfCheck[];
   questions: LessonQuestion[];
   resources: LessonResource[];
   completed: boolean;
