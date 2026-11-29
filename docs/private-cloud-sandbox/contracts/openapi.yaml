@@ -1,0 +1,958 @@
+openapi: 3.1.0
+info:
+  title: Private Cloud Sandbox API
+  version: 1.0.0-draft
+  description: Proposed public control API. All resources owner-scoped; mutating requests require same-origin
+    + CSRF. All errors use problem details; expected statuses 400,401,404,409,413,429,503. Auth redirects
+    /auth/login and /auth/callback, preview-domain launch and websocket protocol described separately.
+    No direct runtime/cloud access.
+servers:
+- url: https://studio.example.com
+security:
+- sessionCookie: []
+paths:
+  /v1/me:
+    get:
+      operationId: getMe
+      description: Current owner session.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        default:
+          $ref: '#/components/responses/Problem'
+  /v1/csrf:
+    get:
+      operationId: getCsrf
+      description: Issue session-bound CSRF token.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Csrf'
+        default:
+          $ref: '#/components/responses/Problem'
+  /v1/logout:
+    post:
+      operationId: logout
+      description: Revoke session and derived grants; clear cookie.
+      responses:
+        '204':
+          description: Success
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/CSRF'
+  /v1/templates:
+    get:
+      operationId: listTemplates
+      description: Published immutable template versions.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Template'
+        default:
+          $ref: '#/components/responses/Problem'
+  /v1/sandboxes:
+    get:
+      operationId: listSandboxes
+      description: Owner-only cursor list.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SandboxPage'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema: &id001
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: search
+        in: query
+        required: false
+        schema: &id005
+          type: string
+          minLength: 1
+          maxLength: 80
+      - name: state
+        in: query
+        required: false
+        schema: &id006
+          type: string
+          enum:
+          - CREATING
+          - STOPPED
+          - STARTING
+          - RUNNING
+          - STOPPING
+          - ERROR
+          - DELETING
+          - DELETED
+      - name: templateId
+        in: query
+        required: false
+        schema: *id001
+    post:
+      operationId: createSandbox
+      description: Seed project asynchronously; initial state CREATING, then STOPPED.
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/CSRF'
+      - $ref: '#/components/parameters/Idempotency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Create'
+  /v1/sandboxes/{id}:
+    get:
+      operationId: getSandbox
+      description: Owner-only metadata; no cloud identifiers.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sandbox'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+    patch:
+      operationId: renameSandbox
+      description: CAS metadata name; reject stale version.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sandbox'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/CSRF'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rename'
+    delete:
+      operationId: deleteSandbox
+      description: Revoke access, fence runtime, purge asynchronously.
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/CSRF'
+      - $ref: '#/components/parameters/Idempotency'
+  /v1/sandboxes/{id}/start:
+    post:
+      operationId: startSandbox
+      description: Reserve quota, increment generation, submit lifecycle operation.
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/CSRF'
+      - $ref: '#/components/parameters/Idempotency'
+  /v1/sandboxes/{id}/stop:
+    post:
+      operationId: stopSandbox
+      description: Stop current generation; clean checkpoint unless force; explicit outcome.
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/CSRF'
+      - $ref: '#/components/parameters/Idempotency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Stop'
+  /v1/sandboxes/{id}/retry-create:
+    post:
+      operationId: retryCreate
+      description: Retry failed seed only when head=0 and no live task.
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/CSRF'
+      - $ref: '#/components/parameters/Idempotency'
+  /v1/sandboxes/{id}/activity:
+    post:
+      operationId: continueRuntime
+      description: Explicit owner activity within budget; does not change hard cap.
+      responses:
+        '204':
+          description: Success
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/Generation'
+      - $ref: '#/components/parameters/CSRF'
+  /v1/operations/{operationId}:
+    get:
+      operationId: getOperation
+      description: Owner-only operation status and safe error.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/OperationId'
+  /v1/usage:
+    get:
+      operationId: getUsage
+      description: Owner quota and UTC reset.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usage'
+        default:
+          $ref: '#/components/responses/Problem'
+  /v1/sandboxes/{id}/files:
+    get:
+      operationId: getFileTree
+      description: Live tree in current running generation; committed revision separately reported.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tree'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/Generation'
+  /v1/sandboxes/{id}/file:
+    get:
+      operationId: readFile
+      description: Live file bytes; SHA256 returned; binary safe.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          headers:
+            X-File-SHA256:
+              schema: &id008
+                type: string
+                pattern: ^[a-f0-9]{64}$
+            X-Head-Revision:
+              schema: &id003
+                type: integer
+                minimum: 0
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/Generation'
+      - name: path
+        in: query
+        required: true
+        schema: &id002
+          type: string
+          minLength: 1
+          maxLength: 512
+    put:
+      operationId: writeFile
+      description: Expected hash is previous local hash or literal NEW for create; ack only after exact
+        hash durable commit.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveResult'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/Generation'
+      - name: path
+        in: query
+        required: true
+        schema: *id002
+      - name: X-Base-Revision
+        in: header
+        required: true
+        schema: *id003
+      - name: X-Expected-SHA256
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^(NEW|[a-f0-9]{64})$
+      - name: X-Operation-Id
+        in: header
+        required: true
+        schema: &id004
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CSRF'
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+  /v1/sandboxes/{id}/files/mutate:
+    post:
+      operationId: mutateFiles
+      description: Durable mkdir/rename/delete; validate path/action-specific fields and conflicts.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveResult'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/CSRF'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FileMutation'
+  /v1/sandboxes/{id}/files/search:
+    get:
+      operationId: searchFiles
+      description: Bounded search live workspace; 1000 matches max.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResults'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/Generation'
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+  /v1/sandboxes/{id}/realtime-ticket:
+    post:
+      operationId: issueRealtimeTicket
+      description: One-use scoped ticket, 30 seconds.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/Generation'
+      - $ref: '#/components/parameters/CSRF'
+  /v1/sandboxes/{id}/preview-grants:
+    post:
+      operationId: issuePreviewGrant
+      description: Private exact host/gen/port; one-use 60-second ticket; POST ticket to launchUrl.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreviewGrant'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/CSRF'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreviewRequest'
+  /v1/sandboxes/{id}/exports:
+    post:
+      operationId: createExport
+      description: Pin committed revision and generate bounded ZIP asynchronously.
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/SandboxId'
+      - $ref: '#/components/parameters/CSRF'
+      - $ref: '#/components/parameters/Idempotency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExportRequest'
+  /v1/sandboxes/{id}/exports/{exportId}:
+    get:
+      operationId: getExport
+      description: Owner export metadata; expiry enforced.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Export'
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/ExportId'
+      - $ref: '#/components/parameters/SandboxId'
+  /v1/sandboxes/{id}/exports/{exportId}/download:
+    get:
+      operationId: downloadExport
+      description: Authenticated ZIP download; no-store, expiry enforced.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/ExportId'
+      - $ref: '#/components/parameters/SandboxId'
+  /v1/account:
+    delete:
+      operationId: deleteAccount
+      description: Revoke account and schedule deletion; reauthentication required before request.
+      responses:
+        '202':
+          description: Accepted
+        default:
+          $ref: '#/components/responses/Problem'
+      parameters:
+      - $ref: '#/components/parameters/CSRF'
+      - $ref: '#/components/parameters/Idempotency'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountDelete'
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-session
+  parameters:
+    SandboxId:
+      name: id
+      in: path
+      required: true
+      schema: *id004
+    OperationId:
+      name: operationId
+      in: path
+      required: true
+      schema: *id004
+    ExportId:
+      name: exportId
+      in: path
+      required: true
+      schema: *id004
+    CSRF:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema: *id001
+    Idempotency:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 128
+    Generation:
+      name: X-Sandbox-Generation
+      in: header
+      required: true
+      schema: *id003
+  schemas:
+    Problem:
+      type: object
+      properties:
+        type: *id001
+        title: *id001
+        status:
+          type: integer
+        code: *id001
+        requestId: *id001
+        detail: *id001
+      required:
+      - type
+      - title
+      - status
+      - code
+      - requestId
+      additionalProperties: false
+    User:
+      type: object
+      properties:
+        id: *id004
+        email: *id001
+        status: *id001
+      required:
+      - id
+      - status
+      additionalProperties: false
+    Csrf:
+      type: object
+      properties:
+        token: *id001
+      required:
+      - token
+      additionalProperties: false
+    Template:
+      type: object
+      properties:
+        id: *id001
+        slug: *id001
+        version: *id001
+        title: *id001
+        description: *id001
+        language: *id001
+        profileId: *id001
+        defaultOpenPath: *id002
+        allowedPorts:
+          type: array
+          items:
+            type: integer
+            enum:
+            - 3000
+            - 5173
+            - 8888
+        commands:
+          type: array
+          items:
+            type: object
+            properties:
+              id: *id001
+              label: *id001
+            required:
+            - id
+            - label
+            additionalProperties: false
+      required:
+      - id
+      - slug
+      - version
+      - title
+      - description
+      - language
+      - profileId
+      - defaultOpenPath
+      - allowedPorts
+      - commands
+      additionalProperties: false
+    Sandbox:
+      type: object
+      properties:
+        id: *id004
+        name: *id005
+        templateId: *id001
+        state: *id006
+        stateVersion: *id003
+        generation: *id003
+        headRevision: *id003
+        updatedAt: &id007
+          type: string
+          format: date-time
+        createdAt: *id007
+        lastCheckpointAt: *id007
+        phase: *id001
+        checkpointOutcome: *id001
+        errorCode: *id001
+      required:
+      - id
+      - name
+      - templateId
+      - state
+      - stateVersion
+      - generation
+      - headRevision
+      - updatedAt
+      - createdAt
+      additionalProperties: false
+    SandboxPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sandbox'
+        nextCursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - nextCursor
+      additionalProperties: false
+    Operation:
+      type: object
+      properties:
+        id: *id004
+        sandboxId: *id004
+        kind:
+          type: string
+          enum:
+          - CREATE
+          - START
+          - STOP
+          - DELETE
+          - EXPORT
+        status:
+          type: string
+          enum:
+          - PENDING
+          - RUNNING
+          - SUCCEEDED
+          - FAILED
+          - CANCELED
+        phase: *id001
+        createdAt: *id007
+        updatedAt: *id007
+        errorCode: *id001
+        exportId: *id004
+      required:
+      - id
+      - sandboxId
+      - kind
+      - status
+      - phase
+      - createdAt
+      - updatedAt
+      additionalProperties: false
+    Accepted:
+      type: object
+      properties:
+        operationId: *id004
+        sandboxId: *id004
+        state: *id006
+      required:
+      - operationId
+      - sandboxId
+      - state
+      additionalProperties: false
+    Create:
+      type: object
+      properties:
+        name: *id005
+        templateId: *id001
+      required:
+      - name
+      - templateId
+      additionalProperties: false
+    Rename:
+      type: object
+      properties:
+        name: *id005
+        expectedStateVersion: *id003
+      required:
+      - name
+      - expectedStateVersion
+      additionalProperties: false
+    Stop:
+      type: object
+      properties:
+        force: &id009
+          type: boolean
+      required: []
+      additionalProperties: false
+    Usage:
+      type: object
+      properties:
+        projectCount: *id003
+        projectLimit: *id003
+        activeCount: *id003
+        activeLimit: *id003
+        usedSeconds: *id003
+        reservedSeconds: *id003
+        dailyLimitSeconds: *id003
+        resetAt: *id007
+      required:
+      - projectCount
+      - projectLimit
+      - activeCount
+      - activeLimit
+      - usedSeconds
+      - reservedSeconds
+      - dailyLimitSeconds
+      - resetAt
+      additionalProperties: false
+    FileEntry:
+      type: object
+      properties:
+        path: *id002
+        type:
+          type: string
+          enum:
+          - file
+          - directory
+        size: *id003
+        sha256: *id008
+      required:
+      - path
+      - type
+      additionalProperties: false
+    Tree:
+      type: object
+      properties:
+        generation: *id003
+        headRevision: *id003
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/FileEntry'
+      required:
+      - generation
+      - headRevision
+      - entries
+      additionalProperties: false
+    FileMutation:
+      type: object
+      properties:
+        generation: *id003
+        baseRevision: *id003
+        operationId: *id004
+        action:
+          type: string
+          enum:
+          - mkdir
+          - rename
+          - delete
+        path: *id002
+        newPath: *id002
+        expectedSha256:
+          anyOf:
+          - *id008
+          - type: 'null'
+      required:
+      - generation
+      - baseRevision
+      - operationId
+      - action
+      - path
+      additionalProperties: false
+    SaveResult:
+      type: object
+      properties:
+        revision: *id003
+        generation: *id003
+        operationId: *id004
+        sha256: *id008
+      required:
+      - revision
+      - generation
+      - operationId
+      additionalProperties: false
+    SearchResults:
+      type: object
+      properties:
+        matches:
+          type: array
+          items:
+            type: object
+            properties:
+              path: *id002
+              line: *id003
+              column: *id003
+              snippet: *id001
+            required:
+            - path
+            - line
+            - column
+            - snippet
+            additionalProperties: false
+        truncated: *id009
+      required:
+      - matches
+      - truncated
+      additionalProperties: false
+    Ticket:
+      type: object
+      properties:
+        ticket: *id001
+        expiresAt: *id007
+      required:
+      - ticket
+      - expiresAt
+      additionalProperties: false
+    PreviewRequest:
+      type: object
+      properties:
+        port:
+          type: integer
+          enum:
+          - 3000
+          - 5173
+          - 8888
+        generation: *id003
+      required:
+      - port
+      - generation
+      additionalProperties: false
+    PreviewGrant:
+      type: object
+      properties:
+        ticket: *id001
+        launchUrl:
+          type: string
+          format: uri
+        expiresAt: *id007
+      required:
+      - ticket
+      - launchUrl
+      - expiresAt
+      additionalProperties: false
+    ExportRequest:
+      type: object
+      properties:
+        revision: *id003
+      required: []
+      additionalProperties: false
+    Export:
+      type: object
+      properties:
+        id: *id004
+        revision: *id003
+        status:
+          type: string
+          enum:
+          - PENDING
+          - READY
+          - FAILED
+          - EXPIRED
+        expiresAt: *id007
+      required:
+      - id
+      - revision
+      - status
+      - expiresAt
+      additionalProperties: false
+    AccountDelete:
+      type: object
+      properties:
+        confirmation:
+          type: string
+          const: DELETE MY ACCOUNT
+      required:
+      - confirmation
+      additionalProperties: false
+  responses:
+    Problem:
+      description: Problem details
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
