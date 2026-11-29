@@ -15,8 +15,19 @@ const projectSchema = new Schema(
       },
     ],
     status: { type: String, enum: ['stopped', 'starting', 'running'], default: 'stopped' },
+    runtimeSessionId: { type: String },
   },
   { timestamps: true, versionKey: false },
 );
 projectSchema.index({ userId: 1, updatedAt: -1 });
 export const SandboxProjectModel = mongoose.model('SandboxProject', projectSchema);
+const runSchema = new Schema(
+  {
+    userId: { type: String, required: true, index: true },
+    day: { type: String, required: true },
+    count: { type: Number, required: true, default: 0 },
+  },
+  { timestamps: true, versionKey: false },
+);
+runSchema.index({ userId: 1, day: 1 }, { unique: true });
+export const SandboxRunQuotaModel = mongoose.model('SandboxRunQuota', runSchema);

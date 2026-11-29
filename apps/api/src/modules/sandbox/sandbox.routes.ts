@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../../infrastructure/security/session.js';
-import { SandboxProjectModel } from './sandbox.models.js';
+import { SandboxProjectModel, SandboxRunQuotaModel } from './sandbox.models.js';
+import { executeRuntime, startRuntime } from './sandbox.runtime.js';
 const env = z.enum(['javascript', 'typescript', 'node', 'react', 'python', 'jupyter']);
 const input = z.object({
   name: z.string().trim().min(2).max(80),
@@ -69,6 +70,31 @@ export function createSandboxRouter() {
     });
     if (!p) return res.status(404).json({ error: 'Sandbox not found' });
     res.status(204).end();
+  });
+  router.post('/:id/run', async (req, res) => {
+    const project = await SandboxProjectModel.findOne({
+      _id: req.params.id,
+      userId: req.principal!.id,
+    });
+    if (!project) return res.status(404).json({ error: 'Sandbox not found' });
+    const day = new Date().toISOString().slice(0, 10);
+    const quota = await SandboxRunQuotaModel.findOneAndUpdate(
+      { userId: req.principal!.id, day, count: { $lt: 50 } },
+      { $inc: { count: 1 } },
+      { upsert: true, new: true },
+    );
+    if (!quota) return res.status(429).json({ error: 'Daily sandbox run limit reached' });
+    const session = project.runtimeSessionId
+      ? { id: project.runtimeSessionId }
+      : await startRuntime({ environment: project.environment, files: project.files });
+    const result = await executeRuntime(session.id, {
+      environment: project.environment,
+      files: project.files,
+    });
+    project.runtimeSessionId = session.id;
+    project.status = 'running';
+    await project.save();
+    res.json({ data: { ...result, remainingRuns: 50 - quota.count } });
   });
   return router;
 }

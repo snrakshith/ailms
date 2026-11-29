@@ -34,6 +34,8 @@ export function SandboxesPage() {
   const [environment, setEnvironment] = useState<Environment>('javascript');
   const [name, setName] = useState('My sandbox');
   const [saving, setSaving] = useState(false);
+  const [output, setOutput] = useState('');
+  const [running, setRunning] = useState(false);
   useDocumentTitle('Sandboxes');
   const load = () => api<{ data: Project[] }>('/sandboxes').then((x) => setProjects(x.data));
   useEffect(() => {
@@ -64,6 +66,33 @@ export function SandboxesPage() {
       setProjects((v) => v.map((x) => (x.id === r.data.id ? r.data : x)));
     } finally {
       setSaving(false);
+    }
+  };
+  const run = async () => {
+    if (!project) return;
+    await save();
+    setRunning(true);
+    setOutput('Starting isolated runtime…');
+    try {
+      const result = await api<{
+        data: {
+          stdout: string;
+          stderr: string;
+          exitCode: number;
+          previewUrl?: string;
+          jupyterUrl?: string;
+        };
+      }>(`/sandboxes/${project.id}/run`, { method: 'POST' });
+      const data = result.data;
+      setOutput(
+        `${data.stdout}${data.stderr ? `\n${data.stderr}` : ''}\nExit code: ${data.exitCode}`,
+      );
+      if (data.previewUrl || data.jupyterUrl)
+        window.open(data.previewUrl ?? data.jupyterUrl, '_blank', 'noopener,noreferrer');
+    } catch (error) {
+      setOutput(error instanceof Error ? error.message : 'Sandbox execution failed');
+    } finally {
+      setRunning(false);
     }
   };
   return (
@@ -136,13 +165,15 @@ export function SandboxesPage() {
             <button className="aq-primary" disabled={saving} onClick={() => void save()}>
               <Save size={16} /> {saving ? 'Saving…' : 'Save'}
             </button>{' '}
-            <button
-              className="aq-outline"
-              title="Managed execution is enabled after a runtime provider is configured"
-            >
+            <button className="aq-outline" disabled={running} onClick={() => void run()}>
               <Play size={16} /> Run in managed runtime
             </button>
           </p>
+          {output && (
+            <pre className="aq-code-editor">
+              <code>{output}</code>
+            </pre>
+          )}
         </section>
       )}
     </div>
