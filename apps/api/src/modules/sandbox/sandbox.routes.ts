@@ -4,8 +4,9 @@ import { requireAuth } from '../../infrastructure/security/session.js';
 import { SandboxProjectModel, SandboxRunQuotaModel } from './sandbox.models.js';
 import { executeRuntime, startRuntime } from './sandbox.runtime.js';
 import { runOnDaytona, validPath } from './daytona.js';
+import { validateWorkspacePath } from './workspace-path.js';
 const env = z.enum(['javascript', 'typescript', 'node', 'react', 'python', 'jupyter']);
-const input = z.object({
+export const sandboxProjectInput = z.object({
   name: z.string().trim().min(2).max(80),
   environment: env,
   files: z
@@ -15,12 +16,24 @@ const input = z.object({
           .string()
           .regex(/^[\w./-]+$/)
           .max(160)
-          .refine(validPath),
+          .refine(validPath)
+          .refine((path) => {
+            try {
+              validateWorkspacePath(path);
+              return true;
+            } catch {
+              return false;
+            }
+          }),
         content: z.string().max(200000),
       }),
     )
     .min(1)
-    .max(40),
+    .max(40)
+    .refine(
+      (files) => new Set(files.map((file) => file.path)).size === files.length,
+      'Duplicate file paths',
+    ),
 });
 type ProjectRow = {
   _id: { toString(): string };
@@ -49,14 +62,14 @@ export function createSandboxRouter() {
     }),
   );
   router.post('/', async (req, res) => {
-    const body = input.parse(req.body);
+    const body = sandboxProjectInput.parse(req.body);
     if ((await SandboxProjectModel.countDocuments({ userId: req.principal!.id })) >= 20)
       return res.status(429).json({ error: 'Project limit reached' });
     const p = await SandboxProjectModel.create({ ...body, userId: req.principal!.id });
     res.status(201).json({ data: present(p) });
   });
   router.put('/:id', async (req, res) => {
-    const body = input.parse(req.body);
+    const body = sandboxProjectInput.parse(req.body);
     const p = await SandboxProjectModel.findOneAndUpdate(
       { _id: req.params.id, userId: req.principal!.id },
       { $set: body },
