@@ -31,7 +31,7 @@
     "@sapling/contracts": "workspace:*",
     "@sentry/node": "^11.16.0",
     "bcryptjs": "^3.0.2",
-    "bullmq": "^5.40.0",
+    "bullmq": "^6.7.10",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
