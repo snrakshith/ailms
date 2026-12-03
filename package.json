@@ -40,7 +40,7 @@
     "security:workflow": "node --test tests/security/pipeline.test.mjs"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2",
+    "concurrently": "^10.0.7",
     "prettier": "^3.5.3",
     "typescript": "^5.9.2",
     "wait-on": "^8.0.2",
